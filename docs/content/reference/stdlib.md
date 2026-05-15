@@ -26,7 +26,6 @@ The resolver recognizes `pkl:math` for the implemented `maxInt32` path.
 
 ```pkl
 import "pkl:math" as math
-
 max = math.maxInt32
 ```
 
