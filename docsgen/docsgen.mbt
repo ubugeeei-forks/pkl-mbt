@@ -249,6 +249,36 @@ fn top_links(current : DocPage, pages : Array[DocPage]) -> String {
 }
 
 ///|
+fn home_cover_html(current : DocPage) -> String {
+  if current.slug != "index" {
+    return ""
+  }
+  (
+    #|<section class="cover-sheet" aria-labelledby="cover-title">
+    #|  <div class="cover-copy">
+    #|    <p class="eyebrow">Unofficial MoonBit port</p>
+    #|    <h1 id="cover-title">pkl-mbt</h1>
+    #|    <p>A documentation sourcebook for the MoonBit implementation of Pkl. Learn the working subset, read the package API, and keep compatibility notes separate from Apple's official docs.</p>
+    #|  </div>
+    #|  <div class="cover-mark" aria-hidden="true">
+    #|    <img src="assets/pkl-icon.svg" alt="">
+    #|    <span>MoonBit port</span>
+    #|  </div>
+    #|</section>
+    #|<nav class="path-index" aria-label="Documentation paths">
+    #|  <a href="learn/index.html"><span>Learn</span><strong>Start from the implemented language slice.</strong><small>Values, objects, modules, imports, constraints, and rendering.</small></a>
+    #|  <a href="reference/api.html"><span>API</span><strong>Find the public MoonBit entry points.</strong><small>Parser, evaluator, typechecker, analysis session, and renderer surface.</small></a>
+    #|  <a href="reference/language.html"><span>Spec</span><strong>Read language rules apart from roadmap status.</strong><small>Syntax, semantics, compatibility notes, and pkspec contract sources.</small></a>
+    #|</nav>
+    #|<div class="spec-line" aria-label="Implementation stack">
+    #|  <span>Parser: mizchi/cst</span>
+    #|  <span>Analysis cache: mizchi/ripple</span>
+    #|  <span>Docs: Markdown</span>
+    #|</div>
+  )
+}
+
+///|
 fn page_title(current : DocPage) -> String {
   if current.slug == "index" {
     "pkl-mbt"
@@ -263,6 +293,23 @@ fn render_page(current : DocPage, pages : Array[DocPage]) -> String {
   let escaped_description = html_escape(current.description)
   let nav = nav_html(current, pages)
   let top = top_links(current, pages)
+  let home_cover = home_cover_html(current)
+  let article_class = if current.slug == "index" {
+    "doc home-doc"
+  } else {
+    "doc"
+  }
+  let doc_header = if current.slug == "index" {
+    ""
+  } else {
+    (
+      $|<header class="doc-header">
+      $|  <p class="section-label">\{html_escape(current.section)}</p>
+      $|  <h1>\{html_escape(current.title)}</h1>
+      $|  <p>\{escaped_description}</p>
+      $|</header>
+    )
+  }
   (
     $|<!doctype html>
     $|<html lang="en">
@@ -284,12 +331,9 @@ fn render_page(current : DocPage, pages : Array[DocPage]) -> String {
     $|  <div id="site-shell" class="site-shell">
     $|    <aside class="sidebar" aria-label="Documentation navigation">\{nav}</aside>
     $|    <main class="content">
-    $|      <article class="doc">
-    $|        <header class="doc-header">
-    $|          <p class="section-label">\{html_escape(current.section)}</p>
-    $|          <h1>\{html_escape(current.title)}</h1>
-    $|          <p>\{escaped_description}</p>
-    $|        </header>
+    $|\{home_cover}
+    $|      <article class="\{article_class}">
+    $|\{doc_header}
     $|        <div class="markdown-body">\{current.html}</div>
     $|      </article>
     $|    </main>
@@ -494,9 +538,9 @@ fn site_css() -> String {
     #|
     #|.site-shell {
     #|  display: grid;
-    #|  grid-template-columns: 250px minmax(0, 760px);
+    #|  grid-template-columns: 250px minmax(0, 920px);
     #|  gap: clamp(36px, 6vw, 76px);
-    #|  width: min(1120px, 100%);
+    #|  width: min(1280px, 100%);
     #|  margin: 0 auto;
     #|  padding: 34px clamp(20px, 4vw, 42px) 80px;
     #|}
@@ -549,6 +593,104 @@ fn site_css() -> String {
     #|  min-width: 0;
     #|}
     #|
+    #|.cover-sheet {
+    #|  display: grid;
+    #|  grid-template-columns: minmax(0, 1fr) 220px;
+    #|  gap: clamp(28px, 4vw, 54px);
+    #|  align-items: end;
+    #|  width: min(920px, 100%);
+    #|  min-height: 320px;
+    #|  border-bottom: 1px solid var(--line);
+    #|  padding: 34px 0 30px;
+    #|}
+    #|
+    #|.cover-copy h1 {
+    #|  margin: 0;
+    #|  font-size: clamp(48px, 7vw, 76px);
+    #|  line-height: 0.96;
+    #|  letter-spacing: 0;
+    #|}
+    #|
+    #|.cover-copy p:last-child {
+    #|  width: min(640px, 100%);
+    #|  margin: 22px 0 0;
+    #|  color: #302e2a;
+    #|  font-size: clamp(17px, 1.8vw, 22px);
+    #|  line-height: 1.5;
+    #|}
+    #|
+    #|.cover-mark {
+    #|  display: grid;
+    #|  gap: 18px;
+    #|  align-self: stretch;
+    #|  place-items: center;
+    #|  border-left: 1px solid var(--line);
+    #|  color: var(--muted);
+    #|  font-size: 12px;
+    #|  font-weight: 760;
+    #|  text-transform: uppercase;
+    #|}
+    #|
+    #|.cover-mark img {
+    #|  width: 126px;
+    #|  height: 126px;
+    #|}
+    #|
+    #|.path-index {
+    #|  display: grid;
+    #|  grid-template-columns: repeat(3, minmax(0, 1fr));
+    #|  width: min(920px, 100%);
+    #|  border-bottom: 1px solid var(--line);
+    #|}
+    #|
+    #|.path-index a {
+    #|  display: grid;
+    #|  align-content: start;
+    #|  gap: 8px;
+    #|  min-height: 170px;
+    #|  padding: 22px 22px 24px 0;
+    #|}
+    #|
+    #|.path-index a + a {
+    #|  border-left: 1px solid var(--line);
+    #|  padding-left: 22px;
+    #|}
+    #|
+    #|.path-index span {
+    #|  color: var(--muted);
+    #|  font-size: 12px;
+    #|  font-weight: 780;
+    #|  text-transform: uppercase;
+    #|}
+    #|
+    #|.path-index strong {
+    #|  font-size: 18px;
+    #|  line-height: 1.25;
+    #|}
+    #|
+    #|.path-index small {
+    #|  color: var(--muted);
+    #|  font-size: 14px;
+    #|  line-height: 1.48;
+    #|}
+    #|
+    #|.path-index a:hover strong {
+    #|  text-decoration: underline;
+    #|  text-underline-offset: 4px;
+    #|}
+    #|
+    #|.spec-line {
+    #|  display: flex;
+    #|  flex-wrap: wrap;
+    #|  gap: 10px 22px;
+    #|  width: min(920px, 100%);
+    #|  border-bottom: 1px solid var(--line);
+    #|  padding: 13px 0;
+    #|  color: var(--muted);
+    #|  font-size: 12px;
+    #|  font-weight: 680;
+    #|}
+    #|
     #|.eyebrow,
     #|.section-label {
     #|  margin: 0 0 12px;
@@ -561,6 +703,10 @@ fn site_css() -> String {
     #|.doc {
     #|  width: min(760px, 100%);
     #|  padding-bottom: 80px;
+    #|}
+    #|
+    #|.home-doc {
+    #|  margin-top: 38px;
     #|}
     #|
     #|.doc-header {
@@ -690,6 +836,32 @@ fn site_css() -> String {
     #|    display: block;
     #|  }
     #|
+    #|  .cover-sheet {
+    #|    grid-template-columns: 1fr;
+    #|    min-height: 0;
+    #|    padding-top: 28px;
+    #|  }
+    #|
+    #|  .cover-mark {
+    #|    display: none;
+    #|  }
+    #|
+    #|  .path-index {
+    #|    grid-template-columns: 1fr;
+    #|  }
+    #|
+    #|  .path-index a {
+    #|    min-height: 0;
+    #|    border-left: 0;
+    #|    padding: 18px 0;
+    #|  }
+    #|
+    #|  .path-index a + a {
+    #|    border-left: 0;
+    #|    border-top: 1px solid var(--line);
+    #|    padding-left: 0;
+    #|  }
+    #|
     #|}
     #|
     #|@media (max-width: 560px) {
@@ -700,6 +872,10 @@ fn site_css() -> String {
     #|  .brand strong,
     #|  .search-box {
     #|    display: none;
+    #|  }
+    #|
+    #|  .cover-copy h1 {
+    #|    font-size: 50px;
     #|  }
     #|
     #|}
