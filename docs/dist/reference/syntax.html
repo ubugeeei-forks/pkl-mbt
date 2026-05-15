@@ -29,13 +29,13 @@
 of evaluator or typechecker support. Treat this page as the compact syntax map;
 use Implementation Status for support depth.</p>
 <h2>Module Forms</h2>
-<pre><code class="language-pkl">module app.config
-
-amends &quot;base.pkl&quot;
-extends &quot;template.pkl&quot;
-
-import &quot;db.pkl&quot; as db
-</code></pre>
+<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">module</span> app<span class="tok-punctuation">.</span>config</span>
+<span class="line"></span>
+<span class="line"><span class="tok-keyword">amends</span> <span class="tok-string">&quot;base.pkl&quot;</span></span>
+<span class="line"><span class="tok-keyword">extends</span> <span class="tok-string">&quot;template.pkl&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span class="tok-keyword">import</span> <span class="tok-string">&quot;db.pkl&quot;</span> <span class="tok-keyword">as</span> db</span>
+<span class="line"></span></code></pre>
 <p>Supported module forms:</p>
 <ul>
 <li>
@@ -64,11 +64,11 @@ import &quot;db.pkl&quot; as db
 </li>
 </ul>
 <h2>Literals and Values</h2>
-<pre><code class="language-pkl">name = &quot;api&quot;
-count = 3
-enabled = true
-missing = null
-</code></pre>
+<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">name</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;api&quot;</span></span>
+<span class="line"><span class="tok-property">count</span> <span class="tok-operator">=</span> <span class="tok-number">3</span></span>
+<span class="line"><span class="tok-property">enabled</span> <span class="tok-operator">=</span> <span class="tok-literal">true</span></span>
+<span class="line"><span class="tok-property">missing</span> <span class="tok-operator">=</span> <span class="tok-literal">null</span></span>
+<span class="line"></span></code></pre>
 <p>Common string escapes such as <code>\n</code>, <code>\t</code>, <code>\r</code>, <code>\&quot;</code>, and <code>\\</code> are decoded and
 rendered.</p>
 <h2>Expressions</h2>
@@ -121,26 +121,26 @@ rendered.</p>
 </li>
 </ul>
 <h2>Object Bodies</h2>
-<pre><code class="language-pkl">server {
-  host = &quot;localhost&quot;
-  port = 8080
-}
-</code></pre>
+<pre class="highlight pkl-highlight"><code><span class="line">server <span class="tok-punctuation">{</span></span>
+<span class="line">  <span class="tok-property">host</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;localhost&quot;</span></span>
+<span class="line">  <span class="tok-property">port</span> <span class="tok-operator">=</span> <span class="tok-number">8080</span></span>
+<span class="line"><span class="tok-punctuation">}</span></span>
+<span class="line"></span></code></pre>
 <p>The object-body shorthand is accepted for module and object members. More
 advanced object-body generators such as <code>for</code> and <code>when</code> are roadmap work for
 evaluation.</p>
 <h2>Callable Syntax</h2>
-<pre><code class="language-pkl">function add(x: Int, y: Int): Int = x + y
-inc = (x: Int): Int -&gt; x + 1
-</code></pre>
+<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">function</span> <span class="tok-call">add</span><span class="tok-punctuation">(</span><span class="tok-property">x</span><span class="tok-operator">:</span> <span class="tok-type">Int</span><span class="tok-punctuation">,</span> <span class="tok-property">y</span><span class="tok-operator">:</span> <span class="tok-type">Int</span><span class="tok-punctuation">)</span><span class="tok-operator">:</span> <span class="tok-type">Int</span> <span class="tok-operator">=</span> x <span class="tok-operator">+</span> y</span>
+<span class="line"><span class="tok-property">inc</span> <span class="tok-operator">=</span> <span class="tok-punctuation">(</span><span class="tok-property">x</span><span class="tok-operator">:</span> <span class="tok-type">Int</span><span class="tok-punctuation">)</span><span class="tok-operator">:</span> <span class="tok-type">Int</span> <span class="tok-operator">-</span><span class="tok-operator">&gt;</span> x <span class="tok-operator">+</span> <span class="tok-number">1</span></span>
+<span class="line"></span></code></pre>
 <p>Modifier-qualified function declarations such as <code>const function</code> parse as
 function declarations in the implemented subset.</p>
 <h2>Type Syntax</h2>
-<pre><code class="language-pkl">name: String = &quot;api&quot;
-maybeName: String? = null
-ports: Listing&lt;Int&gt; = new Listing { 8080 }
-value: String | Int = &quot;api&quot;
-</code></pre>
+<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">name</span><span class="tok-operator">:</span> <span class="tok-type">String</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;api&quot;</span></span>
+<span class="line"><span class="tok-property">maybeName</span><span class="tok-operator">:</span> <span class="tok-type">String</span><span class="tok-operator">?</span> <span class="tok-operator">=</span> <span class="tok-literal">null</span></span>
+<span class="line"><span class="tok-property">ports</span><span class="tok-operator">:</span> <span class="tok-type">Listing</span><span class="tok-operator">&lt;</span><span class="tok-type">Int</span><span class="tok-operator">&gt;</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">Listing</span> <span class="tok-punctuation">{</span> <span class="tok-number">8080</span> <span class="tok-punctuation">}</span></span>
+<span class="line"><span class="tok-property">value</span><span class="tok-operator">:</span> <span class="tok-type">String</span> <span class="tok-operator">|</span> <span class="tok-type">Int</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;api&quot;</span></span>
+<span class="line"></span></code></pre>
 <p>Type text is preserved in annotations and then interpreted by the typechecker
 for the supported subset.</p>
 </div>

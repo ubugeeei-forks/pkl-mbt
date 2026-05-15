@@ -131,6 +131,359 @@ fn fallback_title(source : String) -> String {
 }
 
 ///|
+fn substring(text : String, start : Int, end : Int) -> String {
+  String::unsafe_substring(text, start~, end~)
+}
+
+///|
+fn find_from(text : String, needle : String, start : Int) -> Int? {
+  if start >= text.length() {
+    return None
+  }
+  let rest = substring(text, start, text.length())
+  match rest.find(needle) {
+    Some(index) => Some(start + index)
+    None => None
+  }
+}
+
+///|
+fn replace_all(text : String, old : String, new : String) -> String {
+  if old.is_empty() {
+    return text
+  }
+  let out = StringBuilder::new()
+  let mut pos = 0
+  while true {
+    match find_from(text, old, pos) {
+      Some(index) => {
+        out.write_string(substring(text, pos, index))
+        out.write_string(new)
+        pos = index + old.length()
+      }
+      None => {
+        out.write_string(substring(text, pos, text.length()))
+        return out.to_string()
+      }
+    }
+  }
+  out.to_string()
+}
+
+///|
+fn decode_code_html(text : String) -> String {
+  replace_all(
+    replace_all(
+      replace_all(
+        replace_all(replace_all(text, "&lt;", "<"), "&gt;", ">"),
+        "&quot;",
+        "\"",
+      ),
+      "&#39;",
+      "'",
+    ),
+    "&amp;",
+    "&",
+  )
+}
+
+///|
+fn escape_code_html(text : String) -> String {
+  let out = StringBuilder::new()
+  for char in text {
+    match char {
+      '&' => out.write_string("&amp;")
+      '<' => out.write_string("&lt;")
+      '>' => out.write_string("&gt;")
+      '"' => out.write_string("&quot;")
+      '\'' => out.write_string("&#39;")
+      _ => out.write_char(char)
+    }
+  }
+  out.to_string()
+}
+
+///|
+fn is_alpha(char : Char) -> Bool {
+  (char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z')
+}
+
+///|
+fn is_digit(char : Char) -> Bool {
+  char >= '0' && char <= '9'
+}
+
+///|
+fn is_ident_start(char : Char) -> Bool {
+  is_alpha(char) || char == '_' || char == '`'
+}
+
+///|
+fn is_ident_part(char : Char) -> Bool {
+  is_alpha(char) || is_digit(char) || char == '_' || char == '-' || char == '`'
+}
+
+///|
+fn is_pkl_keyword(text : String) -> Bool {
+  match text {
+    "module"
+    | "import"
+    | "as"
+    | "amends"
+    | "extends"
+    | "class"
+    | "typealias"
+    | "function"
+    | "local"
+    | "let"
+    | "new"
+    | "if"
+    | "else"
+    | "is"
+    | "for"
+    | "when"
+    | "trace"
+    | "read"
+    | "read?"
+    | "external"
+    | "abstract"
+    | "open"
+    | "hidden"
+    | "fixed"
+    | "const" => true
+    _ => false
+  }
+}
+
+///|
+fn is_pkl_type(text : String) -> Bool {
+  match text {
+    "Any"
+    | "Unknown"
+    | "Nothing"
+    | "String"
+    | "Boolean"
+    | "Bool"
+    | "Int"
+    | "Float"
+    | "Number"
+    | "Duration"
+    | "DataSize"
+    | "Listing"
+    | "Mapping"
+    | "Dynamic"
+    | "Typed"
+    | "Regex"
+    | "Pair"
+    | "Set" => true
+    _ => false
+  }
+}
+
+///|
+fn is_pkl_literal(text : String) -> Bool {
+  match text {
+    "true" | "false" | "null" => true
+    _ => false
+  }
+}
+
+///|
+fn next_non_space(chars : Array[Char], start : Int) -> Char? {
+  let mut pos = start
+  while pos < chars.length() {
+    let char = chars[pos]
+    if char != ' ' && char != '\t' {
+      return Some(char)
+    }
+    pos += 1
+  }
+  None
+}
+
+///|
+fn write_code_token(
+  out : StringBuilder,
+  class_name : String,
+  text : String,
+) -> Unit {
+  out.write_string("<span class=\"")
+  out.write_string(class_name)
+  out.write_string("\">")
+  out.write_string(escape_code_html(text))
+  out.write_string("</span>")
+}
+
+///|
+fn highlight_pkl_line(line : String) -> String {
+  let out = StringBuilder::new()
+  let chars = line.to_array()
+  let len = chars.length()
+  let mut pos = 0
+  while pos < len {
+    let char = chars[pos]
+    if char == '/' && pos + 1 < len && chars[pos + 1] == '/' {
+      write_code_token(out, "tok-comment", substring(line, pos, len))
+      pos = len
+    } else if char == '"' {
+      let start = pos
+      pos += 1
+      let mut escaped = false
+      while pos < len {
+        let current = chars[pos]
+        if escaped {
+          escaped = false
+        } else if current == '\\' {
+          escaped = true
+        } else if current == '"' {
+          pos += 1
+          break
+        }
+        pos += 1
+      }
+      write_code_token(out, "tok-string", substring(line, start, pos))
+    } else if is_digit(char) {
+      let start = pos
+      pos += 1
+      while pos < len && (is_digit(chars[pos]) || chars[pos] == '.') {
+        pos += 1
+      }
+      write_code_token(out, "tok-number", substring(line, start, pos))
+    } else if is_ident_start(char) {
+      let start = pos
+      pos += 1
+      while pos < len && is_ident_part(chars[pos]) {
+        pos += 1
+      }
+      let word = substring(line, start, pos)
+      if is_pkl_keyword(word) {
+        write_code_token(out, "tok-keyword", word)
+      } else if is_pkl_type(word) {
+        write_code_token(out, "tok-type", word)
+      } else if is_pkl_literal(word) {
+        write_code_token(out, "tok-literal", word)
+      } else {
+        match next_non_space(chars, pos) {
+          Some(':') | Some('=') => write_code_token(out, "tok-property", word)
+          Some('(') => write_code_token(out, "tok-call", word)
+          _ => out.write_string(escape_code_html(word))
+        }
+      }
+    } else {
+      match char {
+        '{' | '}' | '[' | ']' | '(' | ')' | ',' | '.' =>
+          write_code_token(
+            out,
+            "tok-punctuation",
+            substring(line, pos, pos + 1),
+          )
+        ':' | '=' | '+' | '-' | '*' | '/' | '|' | '?' | '!' | '<' | '>' =>
+          write_code_token(out, "tok-operator", substring(line, pos, pos + 1))
+        _ => out.write_char(char)
+      }
+      pos += 1
+    }
+  }
+  out.to_string()
+}
+
+///|
+fn highlight_pkl(source : String) -> String {
+  let out = StringBuilder::new()
+  out.write_string("<pre class=\"highlight pkl-highlight\"><code>")
+  let mut first = true
+  for line in source.split("\n") {
+    if first {
+      first = false
+    } else {
+      out.write_char('\n')
+    }
+    out.write_string("<span class=\"line\">")
+    out.write_string(highlight_pkl_line(line.to_owned()))
+    out.write_string("</span>")
+  }
+  out.write_string("</code></pre>")
+  out.to_string()
+}
+
+///|
+fn highlight_plain(source : String) -> String {
+  let out = StringBuilder::new()
+  out.write_string("<pre class=\"highlight plain-highlight\"><code>")
+  let mut first = true
+  for line in source.split("\n") {
+    if first {
+      first = false
+    } else {
+      out.write_char('\n')
+    }
+    out.write_string("<span class=\"line\">")
+    out.write_string(escape_code_html(line.to_owned()))
+    out.write_string("</span>")
+  }
+  out.write_string("</code></pre>")
+  out.to_string()
+}
+
+///|
+fn highlight_code(lang : String, source : String) -> String {
+  match lang {
+    "pkl" => highlight_pkl(source)
+    "bash" | "sh" | "shell" => @highlight_bash.highlight_bash(source)
+    "moonbit" | "mbt" => @highlight_moonbit.highlight_moonbit(source)
+    "json" => @highlight_json.highlight_json(source)
+    _ => highlight_plain(source)
+  }
+}
+
+///|
+fn highlight_code_blocks(html : String) -> String {
+  let open_marker = "<pre><code class=\"language-"
+  let lang_end_marker = "\">"
+  let close_marker = "</code></pre>"
+  let out = StringBuilder::new()
+  let mut pos = 0
+  while true {
+    match find_from(html, open_marker, pos) {
+      Some(start) => {
+        let lang_start = start + open_marker.length()
+        match find_from(html, lang_end_marker, lang_start) {
+          Some(lang_end) => {
+            let code_start = lang_end + lang_end_marker.length()
+            match find_from(html, close_marker, code_start) {
+              Some(code_end) => {
+                out.write_string(substring(html, pos, start))
+                let lang = decode_code_html(
+                  substring(html, lang_start, lang_end),
+                )
+                let code = decode_code_html(
+                  substring(html, code_start, code_end),
+                )
+                out.write_string(highlight_code(lang, code))
+                pos = code_end + close_marker.length()
+              }
+              None => {
+                out.write_string(substring(html, pos, html.length()))
+                return out.to_string()
+              }
+            }
+          }
+          None => {
+            out.write_string(substring(html, pos, html.length()))
+            return out.to_string()
+          }
+        }
+      }
+      None => {
+        out.write_string(substring(html, pos, html.length()))
+        return out.to_string()
+      }
+    }
+  }
+  out.to_string()
+}
+
+///|
 pub fn page_from_markdown(path : String, source : String) -> DocPage {
   let parsed = @markdown.parse(source)
   let frontmatter = parsed.document.frontmatter
@@ -145,7 +498,7 @@ pub fn page_from_markdown(path : String, source : String) -> DocPage {
     section: metadata_string(frontmatter, "section", "Guides"),
     description: metadata_string(frontmatter, "description", ""),
     order: metadata_int(frontmatter, "order", 1000),
-    html: @markdown.render_html(parsed.document),
+    html: highlight_code_blocks(@markdown.render_html(parsed.document)),
   }
 }
 
@@ -444,6 +797,14 @@ fn site_css() -> String {
     #|  --accent-warm: #d0b36a;
     #|  --code: #070806;
     #|  --code-text: #edf2df;
+    #|  --code-keyword: #d6e891;
+    #|  --code-string: #d0b36a;
+    #|  --code-number: #9fc46d;
+    #|  --code-type: #b9dcd4;
+    #|  --code-comment: #737c67;
+    #|  --code-property: #e4e8d4;
+    #|  --code-call: #c8d987;
+    #|  --code-operator: #aab49b;
     #|}
     #|
     #|* {
@@ -909,6 +1270,52 @@ fn site_css() -> String {
     #|  background: transparent;
     #|  padding: 0;
     #|  color: inherit;
+    #|}
+    #|
+    #|.markdown-body .highlight {
+    #|  background: var(--code) !important;
+    #|  color: var(--code-text) !important;
+    #|}
+    #|
+    #|.markdown-body .highlight .line {
+    #|  display: block;
+    #|  min-height: 1.55em;
+    #|}
+    #|
+    #|.tok-keyword {
+    #|  color: var(--code-keyword);
+    #|  font-weight: 650;
+    #|}
+    #|
+    #|.tok-string {
+    #|  color: var(--code-string);
+    #|}
+    #|
+    #|.tok-number,
+    #|.tok-literal {
+    #|  color: var(--code-number);
+    #|}
+    #|
+    #|.tok-type {
+    #|  color: var(--code-type);
+    #|}
+    #|
+    #|.tok-comment {
+    #|  color: var(--code-comment);
+    #|  font-style: italic;
+    #|}
+    #|
+    #|.tok-property {
+    #|  color: var(--code-property);
+    #|}
+    #|
+    #|.tok-call {
+    #|  color: var(--code-call);
+    #|}
+    #|
+    #|.tok-punctuation,
+    #|.tok-operator {
+    #|  color: var(--code-operator);
     #|}
     #|
     #|.markdown-body table {

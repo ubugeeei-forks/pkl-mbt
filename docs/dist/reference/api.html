@@ -29,12 +29,12 @@
 evaluate, typecheck, and render Pkl source for tests, CLI use, and future editor
 integrations.</p>
 <h2>Public Flow</h2>
-<pre><code class="language-text">source -&gt; parse_source -&gt; typecheck_source -&gt; eval_source -&gt; render_value
-                      \-&gt; AnalysisSession for source graphs and caching
-</code></pre>
+<pre class="highlight plain-highlight"><code><span class="line">source -&gt; parse_source -&gt; typecheck_source -&gt; eval_source -&gt; render_value</span>
+<span class="line">                      \-&gt; AnalysisSession for source graphs and caching</span>
+<span class="line"></span></code></pre>
 <h2>Parsing</h2>
-<pre><code class="language-moonbit">let parsed = @pkl.parse_source(&quot;1 + 2&quot;)
-</code></pre>
+<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #ff7b72">let</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">parsed</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">=</span><span style="color: #c9d1d9"> </span><span style="color: #d2a8ff">@</span><span style="color: #c9d1d9">pkl</span><span style="color: #c9d1d9">.</span><span style="color: #c9d1d9">parse_source</span><span style="color: #c9d1d9">(</span><span style="color: #a5d6ff">&quot;1 + 2&quot;</span><span style="color: #c9d1d9">)</span></span>
+<span class="line"></span></code></pre>
 <p><code>parse_source</code> returns diagnostics, a CST-backed root node, and a reduced
 semantic program model.</p>
 <p>Important fields:</p>
@@ -65,21 +65,21 @@ semantic program model.</p>
 </tbody>
 </table>
 <h2>Evaluation</h2>
-<pre><code class="language-moonbit">let value = @pkl.eval_source(&quot;name = \&quot;hawk\&quot;&quot;)
-</code></pre>
+<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #ff7b72">let</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">value</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">=</span><span style="color: #c9d1d9"> </span><span style="color: #d2a8ff">@</span><span style="color: #c9d1d9">pkl</span><span style="color: #c9d1d9">.</span><span style="color: #c9d1d9">eval_source</span><span style="color: #c9d1d9">(</span><span style="color: #a5d6ff">&quot;name = \&quot;hawk\&quot;&quot;</span><span style="color: #c9d1d9">)</span></span>
+<span class="line"></span></code></pre>
 <p><code>eval_source</code> evaluates the implemented subset and returns either <code>EvalOk</code> or
 <code>EvalError</code>.</p>
 <p>Use <code>AnalysisSession::eval_path</code> instead when imports matter.</p>
 <h2>Typechecking</h2>
-<pre><code class="language-moonbit">let result = @pkl.typecheck_source(&quot;name: String = \&quot;hawk\&quot;&quot;)
-</code></pre>
+<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #ff7b72">let</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">result</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">=</span><span style="color: #c9d1d9"> </span><span style="color: #d2a8ff">@</span><span style="color: #c9d1d9">pkl</span><span style="color: #c9d1d9">.</span><span style="color: #c9d1d9">typecheck_source</span><span style="color: #c9d1d9">(</span><span style="color: #a5d6ff">&quot;name: String = \&quot;hawk\&quot;&quot;</span><span style="color: #c9d1d9">)</span></span>
+<span class="line"></span></code></pre>
 <p><code>typecheck_source</code> validates primitive annotations, selected constrained
 annotations, object members, calls, classes, and imports for the current slice.</p>
 <p><code>render_type</code> is used by the CLI to print a successful typecheck result.</p>
 <h2>Analysis Session</h2>
-<pre><code class="language-moonbit">let session = @pkl.AnalysisSession::new()
-session.set_source(&quot;main.pkl&quot;, &quot;import \&quot;base.pkl\&quot; as base\nbase.name&quot;)
-</code></pre>
+<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #ff7b72">let</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">session</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">=</span><span style="color: #c9d1d9"> </span><span style="color: #d2a8ff">@</span><span style="color: #c9d1d9">pkl</span><span style="color: #c9d1d9">.</span><span style="color: #ffa657">AnalysisSession</span><span style="color: #c9d1d9">::</span><span style="color: #c9d1d9">new</span><span style="color: #c9d1d9">(</span><span style="color: #c9d1d9">)</span></span>
+<span class="line"><span style="color: #c9d1d9">session</span><span style="color: #c9d1d9">.</span><span style="color: #c9d1d9">set_source</span><span style="color: #c9d1d9">(</span><span style="color: #a5d6ff">&quot;main.pkl&quot;</span><span style="color: #c9d1d9">,</span><span style="color: #c9d1d9"> </span><span style="color: #a5d6ff">&quot;import \&quot;base.pkl\&quot; as base\nbase.name&quot;</span><span style="color: #c9d1d9">)</span></span>
+<span class="line"></span></code></pre>
 <p><code>AnalysisSession</code> is the boundary for source graphs, import resolution, cached
 typechecking, and cached evaluation.</p>
 <p>Key methods:</p>

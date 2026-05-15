@@ -14,6 +14,14 @@
   --accent-warm: #d0b36a;
   --code: #070806;
   --code-text: #edf2df;
+  --code-keyword: #d6e891;
+  --code-string: #d0b36a;
+  --code-number: #9fc46d;
+  --code-type: #b9dcd4;
+  --code-comment: #737c67;
+  --code-property: #e4e8d4;
+  --code-call: #c8d987;
+  --code-operator: #aab49b;
 }
 
 * {
@@ -479,6 +487,52 @@ body.home-page {
   background: transparent;
   padding: 0;
   color: inherit;
+}
+
+.markdown-body .highlight {
+  background: var(--code) !important;
+  color: var(--code-text) !important;
+}
+
+.markdown-body .highlight .line {
+  display: block;
+  min-height: 1.55em;
+}
+
+.tok-keyword {
+  color: var(--code-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--code-string);
+}
+
+.tok-number,
+.tok-literal {
+  color: var(--code-number);
+}
+
+.tok-type {
+  color: var(--code-type);
+}
+
+.tok-comment {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+.tok-property {
+  color: var(--code-property);
+}
+
+.tok-call {
+  color: var(--code-call);
+}
+
+.tok-punctuation,
+.tok-operator {
+  color: var(--code-operator);
 }
 
 .markdown-body table {

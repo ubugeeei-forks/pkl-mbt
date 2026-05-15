@@ -26,34 +26,34 @@
         </header>
         <div class="markdown-body"><h1>Tooling</h1>
 <p>This repository keeps task orchestration in <code>Taskfile.pkl</code>.</p>
-<pre><code class="language-bash">pkf run ci
-pkf run release-check
-pkf run docs
-pkf run docs-serve
-</code></pre>
+<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">pkf</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">ci</span></span>
+<span class="line"><span style="color: #d2a8ff">pkf</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">release-check</span></span>
+<span class="line"><span style="color: #d2a8ff">pkf</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs</span></span>
+<span class="line"><span style="color: #d2a8ff">pkf</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs-serve</span></span>
+<span class="line"></span></code></pre>
 <h2>MoonBit</h2>
-<pre><code class="language-bash">moon fmt
-moon check --deny-warn --target js
-moon test --target js
-moon info
-</code></pre>
+<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">fmt</span></span>
+<span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">check</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--deny-warn</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">js</span></span>
+<span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">test</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">js</span></span>
+<span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">info</span></span>
+<span class="line"></span></code></pre>
 <h2>pkspec</h2>
-<pre><code class="language-bash">pkspec exec -f specs/Test.pkl
-pkspec spec --check specs/Spec.pkl specs/Test.pkl
-</code></pre>
+<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">pkspec</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">exec</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">-f</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">specs/Test.pkl</span></span>
+<span class="line"><span style="color: #d2a8ff">pkspec</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">spec</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--check</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">specs/Spec.pkl</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">specs/Test.pkl</span></span>
+<span class="line"></span></code></pre>
 <h2>Documentation</h2>
 <p>The docs source lives in Markdown under <code>docs/content</code>. The static site is
 pre-rendered into <code>docs/dist</code> by <code>docsgen</code>, which uses <code>mizchi/markdown</code> for the
 Markdown-to-HTML step.</p>
-<pre><code class="language-bash">pkf run docs
-pkf run docs-check
-pkf run docs-serve
-</code></pre>
+<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">pkf</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs</span></span>
+<span class="line"><span style="color: #d2a8ff">pkf</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs-check</span></span>
+<span class="line"><span style="color: #d2a8ff">pkf</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs-serve</span></span>
+<span class="line"></span></code></pre>
 <p><code>docs-serve</code> is a native MoonBit file server built on <code>moonbitlang/async</code>.
 Use the raw command when pkfire is unavailable, or change the last argument when
 port <code>4173</code> is already in use:</p>
-<pre><code class="language-bash">moon run docsserve/main --target native -- docs/dist 4173
-</code></pre>
+<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docsserve/main</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">native</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs/dist</span><span style="color: #c9d1d9"> </span><span style="color: #79c0ff">4173</span></span>
+<span class="line"></span></code></pre>
 <h2>Coverage Discipline</h2>
 <p>When a pkspec slice changes user-facing behavior, update the docs in the same
 branch:</p>

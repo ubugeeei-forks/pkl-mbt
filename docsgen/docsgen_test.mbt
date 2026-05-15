@@ -26,6 +26,52 @@ test "page metadata comes from markdown frontmatter" {
 }
 
 ///|
+test "code blocks are statically syntax highlighted" {
+  let page = page_from_markdown(
+    "docs/content/learn/highlight.md",
+    (
+      #|---
+      #|title: Highlight
+      #|section: Learn
+      #|description: Highlight test
+      #|order: 1
+      #|---
+      #|
+      #|```pkl
+      #|module app.config
+      #|name = "api"
+      #|port: Int = 8080
+      #|```
+      #|
+      #|```bash
+      #|moon test --target js
+      #|```
+      #|
+      #|```moonbit
+      #|fn main { println("ok") }
+      #|```
+    ),
+  )
+  inspect(
+    page.html.contains("<pre class=\"highlight pkl-highlight\""),
+    content="true",
+  )
+  inspect(page.html.contains("tok-keyword\">module</span>"), content="true")
+  inspect(page.html.contains("tok-type\">Int</span>"), content="true")
+  inspect(
+    page.html.contains("tok-string\">&quot;api&quot;</span>"),
+    content="true",
+  )
+  inspect(page.html.contains("<code class=\"language-pkl\">"), content="false")
+  inspect(page.html.contains("<code class=\"language-bash\">"), content="false")
+  inspect(
+    page.html.contains("<code class=\"language-moonbit\">"),
+    content="false",
+  )
+  inspect(page.html.contains("<span class=\"line\">"), content="true")
+}
+
+///|
 test "rendered site shell exposes learning api and spec routes" {
   let pages = [
     page_from_markdown(
