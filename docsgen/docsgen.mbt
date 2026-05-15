@@ -253,7 +253,7 @@ fn home_tracks_html() -> String {
   (
     #|<section class="track-grid" aria-label="Documentation paths">
     #|  <a class="track" href="learn/index.html"><span>Learn</span><strong>Build the first mental model.</strong><small>Values, objects, modules, imports, constraints, and rendering.</small></a>
-    #|  <a class="track" href="reference/api.html"><span>API</span><strong>Find the MoonBit entry points.</strong><small>Parser, evaluator, typechecker, analysis session, and renderer surface.</small></a>
+    #|  <a class="track" href="reference/api.html"><span>API</span><strong>Map the implementation surface.</strong><small>Parser, evaluator, typechecker, analysis session, and renderer entry points.</small></a>
     #|  <a class="track" href="reference/language.html"><span>Spec</span><strong>Separate language rules from roadmap status.</strong><small>Syntax, semantics, compatibility notes, and pkspec contract sources.</small></a>
     #|</section>
   )
@@ -262,7 +262,7 @@ fn home_tracks_html() -> String {
 ///|
 fn brand_mark_html() -> String {
   (
-    #|<svg class="brand-mark" viewBox="0 0 520 360" role="img" aria-label="pkl-mbt object grammar brand mark">
+    #|<svg class="brand-mark" viewBox="0 0 520 360" role="img" aria-label="Pkl object grammar brand mark">
     #|  <g class="mark-field" aria-hidden="true">
     #|    <path class="mark-rule" d="M48 84H156"></path>
     #|    <path class="mark-rule" d="M48 180H112"></path>
@@ -323,10 +323,10 @@ fn render_home_page(current : DocPage, pages : Array[DocPage]) -> String {
     $|  <main class="home-stage">
     $|    <section class="brand-system" aria-labelledby="home-title">
     $|      <div class="brand-copy">
-    $|        <a class="home-brand" href="index.html" aria-label="pkl-mbt home"><img src="assets/pkl-icon.svg" alt=""><span>pkl-mbt</span><strong>Unofficial</strong></a>
-    $|        <p class="home-kicker">MoonBit port / documentation sourcebook</p>
-    $|        <h1 id="home-title">pkl-mbt</h1>
-    $|        <p class="home-lede">Learn the implemented Pkl subset, read the MoonBit package API, and track compatibility without blending this fork into Apple's official docs.</p>
+    $|        <a class="home-brand" href="index.html" aria-label="Pkl home"><img src="assets/pkl-icon.svg" alt=""><span>Pkl</span><strong>Unofficial</strong></a>
+    $|        <p class="home-kicker">Unofficial language documentation</p>
+    $|        <h1 id="home-title">Pkl</h1>
+    $|        <p class="home-lede">Learn Pkl's configuration model, read the language rules, and track implementation notes for the MoonBit port without confusing this site with Apple's official docs.</p>
     $|      </div>
     $|      \{mark}
     $|    </section>
@@ -348,9 +348,9 @@ fn render_home_page(current : DocPage, pages : Array[DocPage]) -> String {
 ///|
 fn page_title(current : DocPage) -> String {
   if current.slug == "index" {
-    "pkl-mbt"
+    "Pkl"
   } else {
-    current.title + " - pkl-mbt"
+    current.title + " - Pkl"
   }
 }
 
@@ -376,7 +376,7 @@ fn render_page(current : DocPage, pages : Array[DocPage]) -> String {
     $|</head>
     $|<body data-section="\{html_escape(current.section)}">
     $|  <header class="topbar">
-    $|    <a class="brand" href="\{depth_prefix(current.path)}index.html" aria-label="pkl-mbt home"><img class="brand-logo" src="\{depth_prefix(current.path)}assets/pkl-icon.svg" alt=""><span>pkl-mbt</span><strong>Unofficial</strong></a>
+    $|    <a class="brand" href="\{depth_prefix(current.path)}index.html" aria-label="Pkl home"><img class="brand-logo" src="\{depth_prefix(current.path)}assets/pkl-icon.svg" alt=""><span>Pkl</span><strong>Unofficial</strong></a>
     $|    <nav class="topnav" aria-label="Primary">\{top}</nav>
     $|    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
     $|    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>

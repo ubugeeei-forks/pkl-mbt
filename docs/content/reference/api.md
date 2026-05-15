@@ -1,14 +1,15 @@
 ---
 title: API Reference
 section: Reference
-description: The public MoonBit entry points exposed by pkl-mbt.
+description: MoonBit entry points for working with Pkl source.
 order: 100
 ---
 
 # API Reference
 
-The public package surface is intentionally small. It is optimized for tests,
-CLI use, and future editor integrations.
+The MoonBit package surface is intentionally small. It exists to parse,
+evaluate, typecheck, and render Pkl source for tests, CLI use, and future editor
+integrations.
 
 ## Parsing
 
@@ -52,4 +53,3 @@ typechecking, and cached evaluation.
 `render_value` currently emits PCF-style output for primitives, nested objects,
 listings, and mappings. JSON, YAML, plist, and properties renderers are tracked
 as future compatibility work.
-

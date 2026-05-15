@@ -1,7 +1,7 @@
 ---
 title: Core Concepts
 section: Learn
-description: The smallest useful model of Pkl in this port.
+description: The smallest useful model of the Pkl language.
 order: 20
 ---
 
@@ -9,8 +9,9 @@ order: 20
 
 ## Modules
 
-A module is the top-level unit. In pkl-mbt, top-level properties evaluate to an
-object value, and import clauses are resolved through `AnalysisSession`.
+A module is the top-level unit. Top-level properties evaluate to an object
+value; in this MoonBit implementation, import clauses are resolved through
+`AnalysisSession`.
 
 ```pkl
 module demo
@@ -50,4 +51,3 @@ class Service {
 
 Source-backed imports are cached through `AnalysisSession`, which is where
 incremental analysis and future typecheck cache behavior belong.
-

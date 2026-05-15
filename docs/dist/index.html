@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>pkl-mbt</title>
-  <meta name="description" content="Unofficial documentation for the MoonBit port of Pkl.">
+  <title>Pkl</title>
+  <meta name="description" content="Unofficial documentation for the Pkl language.">
   <link rel="icon" type="image/svg+xml" href="assets/pkl-icon.svg">
   <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -12,12 +12,12 @@
   <main class="home-stage">
     <section class="brand-system" aria-labelledby="home-title">
       <div class="brand-copy">
-        <a class="home-brand" href="index.html" aria-label="pkl-mbt home"><img src="assets/pkl-icon.svg" alt=""><span>pkl-mbt</span><strong>Unofficial</strong></a>
-        <p class="home-kicker">MoonBit port / documentation sourcebook</p>
-        <h1 id="home-title">pkl-mbt</h1>
-        <p class="home-lede">Learn the implemented Pkl subset, read the MoonBit package API, and track compatibility without blending this fork into Apple's official docs.</p>
+        <a class="home-brand" href="index.html" aria-label="Pkl home"><img src="assets/pkl-icon.svg" alt=""><span>Pkl</span><strong>Unofficial</strong></a>
+        <p class="home-kicker">Unofficial language documentation</p>
+        <h1 id="home-title">Pkl</h1>
+        <p class="home-lede">Learn Pkl's configuration model, read the language rules, and track implementation notes for the MoonBit port without confusing this site with Apple's official docs.</p>
       </div>
-      <svg class="brand-mark" viewBox="0 0 520 360" role="img" aria-label="pkl-mbt object grammar brand mark">
+      <svg class="brand-mark" viewBox="0 0 520 360" role="img" aria-label="Pkl object grammar brand mark">
   <g class="mark-field" aria-hidden="true">
     <path class="mark-rule" d="M48 84H156"></path>
     <path class="mark-rule" d="M48 180H112"></path>
@@ -57,7 +57,7 @@
     <nav class="home-index" aria-label="Primary"><a href="learn/">Getting Started</a><a href="reference/api.html">API Reference</a><a href="reference/language.html">Language Spec</a></nav>
     <section class="track-grid" aria-label="Documentation paths">
   <a class="track" href="learn/index.html"><span>Learn</span><strong>Build the first mental model.</strong><small>Values, objects, modules, imports, constraints, and rendering.</small></a>
-  <a class="track" href="reference/api.html"><span>API</span><strong>Find the MoonBit entry points.</strong><small>Parser, evaluator, typechecker, analysis session, and renderer surface.</small></a>
+  <a class="track" href="reference/api.html"><span>API</span><strong>Map the implementation surface.</strong><small>Parser, evaluator, typechecker, analysis session, and renderer entry points.</small></a>
   <a class="track" href="reference/language.html"><span>Spec</span><strong>Separate language rules from roadmap status.</strong><small>Syntax, semantics, compatibility notes, and pkspec contract sources.</small></a>
 </section>
     <div class="home-meta" aria-label="Implementation stack">
@@ -65,9 +65,9 @@
       <span>analysis cache: mizchi/ripple</span>
       <span>source: Markdown</span>
     </div>
-    <article class="home-notes markdown-body"><h1>pkl-mbt</h1>
+    <article class="home-notes markdown-body"><h1>Pkl</h1>
 <blockquote>
-<p>This is an unofficial documentation site for the MoonBit port. It is not the
+<p>This is an unofficial documentation site for the Pkl language. It is not the
 official Apple Pkl documentation.</p>
 </blockquote>
 <p>The site is organized around three reader jobs:</p>
@@ -76,22 +76,22 @@ official Apple Pkl documentation.</p>
 <p><strong>Learn Pkl</strong>: start with the language model, then move into modules, collections, constraints, imports, and rendering.</p>
 </li>
 <li>
-<p><strong>API Reference</strong>: find the implemented parser, interpreter, typechecker, and analysis-session entry points exposed by the MoonBit package.</p>
+<p><strong>API Reference</strong>: map the parser, interpreter, typechecker, and analysis-session entry points exposed by this MoonBit implementation.</p>
 </li>
 <li>
 <p><strong>Language Spec</strong>: separate the Pkl language contract from implementation status so readers can tell what is supported today.</p>
 </li>
 </ul>
 <h2>Why This Structure</h2>
-<p>The original Pkl docs mix learning material, reference material, and package API
+<p>The original Pkl docs mix learning material, reference material, and implementation
 surfaces in ways that make it hard to choose a path. This version keeps the
 learning flow linear, keeps API pages scannable, and treats language rules as a
 contract that can be checked against implementation slices.</p>
 <h2>Current Focus</h2>
-<p>pkl-mbt is a pure MoonBit implementation of the parser, interpreter, and
-typechecker for Apple's Pkl language. The documentation mirrors that reality:
-it teaches the working subset first and marks compatibility gaps instead of
-pretending the implementation is already complete.</p>
+<p>This site treats Pkl as the primary subject and the MoonBit port as the current
+implementation lens. It teaches the language model first, then marks
+compatibility gaps and package entry points where the implementation still
+matters.</p>
 </article>
   </main>
   <script src="assets/site.js"></script>
