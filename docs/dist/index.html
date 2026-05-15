@@ -52,15 +52,17 @@ official Apple Pkl documentation.</p>
 <ul>
 <li><strong>Learn Pkl</strong>: move from module shape to objects, collections, types,</li>
 </ul>
-<p>constraints, imports, evaluation, and output.</p>
+<p>templates, functions, classes, constraints, imports, debugging, evaluation,
+and output.</p>
 <ul>
 <li><strong>API Reference</strong>: map the parser, evaluator, typechecker, renderer, CLI, and</li>
 </ul>
 <p>analysis-session entry points exposed by this MoonBit implementation.</p>
 <ul>
-<li><strong>Language Spec</strong>: separate syntax, semantics, standard library expectations,</li>
+<li><strong>Language Spec</strong>: separate syntax, operators, module rules, semantics,</li>
 </ul>
-<p>and implementation status so readers can tell what is Pkl and what is port
+<p>diagnostics, standard library expectations, output formats, and
+implementation status so readers can tell what is Pkl and what is port
 maturity.</p>
 <h2>Why This Structure</h2>
 <p>The original Pkl docs mix learning material, reference material, and implementation
@@ -75,6 +77,18 @@ matters.</p>
 <h2>Map</h2>
 <ul>
 <li><strong>Getting Started</strong>: the shortest route from a first module to local CLI use.</li>
+<li><strong>Authoring Templates</strong>: how to shape reusable base modules and environment</li>
+</ul>
+<p>overlays.</p>
+<ul>
+<li><strong>Functions and Control Flow</strong>: conditionals, operators, declarations,</li>
+</ul>
+<p>lambdas, and callable values.</p>
+<ul>
+<li><strong>Classes and Methods</strong>: class contracts, defaults, inheritance, typed</li>
+</ul>
+<p>objects, and method calls.</p>
+<ul>
 <li><strong>Modules and Imports</strong>: module declarations, <code>amends</code>, <code>extends</code>, aliases,</li>
 </ul>
 <p>source graphs, and cache boundaries.</p>
@@ -87,13 +101,25 @@ matters.</p>
 </ul>
 <p>generics, unions, classes, callable annotations, and numeric constraints.</p>
 <ul>
-<li><strong>Language Spec</strong>: syntax map, semantic model, compatibility boundary, and</li>
+<li><strong>Constraints in Practice</strong>: how to apply built-ins, type aliases, predicate</li>
 </ul>
-<p>pointers to the executable pkspec contract.</p>
+<p>factories, class property constraints, and callable boundaries.</p>
+<ul>
+<li><strong>Debugging and Diagnostics</strong>: stage failures through parse, check, eval,</li>
+</ul>
+<p>imports, and rendering.</p>
+<ul>
+<li><strong>Language Spec</strong>: syntax map, operator rules, module system, semantic model,</li>
+</ul>
+<p>compatibility boundary, and pointers to the executable pkspec contract.</p>
 <ul>
 <li><strong>Standard Library</strong>: current <code>pkl:</code> support and the roadmap for <code>pkl:base</code>,</li>
 </ul>
 <p><code>pkl:math</code>, <code>pkl:reflect</code>, <code>pkl:test</code>, and I/O-adjacent built-ins.</p>
+<ul>
+<li><strong>Upstream Fixtures</strong>: how Apple Pkl snippets and gold files guide</li>
+</ul>
+<p>compatibility without inheriting the upstream docs structure.</p>
 </article>
   </main>
   <script src="assets/site.js"></script>

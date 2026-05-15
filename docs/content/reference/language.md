@@ -15,6 +15,8 @@ contract remains in `specs/Spec.pkl` and `specs/Test.pkl`.
 Use **Syntax Reference** for the compact grammar map. The high-level shape is:
 
 - modules: declarations, imports, relations, bindings, and declarations
+- module system: source graphs, `pkl:` built-ins, cache boundaries, and
+  relation failures
 - expressions: literals, access, calls, lambdas, conditionals, operators, and
   object construction
 - object bodies: properties, shorthand object members, listings, mappings, and
@@ -27,6 +29,7 @@ Use **Syntax Reference** for the compact grammar map. The high-level shape is:
 The parser accepts integer arithmetic, booleans, strings, `null`, identifiers,
 parentheses, object literals, collection literals, member access, calls,
 lambdas, conditionals, imports, and a broad slice of upstream parser fixtures.
+Use **Operators Reference** for precedence and narrowing behavior.
 
 ## Modules
 
@@ -38,6 +41,9 @@ Supported module-level forms include:
 - top-level properties
 - `local` module bindings
 - class, function, and typealias declarations for the implemented subset
+
+Use **Module System Reference** for import resolution, source graph semantics,
+`amends`, `extends`, and the `AnalysisSession` cache boundary.
 
 ## Types
 
@@ -68,7 +74,14 @@ work.
 ## Output Model
 
 Evaluation output is PCF today. JSON, YAML, plist, and properties should be
-treated as planned renderers, not available features.
+treated as planned renderers, not available features. Use **Output Formats** for
+the renderer-specific roadmap and compatibility rules.
+
+## Diagnostics
+
+Diagnostics are grouped by stage: parse, unsupported syntax, typecheck,
+evaluation, and renderer. Use **Diagnostics Reference** for the failure model and
+editor-integration direction.
 
 ## Compatibility Boundary
 

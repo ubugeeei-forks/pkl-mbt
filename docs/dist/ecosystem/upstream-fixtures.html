@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upstream Fixtures - Pkl</title>
+  <meta name="description" content="How Apple Pkl fixtures are used, what parse-only means, and how gold output should guide compatibility.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pkl-icon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-section="Ecosystem">
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Pkl home"><img class="brand-logo" src="../assets/pkl-icon.svg" alt=""><span>Pkl</span><strong>Unofficial</strong></a>
+    <nav class="topnav" aria-label="Primary"><a href="../learn/">Getting Started</a><a href="../reference/api.html">API Reference</a><a href="../reference/language.html">Language Spec</a></nav>
+    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
+    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <div id="site-shell" class="site-shell">
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span><small>How Pkl files compose through declarations, imports, amends, and extends.</small></a><a class="nav-link" href="../learn/authoring-templates.html"><span>Authoring Templates</span><small>How to design reusable Pkl templates, environment overlays, and extension points.</small></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span><small>Object bodies, member lookup, listings, mappings, amendments, and PCF shape.</small></a><a class="nav-link" href="../learn/functions-and-control-flow.html"><span>Functions and Control Flow</span><small>Conditionals, operators, function declarations, lambdas, calls, and callable values.</small></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span><small>Primitive annotations, nullable values, unions, classes, callables, and numeric predicates.</small></a><a class="nav-link" href="../learn/classes-and-methods.html"><span>Classes and Methods</span><small>Class contracts, defaults, typed objects, inheritance, methods, and current support.</small></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span><small>Practical patterns for source-backed module graphs and cache-aware edits.</small></a><a class="nav-link" href="../learn/constraints-in-practice.html"><span>Constraints in Practice</span><small>Practical patterns for numeric constraints, type aliases, predicate factories, and diagnostics.</small></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span><small>Parse, check, eval, PCF rendering, and current output-format boundaries.</small></a><a class="nav-link" href="../learn/debugging-diagnostics.html"><span>Debugging and Diagnostics</span><small>How to reduce broken Pkl modules, inspect parser/typechecker/evaluator stages, and read current diagnostics.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span><small>A compact map of Pkl syntax accepted by the parser and implemented semantically.</small></a><a class="nav-link" href="../reference/operators.html"><span>Operators Reference</span><small>Expression operators, precedence, narrowing behavior, and implementation notes.</small></a><a class="nav-link" href="../reference/collections.html"><span>Collections Reference</span><small>Listing and Mapping syntax, typing, subscript access, rendering shape, and current gaps.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/module-system.html"><span>Module System Reference</span><small>Module declarations, imports, amends, extends, source graphs, and cache boundaries.</small></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span><small>Evaluation, typechecking, imports, constraints, and renderer semantics.</small></a><a class="nav-link" href="../reference/diagnostics.html"><span>Diagnostics Reference</span><small>Diagnostic stages, failure shapes, current messages, and future editor integration.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span><small>Current pkl: module support and roadmap boundaries for stdlib compatibility.</small></a><a class="nav-link" href="../reference/output-formats.html"><span>Output Formats</span><small>PCF output today, planned JSON/YAML/properties/plist renderers, and renderer compatibility rules.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a><a class="nav-link is-active" href="../ecosystem/upstream-fixtures.html"><span>Upstream Fixtures</span><small>How Apple Pkl fixtures are used, what parse-only means, and how gold output should guide compatibility.</small></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span><small>How this documentation relates to Apple Pkl, upstream fixtures, pkspec, and roadmap slices.</small></a><a class="nav-link" href="../ecosystem/contributor-workflow.html"><span>Contributor Workflow</span><small>How to update parser, evaluator, typechecker, docs, specs, and generated output together.</small></a></div></aside>
+    <main class="content">
+      <article class="doc">
+        <header class="doc-header">
+          <p class="section-label">Ecosystem</p>
+          <h1>Upstream Fixtures</h1>
+          <p>How Apple Pkl fixtures are used, what parse-only means, and how gold output should guide compatibility.</p>
+        </header>
+        <div class="markdown-body"><h1>Upstream Fixtures</h1>
+<p>The repository vendors Apple Pkl as a submodule and uses selected fixture slices
+to keep compatibility honest.</p>
+<h2>Fixture Roots</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>third_party/apple-pkl/docs</code></td>
+<td>Upstream documentation and examples</td>
+</tr>
+<tr>
+<td><code>third_party/apple-pkl/stdlib</code></td>
+<td>Upstream standard library modules</td>
+</tr>
+<tr>
+<td><code>third_party/apple-pkl/pkl-core/src/test/files/LanguageSnippetTests/input</code></td>
+<td>source snippets</td>
+</tr>
+<tr>
+<td><code>third_party/apple-pkl/pkl-core/src/test/files/LanguageSnippetTests/output</code></td>
+<td>expected output and errors</td>
+</tr>
+</tbody>
+</table>
+<h2>Parse Suite</h2>
+<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">./scripts/upstream-parse-suite.sh</span></span>
+<span class="line"></span></code></pre>
+<p>The parse suite answers one question: can the parser accept this source and
+preserve enough structure to move on?</p>
+<p>It does not claim that the evaluator, typechecker, stdlib, or renderer supports
+the fixture.</p>
+<h2>Smoke Suite</h2>
+<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">./scripts/upstream-smoke.sh</span></span>
+<span class="line"></span></code></pre>
+<p>Smoke fixtures are stronger. They exercise selected upstream examples through
+the native CLI and compare expected behavior for implemented slices.</p>
+<h2>Gold Output</h2>
+<p>Gold files under upstream <code>output</code> are useful for renderer work. PCF output in
+this port should match Apple Pkl byte-for-byte for fixtures that are declared
+compatible.</p>
+<p>When a gold diff appears, classify it:</p>
+<ul>
+<li>
+<p>evaluator produced the wrong value</p>
+</li>
+<li>
+<p>renderer formatted the right value incorrectly</p>
+</li>
+<li>
+<p>stdlib behavior is missing</p>
+</li>
+<li>
+<p>fixture uses an unsupported language feature</p>
+</li>
+</ul>
+<h2>Writing Docs from Fixtures</h2>
+<p>Do not copy upstream documentation structure. Use fixtures to decide what must
+be explained, then write the local docs around this site's reader jobs:</p>
+<ul>
+<li>
+<p>Learn: how to use the feature</p>
+</li>
+<li>
+<p>Reference: exact syntax or semantic rule</p>
+</li>
+<li>
+<p>Status: whether the port supports it</p>
+</li>
+<li>
+<p>Compatibility: how it maps to Apple Pkl</p>
+</li>
+</ul>
+<p>This keeps the site from inheriting the upstream information architecture while
+still respecting upstream behavior.</p>
+</div>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

@@ -184,11 +184,17 @@ test "site theme stays neutral and markdown first" {
 ///|
 test "documentation covers learning api language and ecosystem paths" {
   let expected = [
-    "docs/content/learn/modules.md", "docs/content/learn/objects-and-collections.md",
-    "docs/content/learn/types-and-constraints.md", "docs/content/learn/imports-and-modules.md",
-    "docs/content/learn/evaluation-and-output.md", "docs/content/reference/syntax.md",
+    "docs/content/learn/authoring-templates.md", "docs/content/learn/classes-and-methods.md",
+    "docs/content/learn/constraints-in-practice.md", "docs/content/learn/debugging-diagnostics.md",
+    "docs/content/learn/functions-and-control-flow.md", "docs/content/learn/modules.md",
+    "docs/content/learn/objects-and-collections.md", "docs/content/learn/types-and-constraints.md",
+    "docs/content/learn/imports-and-modules.md", "docs/content/learn/evaluation-and-output.md",
+    "docs/content/reference/syntax.md", "docs/content/reference/collections.md",
+    "docs/content/reference/diagnostics.md", "docs/content/reference/module-system.md",
+    "docs/content/reference/operators.md", "docs/content/reference/output-formats.md",
     "docs/content/reference/semantics.md", "docs/content/reference/stdlib.md", "docs/content/reference/api.md",
-    "docs/content/ecosystem/compatibility.md",
+    "docs/content/ecosystem/compatibility.md", "docs/content/ecosystem/contributor-workflow.md",
+    "docs/content/ecosystem/upstream-fixtures.md",
   ]
   for path in expected {
     inspect(@fs.path_exists(path), content="true")
@@ -199,4 +205,14 @@ test "documentation covers learning api language and ecosystem paths" {
   inspect(language.contains("Syntax Map"), content="true")
   inspect(language.contains("Semantic Model"), content="true")
   inspect(language.contains("Compatibility Boundary"), content="true")
+  let operators = @fs.read_file_to_string("docs/content/reference/operators.md") catch {
+    _ => ""
+  }
+  inspect(operators.contains("Precedence Ladder"), content="true")
+  let templates = @fs.read_file_to_string(
+    "docs/content/learn/authoring-templates.md",
+  ) catch {
+    _ => ""
+  }
+  inspect(templates.contains("Template Contract"), content="true")
 }

@@ -13,11 +13,13 @@ order: 1
 The site is organized around three reader jobs:
 
 - **Learn Pkl**: move from module shape to objects, collections, types,
-  constraints, imports, evaluation, and output.
+  templates, functions, classes, constraints, imports, debugging, evaluation,
+  and output.
 - **API Reference**: map the parser, evaluator, typechecker, renderer, CLI, and
   analysis-session entry points exposed by this MoonBit implementation.
-- **Language Spec**: separate syntax, semantics, standard library expectations,
-  and implementation status so readers can tell what is Pkl and what is port
+- **Language Spec**: separate syntax, operators, module rules, semantics,
+  diagnostics, standard library expectations, output formats, and
+  implementation status so readers can tell what is Pkl and what is port
   maturity.
 
 ## Why This Structure
@@ -37,13 +39,25 @@ matters.
 ## Map
 
 - **Getting Started**: the shortest route from a first module to local CLI use.
+- **Authoring Templates**: how to shape reusable base modules and environment
+  overlays.
+- **Functions and Control Flow**: conditionals, operators, declarations,
+  lambdas, and callable values.
+- **Classes and Methods**: class contracts, defaults, inheritance, typed
+  objects, and method calls.
 - **Modules and Imports**: module declarations, `amends`, `extends`, aliases,
   source graphs, and cache boundaries.
 - **Objects and Collections**: object bodies, member lookup, listings, mappings,
   amendments, and rendering shape.
 - **Types and Constraints**: primitive annotations, nullable types, collection
   generics, unions, classes, callable annotations, and numeric constraints.
-- **Language Spec**: syntax map, semantic model, compatibility boundary, and
-  pointers to the executable pkspec contract.
+- **Constraints in Practice**: how to apply built-ins, type aliases, predicate
+  factories, class property constraints, and callable boundaries.
+- **Debugging and Diagnostics**: stage failures through parse, check, eval,
+  imports, and rendering.
+- **Language Spec**: syntax map, operator rules, module system, semantic model,
+  compatibility boundary, and pointers to the executable pkspec contract.
 - **Standard Library**: current `pkl:` support and the roadmap for `pkl:base`,
   `pkl:math`, `pkl:reflect`, `pkl:test`, and I/O-adjacent built-ins.
+- **Upstream Fixtures**: how Apple Pkl snippets and gold files guide
+  compatibility without inheriting the upstream docs structure.
