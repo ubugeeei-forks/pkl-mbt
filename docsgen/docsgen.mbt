@@ -260,25 +260,43 @@ fn home_tracks_html() -> String {
 }
 
 ///|
-fn brand_sigil_html() -> String {
+fn brand_mark_html() -> String {
   (
-    #|<svg class="brand-sigil" viewBox="0 0 420 420" role="img" aria-label="pkl-mbt parser analysis renderer brand mark">
-    #|  <g class="sigil-orbit" transform-origin="210 210">
-    #|    <circle cx="210" cy="210" r="142"></circle>
-    #|    <path d="M210 68v-42M210 394v-42M68 210H26M394 210h-42"></path>
-    #|    <animateTransform attributeName="transform" type="rotate" from="0 210 210" to="360 210 210" dur="28s" repeatCount="indefinite"></animateTransform>
+    #|<svg class="brand-mark" viewBox="0 0 520 360" role="img" aria-label="pkl-mbt object grammar brand mark">
+    #|  <g class="mark-field" aria-hidden="true">
+    #|    <path class="mark-rule" d="M48 84H156"></path>
+    #|    <path class="mark-rule" d="M48 180H112"></path>
+    #|    <path class="mark-rule" d="M48 276H156"></path>
+    #|    <path class="mark-rule" d="M364 84h108"></path>
+    #|    <path class="mark-rule" d="M408 180h64"></path>
+    #|    <path class="mark-rule" d="M364 276h108"></path>
     #|  </g>
-    #|  <g class="sigil-flow">
-    #|    <path d="M105 210h72"></path>
-    #|    <path d="M243 210h72"></path>
-    #|    <path d="M210 105v72"></path>
-    #|    <path d="M210 243v72"></path>
+    #|  <g class="mark-brace">
+    #|    <path d="M214 54c-42 0-58 21-58 54v26c0 25-16 41-46 46 30 5 46 21 46 46v26c0 33 16 54 58 54"></path>
+    #|    <path d="M306 54c42 0 58 21 58 54v26c0 25 16 41 46 46-30 5-46 21-46 46v26c0 33-16 54-58 54"></path>
     #|  </g>
-    #|  <image href="assets/pkl-icon.svg" x="164" y="164" width="92" height="92"></image>
-    #|  <text x="210" y="48" text-anchor="middle">parser</text>
-    #|  <text x="210" y="382" text-anchor="middle">renderer</text>
-    #|  <text x="54" y="216" text-anchor="middle">cst</text>
-    #|  <text x="366" y="216" text-anchor="middle">api</text>
+    #|  <g class="mark-flow">
+    #|    <path d="M88 92h68c26 0 40 20 54 40l22 32"></path>
+    #|    <path d="M88 268h68c26 0 40-20 54-40l22-32"></path>
+    #|    <path d="M288 164l22-32c14-20 28-40 54-40h68"></path>
+    #|    <path d="M288 196l22 32c14 20 28 40 54 40h68"></path>
+    #|  </g>
+    #|  <g class="mark-tokens" aria-hidden="true">
+    #|    <rect x="60" y="72" width="34" height="24" rx="3"></rect>
+    #|    <rect x="60" y="252" width="34" height="24" rx="3"></rect>
+    #|    <rect x="426" y="72" width="34" height="24" rx="3"></rect>
+    #|    <rect x="426" y="252" width="34" height="24" rx="3"></rect>
+    #|    <rect x="246" y="52" width="28" height="18" rx="2"></rect>
+    #|    <rect x="246" y="290" width="28" height="18" rx="2"></rect>
+    #|  </g>
+    #|  <g class="mark-core">
+    #|    <rect class="mark-plate" x="214" y="134" width="92" height="92" rx="18"></rect>
+    #|    <image href="assets/pkl-icon.svg" x="230" y="150" width="60" height="60"></image>
+    #|  </g>
+    #|  <g class="mark-pulse" aria-hidden="true">
+    #|    <circle cx="232" cy="164" r="3"><animate attributeName="opacity" values=".18;.82;.18" dur="4.8s" repeatCount="indefinite"></animate></circle>
+    #|    <circle cx="288" cy="196" r="3"><animate attributeName="opacity" values=".82;.18;.82" dur="4.8s" repeatCount="indefinite"></animate></circle>
+    #|  </g>
     #|</svg>
   )
 }
@@ -289,7 +307,7 @@ fn render_home_page(current : DocPage, pages : Array[DocPage]) -> String {
   let escaped_description = html_escape(current.description)
   let top = top_links(current, pages)
   let tracks = home_tracks_html()
-  let sigil = brand_sigil_html()
+  let mark = brand_mark_html()
   (
     $|<!doctype html>
     $|<html lang="en">
@@ -310,7 +328,7 @@ fn render_home_page(current : DocPage, pages : Array[DocPage]) -> String {
     $|        <h1 id="home-title">pkl-mbt</h1>
     $|        <p class="home-lede">Learn the implemented Pkl subset, read the MoonBit package API, and track compatibility without blending this fork into Apple's official docs.</p>
     $|      </div>
-    $|      \{sigil}
+    $|      \{mark}
     $|    </section>
     $|    <nav class="home-index" aria-label="Primary">\{top}</nav>
     $|    \{tracks}
@@ -434,16 +452,20 @@ fn site_css() -> String {
   (
     #|:root {
     #|  color-scheme: dark;
-    #|  --paper: #0d0d0b;
+    #|  --paper: #090b07;
     #|  --bg: var(--paper);
-    #|  --surface: #171714;
-    #|  --ink: #f3efe6;
-    #|  --muted: #969188;
-    #|  --line: rgba(243, 239, 230, 0.16);
-    #|  --line-strong: rgba(243, 239, 230, 0.34);
-    #|  --accent: #df8b96;
-    #|  --code: #050505;
-    #|  --code-text: #f3efe6;
+    #|  --surface: #12150f;
+    #|  --surface-raised: #171b13;
+    #|  --ink: #edf2df;
+    #|  --muted: #9ba48b;
+    #|  --quiet: #626b55;
+    #|  --line: rgba(237, 242, 223, 0.15);
+    #|  --line-strong: rgba(237, 242, 223, 0.32);
+    #|  --accent: #c8d987;
+    #|  --accent-deep: #6b9543;
+    #|  --accent-warm: #d0b36a;
+    #|  --code: #070806;
+    #|  --code-text: #edf2df;
     #|}
     #|
     #|* {
@@ -481,7 +503,7 @@ fn site_css() -> String {
     #|
     #|.brand-system {
     #|  display: grid;
-    #|  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+    #|  grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
     #|  gap: clamp(36px, 7vw, 96px);
     #|  align-items: center;
     #|}
@@ -501,9 +523,9 @@ fn site_css() -> String {
     #|}
     #|
     #|.home-brand strong {
-    #|  border: 1px solid rgba(223, 139, 150, 0.35);
+    #|  border: 1px solid rgba(208, 179, 106, 0.42);
     #|  border-radius: 999px;
-    #|  color: var(--accent);
+    #|  color: var(--accent-warm);
     #|  padding: 3px 8px;
     #|  font-size: 11px;
     #|  line-height: 1;
@@ -547,40 +569,65 @@ fn site_css() -> String {
     #|.home-lede {
     #|  width: min(720px, 100%);
     #|  margin: 26px 0 0;
-    #|  color: #d5d0c6;
+    #|  color: #d9deca;
     #|  font-size: clamp(17px, 1.8vw, 21px);
     #|  line-height: 1.48;
     #|}
     #|
-    #|.brand-sigil {
-    #|  width: min(420px, 100%);
+    #|.brand-mark {
+    #|  width: min(520px, 100%);
     #|  justify-self: center;
-    #|  overflow: hidden;
+    #|  overflow: visible;
     #|}
     #|
-    #|.brand-sigil circle,
-    #|.brand-sigil path {
-    #|  fill: none;
-    #|  stroke: var(--line-strong);
-    #|  stroke-width: 1.5;
+    #|.brand-mark path,
+    #|.brand-mark rect,
+    #|.brand-mark circle {
     #|  vector-effect: non-scaling-stroke;
     #|}
     #|
-    #|.brand-sigil .sigil-flow path {
-    #|  stroke: rgba(243, 239, 230, 0.28);
-    #|  stroke-dasharray: 6 10;
-    #|  animation: brand-dash 7s linear infinite;
+    #|.brand-mark .mark-rule {
+    #|  fill: none;
+    #|  stroke: rgba(237, 242, 223, 0.18);
+    #|  stroke-width: 1;
     #|}
     #|
-    #|.brand-sigil text {
-    #|  fill: var(--muted);
-    #|  font: 700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    #|  text-transform: uppercase;
+    #|.brand-mark .mark-brace path {
+    #|  fill: none;
+    #|  stroke: var(--accent);
+    #|  stroke-width: 1.6;
+    #|  stroke-linecap: round;
+    #|  opacity: 0.7;
     #|}
     #|
-    #|@keyframes brand-dash {
+    #|.brand-mark .mark-flow path {
+    #|  fill: none;
+    #|  stroke: var(--accent-deep);
+    #|  stroke-width: 1.4;
+    #|  stroke-linecap: round;
+    #|  stroke-dasharray: 10 16;
+    #|  animation: mark-flow 9s linear infinite;
+    #|}
+    #|
+    #|.brand-mark .mark-tokens rect {
+    #|  fill: var(--paper);
+    #|  stroke: rgba(200, 217, 135, 0.34);
+    #|  stroke-width: 1;
+    #|}
+    #|
+    #|.brand-mark .mark-plate {
+    #|  fill: var(--surface-raised);
+    #|  stroke: rgba(200, 217, 135, 0.46);
+    #|  stroke-width: 1;
+    #|}
+    #|
+    #|.brand-mark .mark-pulse circle {
+    #|  fill: var(--accent);
+    #|}
+    #|
+    #|@keyframes mark-flow {
     #|  to {
-    #|    stroke-dashoffset: -96;
+    #|    stroke-dashoffset: -156;
     #|  }
     #|}
     #|
@@ -679,9 +726,9 @@ fn site_css() -> String {
     #|}
     #|
     #|.brand strong {
-    #|  border: 1px solid rgba(223, 139, 150, 0.34);
+    #|  border: 1px solid rgba(208, 179, 106, 0.42);
     #|  border-radius: 999px;
-    #|  color: var(--accent);
+    #|  color: var(--accent-warm);
     #|  padding: 3px 8px;
     #|  font-size: 11px;
     #|  line-height: 1;
@@ -959,8 +1006,8 @@ fn site_css() -> String {
     #|    grid-template-columns: 1fr;
     #|  }
     #|
-    #|  .brand-sigil {
-    #|    width: min(300px, 100%);
+    #|  .brand-mark {
+    #|    width: min(360px, 100%);
     #|  }
     #|
     #|  .home-index {

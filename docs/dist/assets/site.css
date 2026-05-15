@@ -1,15 +1,19 @@
 :root {
   color-scheme: dark;
-  --paper: #0d0d0b;
+  --paper: #090b07;
   --bg: var(--paper);
-  --surface: #171714;
-  --ink: #f3efe6;
-  --muted: #969188;
-  --line: rgba(243, 239, 230, 0.16);
-  --line-strong: rgba(243, 239, 230, 0.34);
-  --accent: #df8b96;
-  --code: #050505;
-  --code-text: #f3efe6;
+  --surface: #12150f;
+  --surface-raised: #171b13;
+  --ink: #edf2df;
+  --muted: #9ba48b;
+  --quiet: #626b55;
+  --line: rgba(237, 242, 223, 0.15);
+  --line-strong: rgba(237, 242, 223, 0.32);
+  --accent: #c8d987;
+  --accent-deep: #6b9543;
+  --accent-warm: #d0b36a;
+  --code: #070806;
+  --code-text: #edf2df;
 }
 
 * {
@@ -47,7 +51,7 @@ body.home-page {
 
 .brand-system {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
   gap: clamp(36px, 7vw, 96px);
   align-items: center;
 }
@@ -67,9 +71,9 @@ body.home-page {
 }
 
 .home-brand strong {
-  border: 1px solid rgba(223, 139, 150, 0.35);
+  border: 1px solid rgba(208, 179, 106, 0.42);
   border-radius: 999px;
-  color: var(--accent);
+  color: var(--accent-warm);
   padding: 3px 8px;
   font-size: 11px;
   line-height: 1;
@@ -113,40 +117,65 @@ body.home-page {
 .home-lede {
   width: min(720px, 100%);
   margin: 26px 0 0;
-  color: #d5d0c6;
+  color: #d9deca;
   font-size: clamp(17px, 1.8vw, 21px);
   line-height: 1.48;
 }
 
-.brand-sigil {
-  width: min(420px, 100%);
+.brand-mark {
+  width: min(520px, 100%);
   justify-self: center;
-  overflow: hidden;
+  overflow: visible;
 }
 
-.brand-sigil circle,
-.brand-sigil path {
-  fill: none;
-  stroke: var(--line-strong);
-  stroke-width: 1.5;
+.brand-mark path,
+.brand-mark rect,
+.brand-mark circle {
   vector-effect: non-scaling-stroke;
 }
 
-.brand-sigil .sigil-flow path {
-  stroke: rgba(243, 239, 230, 0.28);
-  stroke-dasharray: 6 10;
-  animation: brand-dash 7s linear infinite;
+.brand-mark .mark-rule {
+  fill: none;
+  stroke: rgba(237, 242, 223, 0.18);
+  stroke-width: 1;
 }
 
-.brand-sigil text {
-  fill: var(--muted);
-  font: 700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  text-transform: uppercase;
+.brand-mark .mark-brace path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.7;
 }
 
-@keyframes brand-dash {
+.brand-mark .mark-flow path {
+  fill: none;
+  stroke: var(--accent-deep);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 10 16;
+  animation: mark-flow 9s linear infinite;
+}
+
+.brand-mark .mark-tokens rect {
+  fill: var(--paper);
+  stroke: rgba(200, 217, 135, 0.34);
+  stroke-width: 1;
+}
+
+.brand-mark .mark-plate {
+  fill: var(--surface-raised);
+  stroke: rgba(200, 217, 135, 0.46);
+  stroke-width: 1;
+}
+
+.brand-mark .mark-pulse circle {
+  fill: var(--accent);
+}
+
+@keyframes mark-flow {
   to {
-    stroke-dashoffset: -96;
+    stroke-dashoffset: -156;
   }
 }
 
@@ -245,9 +274,9 @@ body.home-page {
 }
 
 .brand strong {
-  border: 1px solid rgba(223, 139, 150, 0.34);
+  border: 1px solid rgba(208, 179, 106, 0.42);
   border-radius: 999px;
-  color: var(--accent);
+  color: var(--accent-warm);
   padding: 3px 8px;
   font-size: 11px;
   line-height: 1;
@@ -525,8 +554,8 @@ body.home-page {
     grid-template-columns: 1fr;
   }
 
-  .brand-sigil {
-    width: min(300px, 100%);
+  .brand-mark {
+    width: min(360px, 100%);
   }
 
   .home-index {
