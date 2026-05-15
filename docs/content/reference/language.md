@@ -7,13 +7,16 @@ order: 110
 
 # Language Spec
 
-This page is the reader-facing shape of the language contract. The executable
-contract remains in `specs/Spec.pkl` and `specs/Test.pkl`.
+This page is the reader-facing shape of the language contract. The official Pkl
+documentation and CLI behavior remain the source of truth; this page exists to
+make the concepts easier to scan.
 
 ## Syntax Map
 
 Use **Syntax Reference** for the compact grammar map. The high-level shape is:
 
+- values: comments, scalar literals, strings, null, durations, data sizes, and
+  interpolation
 - modules: declarations, imports, relations, bindings, and declarations
 - module system: source graphs, `pkl:` built-ins, cache boundaries, and
   relation failures
@@ -23,13 +26,19 @@ Use **Syntax Reference** for the compact grammar map. The high-level shape is:
   amendments
 - types: primitives, nullable types, collections, unions, aliases, classes, and
   constrained annotations
+- resources: resource reads, globbed reads, resource policies, and external
+  readers
+- projects: `PklProject`, dependency resolution, package metadata, and package
+  URIs
+- advanced syntax: generators, spreads, predicates, receiver keywords,
+  annotations, casts, and glob patterns
 
 ## Expressions
 
-The parser accepts integer arithmetic, booleans, strings, `null`, identifiers,
-parentheses, object literals, collection literals, member access, calls,
-lambdas, conditionals, imports, and a broad slice of upstream parser fixtures.
-Use **Operators Reference** for precedence and narrowing behavior.
+Pkl expressions include integer arithmetic, booleans, strings, `null`,
+identifiers, parentheses, object literals, collection literals, member access,
+calls, lambdas, conditionals, imports, and operators. Use **Operators
+Reference** for precedence and narrowing behavior.
 
 ## Modules
 
@@ -40,42 +49,60 @@ Supported module-level forms include:
 - imports with aliases
 - top-level properties
 - `local` module bindings
-- class, function, and typealias declarations for the implemented subset
+- class, function, and typealias declarations
 
 Use **Module System Reference** for import resolution, source graph semantics,
-`amends`, `extends`, and the `AnalysisSession` cache boundary.
+`amends`, and `extends`.
 
 ## Types
 
-Implemented typechecking covers primitive types, nullable types, generic
-collections, union-style narrowing, class inheritance, imported class metadata,
-and constrained annotations in the supported numeric slice.
+Pkl typechecking covers primitive types, nullable types, collections, union-style
+narrowing, class inheritance, imported class metadata, and constrained
+annotations.
+
+## Values
+
+Use **Values Reference** for comments, numeric bases, booleans, strings,
+interpolation, custom string delimiters, null handling, `Duration`, and
+`DataSize`.
+
+## Resources
+
+Use **Resources Reference** for `read`, `read?`, `read*`, built-in URI schemes,
+allowlists, caching, and external readers.
+
+## Projects and Packages
+
+Use **Projects Reference** for `PklProject`, package metadata, dependencies,
+local package testing, package URIs, and publishing boundaries.
+
+## Advanced Features
+
+Use **Advanced Reference** for `new`, `let`, type tests, casts, annotations,
+anonymous functions, generators, spreads, member predicates, receiver keywords,
+glob patterns, name resolution, and reserved names.
 
 ## Semantic Model
 
-Pkl evaluation produces a structured module value. This implementation models
-that value graph with runtime values for primitives, objects, listings, mappings,
-classes, and callables.
+Pkl evaluation produces a structured module value made from primitives, objects,
+listings, mappings, classes, and callables.
 
 The typechecker runs over the parsed program before evaluation and reports
 diagnostics for mismatched annotations, missing members, invalid callable calls,
 and supported constraint failures.
 
-`AnalysisSession` ties semantics to a source graph: imported modules are parsed,
-typechecked, cached, and evaluated through ripple-backed queries.
+Imports tie semantics to a source graph: imported modules must be resolved,
+checked, and evaluated before dependent expressions can complete.
 
 ## Standard Library
 
-The standard library surface is deliberately narrow today. `pkl:math.maxInt32`
-and a targeted `pkl:test.catch` flow are available; broad `pkl:base`,
-`pkl:reflect`, Regex, Duration, DataSize, Bytes, and I/O built-ins are roadmap
-work.
+Use **Standard Library** for the `pkl:` modules, core built-ins, and links to the
+official reference when behavior is too broad for this compact guide.
 
 ## Output Model
 
-Evaluation output is PCF today. JSON, YAML, plist, and properties should be
-treated as planned renderers, not available features. Use **Output Formats** for
-the renderer-specific roadmap and compatibility rules.
+Use **Output Formats** for PCF, JSON, YAML, plist, properties, and the way CLI
+renderers connect evaluated values to downstream files.
 
 ## Diagnostics
 
@@ -88,16 +115,14 @@ editor-integration direction.
 The docs use three labels in prose:
 
 - **Pkl model**: the language concept readers should learn.
-- **Current implementation**: what this MoonBit port can parse, check, evaluate,
-  or render now.
-- **Roadmap**: behavior tracked in `specs/Roadmap.pkl` but not yet supported.
+- **Official source**: where upstream docs, examples, or CLI behavior define the
+  rule.
+- **Editorial note**: why this site presents or groups the material differently.
 
-The parser can accept syntax that later semantic layers do not fully support.
-That is intentional, but every user-facing page should make the boundary clear.
+Every user-facing page should make the boundary clear when this site is
+summarizing, reorganizing, or adding commentary around official material.
 
 ## Compatibility Notes
 
-The parser is intentionally ahead of the evaluator and typechecker. Some syntax
-parses as tolerant or unsupported placeholders until semantic support lands.
-Stdlib coverage is still narrow, with `pkl:math.maxInt32` and `pkl:test.catch`
-available today.
+Compatibility notes should point readers back to official docs, release notes,
+or source examples when exact behavior matters.

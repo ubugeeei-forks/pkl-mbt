@@ -1,7 +1,7 @@
 ---
 title: Classes and Methods
 section: Learn
-description: Class contracts, defaults, typed objects, inheritance, methods, and current support.
+description: Class contracts, defaults, typed objects, inheritance, and methods.
 order: 55
 ---
 
@@ -31,8 +31,8 @@ server: Server = new Server {
 }
 ```
 
-The implementation checks supplied members against the class contract and
-materializes class defaults during evaluation for the implemented subset.
+Pkl checks supplied members against the class contract and materializes defaults
+when the typed object omits them.
 
 ## Defaults as Documentation
 
@@ -60,9 +60,9 @@ class HttpEndpoint extends Endpoint {
 }
 ```
 
-The current implementation merges inherited property contracts and defaults for
-the supported class model. Generic classes and deeper external class behavior
-are roadmap work.
+Pkl merges inherited property contracts and defaults through the class model. Use
+the official reference for exhaustive behavior around generic classes and
+external class integration.
 
 ## Methods
 
@@ -80,7 +80,7 @@ label = service.label("prod")
 ```
 
 Method declarations are kept separate from object value members. Method calls
-bind the receiver and arguments for the implemented method invocation path.
+bind the receiver and arguments at the call boundary.
 
 ## Imported Contracts
 
@@ -94,21 +94,19 @@ person: library.Person = new library.Person {
 }
 ```
 
-This is an important source-graph feature: host tools should set all relevant
-sources in `AnalysisSession` before checking or evaluating.
+This keeps contracts reusable without forcing every module to define the same
+class locally.
 
-## Current Boundaries
-
-Implemented today:
+## What to Practice
 
 - class property annotations and defaults
 - typed object checking
 - typed object default materialization
 - inheritance for property contracts and defaults
-- imported class metadata for supported qualified names
-- method declarations and calls in the supported slice
+- imported class contracts through qualified names
+- method declarations and calls
 
-Roadmap:
+Then move to deeper examples:
 
 - generic class parameters
 - broader stdlib class integration

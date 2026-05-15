@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Implementation Status - Pkl</title>
-  <meta name="description" content="What works today and where compatibility is still thin.">
+  <title>Coverage Status - Pkl</title>
+  <meta name="description" content="What this unofficial site covers and where it still needs work.">
   <link rel="icon" type="image/svg+xml" href="../assets/pkl-icon.svg">
   <link rel="stylesheet" href="../assets/site.css">
 </head>
@@ -16,18 +16,17 @@
     <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
   </header>
   <div id="site-shell" class="site-shell">
-    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span></a><a class="nav-link" href="../learn/authoring-templates.html"><span>Authoring Templates</span></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span></a><a class="nav-link" href="../learn/functions-and-control-flow.html"><span>Functions and Control Flow</span></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span></a><a class="nav-link" href="../learn/classes-and-methods.html"><span>Classes and Methods</span></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span></a><a class="nav-link" href="../learn/constraints-in-practice.html"><span>Constraints in Practice</span></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span></a><a class="nav-link" href="../learn/debugging-diagnostics.html"><span>Debugging and Diagnostics</span></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span></a><a class="nav-link" href="../reference/operators.html"><span>Operators Reference</span></a><a class="nav-link" href="../reference/collections.html"><span>Collections Reference</span></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span></a><a class="nav-link" href="../reference/module-system.html"><span>Module System Reference</span></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span></a><a class="nav-link" href="../reference/diagnostics.html"><span>Diagnostics Reference</span></a><a class="nav-link is-active" href="../reference/status.html"><span>Implementation Status</span></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span></a><a class="nav-link" href="../reference/output-formats.html"><span>Output Formats</span></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span></a><a class="nav-link" href="../ecosystem/upstream-fixtures.html"><span>Upstream Fixtures</span></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span></a><a class="nav-link" href="../ecosystem/contributor-workflow.html"><span>Contributor Workflow</span></a></div></aside>
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span></a><a class="nav-link" href="../learn/values-and-literals.html"><span>Values and Literals</span></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span></a><a class="nav-link" href="../learn/authoring-templates.html"><span>Authoring Templates</span></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span></a><a class="nav-link" href="../learn/functions-and-control-flow.html"><span>Functions and Control Flow</span></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span></a><a class="nav-link" href="../learn/classes-and-methods.html"><span>Classes and Methods</span></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span></a><a class="nav-link" href="../learn/constraints-in-practice.html"><span>Constraints in Practice</span></a><a class="nav-link" href="../learn/resources-and-readers.html"><span>Resources and Readers</span></a><a class="nav-link" href="../learn/projects-and-packages.html"><span>Projects and Packages</span></a><a class="nav-link" href="../learn/advanced-language-features.html"><span>Advanced Language Features</span></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span></a><a class="nav-link" href="../learn/debugging-diagnostics.html"><span>Debugging and Diagnostics</span></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span></a><a class="nav-link" href="../reference/values.html"><span>Values Reference</span></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span></a><a class="nav-link" href="../reference/operators.html"><span>Operators Reference</span></a><a class="nav-link" href="../reference/collections.html"><span>Collections Reference</span></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span></a><a class="nav-link" href="../reference/module-system.html"><span>Module System Reference</span></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span></a><a class="nav-link" href="../reference/resources.html"><span>Resources Reference</span></a><a class="nav-link" href="../reference/projects.html"><span>Projects Reference</span></a><a class="nav-link" href="../reference/diagnostics.html"><span>Diagnostics Reference</span></a><a class="nav-link" href="../reference/advanced.html"><span>Advanced Reference</span></a><a class="nav-link is-active" href="../reference/status.html"><span>Coverage Status</span></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span></a><a class="nav-link" href="../reference/output-formats.html"><span>Output Formats</span></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span></a><a class="nav-link" href="../ecosystem/upstream-fixtures.html"><span>Upstream Fixtures</span></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span></a><a class="nav-link" href="../ecosystem/contributor-workflow.html"><span>Contributor Workflow</span></a></div></aside>
     <main class="content">
       <article class="doc">
         <header class="doc-header">
           <p class="section-label">Reference</p>
-          <h1>Implementation Status</h1>
-          <p>What works today and where compatibility is still thin.</p>
+          <h1>Coverage Status</h1>
+          <p>What this unofficial site covers and where it still needs work.</p>
         </header>
-        <div class="markdown-body"><h1>Implementation Status</h1>
-<p>pkl-mbt is not a full replacement for Apple Pkl yet. The current port is most
-useful as a pure MoonBit core for parser, evaluator, typechecker, and
-incremental-analysis experiments.</p>
+        <div class="markdown-body"><h1>Coverage Status</h1>
+<p>This page tracks documentation coverage, not Pkl implementation status. The
+official Pkl project and CLI remain the source of truth for language behavior.</p>
 <table>
 <thead>
 <tr>
@@ -37,93 +36,64 @@ incremental-analysis experiments.</p>
 </thead>
 <tbody>
 <tr>
-<td>Parser</td>
-<td>Broad parser-fixture acceptance with some tolerant placeholders.</td>
+<td>Learn</td>
+<td>Linear path from installation to values, modules, objects, functions, types, classes, constraints, resources, projects, advanced syntax, evaluation, and debugging.</td>
 </tr>
 <tr>
-<td>Interpreter</td>
-<td>Arithmetic, objects, imports, collections, classes, calls, constraints, and PCF output for the implemented slice.</td>
+<td>Reference</td>
+<td>Values, syntax, operators, collections, resources, projects, module system, semantics, diagnostics, stdlib, and output formats.</td>
 </tr>
 <tr>
-<td>Typechecker</td>
-<td>Primitive, nullable, collection, union, call, class, import, and numeric constrained annotation coverage.</td>
+<td>CLI/API</td>
+<td>Reader-facing command and integration surfaces.</td>
 </tr>
 <tr>
-<td>Stdlib</td>
-<td>Very small selected surface.</td>
-</tr>
-<tr>
-<td>Renderers</td>
-<td>PCF is available; JSON/YAML/plist/properties are future work.</td>
+<td>Compatibility</td>
+<td>Notes on how this site relates to official docs, release notes, and examples.</td>
 </tr>
 </tbody>
 </table>
-<h2>Contract Sources</h2>
-<p>Use these files when implementation behavior and documentation need to agree:</p>
+<h2>Coverage Gaps</h2>
 <ul>
 <li>
-<p><code>specs/Spec.pkl</code></p>
+<p>more runnable examples for package projects</p>
 </li>
 <li>
-<p><code>specs/Test.pkl</code></p>
+<p>deeper standard-library examples</p>
 </li>
 <li>
-<p><code>specs/Roadmap.pkl</code></p>
+<p>richer comparison with official package documentation</p>
 </li>
 <li>
-<p><code>SPEC.md</code></p>
+<p>editor and language-server workflows</p>
+</li>
+<li>
+<p>versioned notes for Pkl releases</p>
 </li>
 </ul>
-<h2>Coverage Shape</h2>
-<table>
-<thead>
-<tr>
-<th>Layer</th>
-<th>Strongest Today</th>
-<th>Main Gap</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Parser</td>
-<td>Upstream parser corpus parse-only acceptance</td>
-<td>Some accepted syntax lowers to placeholders</td>
-</tr>
-<tr>
-<td>Evaluator</td>
-<td>Modules, objects, imports, collections, classes, callables, numeric constraints, PCF</td>
-<td>Generators, broad stdlib, non-numeric constraints, additional renderers</td>
-</tr>
-<tr>
-<td>Typechecker</td>
-<td>Primitive, nullable, collections, unions, class/callable contracts, numeric constraints</td>
-<td>Generics, String/Float/Regex constraints, deeper stdlib types</td>
-</tr>
-<tr>
-<td>CLI</td>
-<td><code>parse</code>, <code>parse-many</code>, <code>check</code>, <code>eval</code></td>
-<td>format flag, test runner</td>
-</tr>
-<tr>
-<td>Docs</td>
-<td>Learning path, syntax, semantics, stdlib, API, compatibility</td>
-<td>Examples should grow with each implemented spec slice</td>
-</tr>
-</tbody>
-</table>
-<h2>Roadmap Clusters</h2>
-<p>The roadmap is grouped by compatibility theme:</p>
+<h2>Source Discipline</h2>
+<p>Every page should distinguish:</p>
 <ul>
-<li>renderer formats: JSON, YAML, properties, plist</li>
-<li><code>pkl:base</code>, <code>pkl:math</code>, <code>pkl:reflect</code>, Regex, Duration, DataSize, Bytes</li>
-<li>object body <code>for</code>, <code>when</code>, hidden/local rendering behavior</li>
-<li>generic classes and functions</li>
-<li>String, Float, and collection-element constraints</li>
-<li>CLI format and test-runner expansion</li>
-<li>broader upstream fixture evaluation and gold-output diffs</li>
+<li>
+<p><strong>Pkl model</strong>: the language behavior readers should learn.</p>
+</li>
+<li>
+<p><strong>Official source</strong>: where the behavior is documented or implied upstream.</p>
+</li>
+<li>
+<p><strong>Editorial note</strong>: why this site presents the material differently.</p>
+</li>
+</ul>
+<h2>Roadmap</h2>
+<ul>
+<li>add compact examples to every reference page</li>
+<li>add version labels where behavior changes across Pkl releases</li>
+<li>add package authoring walkthroughs</li>
+<li>add editor support pages</li>
+<li>add a release-note digest for language changes</li>
 </ul>
 </div>
-        <nav class="page-nav" aria-label="Page navigation"><a class="page-nav-link is-prev" rel="prev" href="../reference/diagnostics.html"><span>Previous</span><strong>Diagnostics Reference</strong></a><a class="page-nav-link is-next" rel="next" href="../reference/stdlib.html"><span>Next</span><strong>Standard Library</strong></a></nav>
+        <nav class="page-nav" aria-label="Page navigation"><a class="page-nav-link is-prev" rel="prev" href="../reference/advanced.html"><span>Previous</span><strong>Advanced Reference</strong></a><a class="page-nav-link is-next" rel="next" href="../reference/stdlib.html"><span>Next</span><strong>Standard Library</strong></a></nav>
       </article>
     </main>
   </div>

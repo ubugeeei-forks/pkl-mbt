@@ -13,32 +13,35 @@ order: 1
 The site is organized around three reader jobs:
 
 - **Learn Pkl**: move from module shape to objects, collections, types,
-  templates, functions, classes, constraints, imports, debugging, evaluation,
-  and output.
-- **API Reference**: map the parser, evaluator, typechecker, renderer, CLI, and
-  analysis-session entry points exposed by this MoonBit implementation.
+  values, templates, functions, classes, constraints, imports, resources,
+  projects, advanced syntax, debugging, evaluation, and output.
+- **Reference**: keep CLI usage, values, syntax, operators, resources,
+  projects, modules, semantics, standard library expectations, diagnostics, and
+  output formats easy to scan.
 - **Language Spec**: separate syntax, operators, module rules, semantics,
   diagnostics, standard library expectations, output formats, and
-  implementation status so readers can tell what is Pkl and what is port
-  maturity.
+  coverage notes so readers can tell what is language behavior and what is this
+  site's editorial boundary.
 
 ## Why This Structure
 
-The original Pkl docs mix learning material, reference material, and implementation
+The original Pkl docs mix learning material, reference material, and ecosystem
 surfaces in ways that make it hard to choose a path. This version keeps the
-learning flow linear, keeps API pages scannable, and treats language rules as a
-contract that can be checked against implementation slices.
+learning flow linear, keeps reference pages scannable, and treats language rules
+as a contract that can be compared with official Pkl behavior.
 
 ## Current Focus
 
-This site treats Pkl as the primary subject and the MoonBit port as the current
-implementation lens. It teaches the language model first, then marks
-compatibility gaps and package entry points where the implementation still
-matters.
+This site treats Pkl as the primary subject. It teaches the language model
+first, then marks source links, compatibility notes, and documentation coverage
+where a reader needs to know how this unofficial site relates to the official
+project.
 
 ## Map
 
 - **Getting Started**: Pkl CLI installation, first module, and output rendering.
+- **Values and Literals**: comments, numbers, booleans, strings, null,
+  durations, and data sizes.
 - **Authoring Templates**: how to shape reusable base modules and environment
   overlays.
 - **Functions and Control Flow**: conditionals, operators, declarations,
@@ -53,11 +56,25 @@ matters.
   generics, unions, classes, callable annotations, and numeric constraints.
 - **Constraints in Practice**: how to apply built-ins, type aliases, predicate
   factories, class property constraints, and callable boundaries.
-- **Debugging and Diagnostics**: stage failures through parse, check, eval,
-  imports, and rendering.
+- **Resources and Readers**: `read`, `read?`, `read*`, resource schemes,
+  allowlists, and external readers.
+- **Projects and Packages**: `PklProject`, dependency boundaries, package URIs,
+  local dependencies, and publishing flow.
+- **Advanced Language Features**: generators, spreads, member predicates,
+  receiver keywords, casts, annotations, glob patterns, and name resolution.
+- **Debugging and Diagnostics**: reduce failures through syntax, imports,
+  typing, constraints, evaluation, and rendering.
 - **Language Spec**: syntax map, operator rules, module system, semantic model,
-  compatibility boundary, and pointers to the executable pkspec contract.
-- **Standard Library**: current `pkl:` support and the roadmap for `pkl:base`,
-  `pkl:math`, `pkl:reflect`, `pkl:test`, and I/O-adjacent built-ins.
-- **Upstream Fixtures**: how Apple Pkl snippets and gold files guide
-  compatibility without inheriting the upstream docs structure.
+  compatibility boundary, and official source links.
+- **Values Reference**: scalar syntax, null handling, `Duration`, and
+  `DataSize` in compact form.
+- **Resources Reference**: read forms, URI schemes, allowlists, caching, and
+  external readers.
+- **Projects Reference**: project files, dependency resolution, package
+  metadata, and publishing boundaries.
+- **Advanced Reference**: `new`, `let`, casts, annotations, generators,
+  spreads, predicates, receivers, and glob patterns.
+- **Standard Library**: `pkl:` modules, core built-ins, and how to approach the
+  official standard library reference.
+- **Source Alignment**: how this site uses official docs, examples, release
+  notes, and fixtures without inheriting the upstream information architecture.
