@@ -262,41 +262,19 @@ fn home_tracks_html() -> String {
 ///|
 fn brand_mark_html() -> String {
   (
-    #|<svg class="brand-mark" viewBox="0 0 520 360" role="img" aria-label="Pkl object grammar brand mark">
-    #|  <g class="mark-field" aria-hidden="true">
-    #|    <path class="mark-rule" d="M48 84H156"></path>
-    #|    <path class="mark-rule" d="M48 180H112"></path>
-    #|    <path class="mark-rule" d="M48 276H156"></path>
-    #|    <path class="mark-rule" d="M364 84h108"></path>
-    #|    <path class="mark-rule" d="M408 180h64"></path>
-    #|    <path class="mark-rule" d="M364 276h108"></path>
+    #|<svg class="brand-mark" viewBox="0 0 520 360" role="img" aria-label="Pkl language specimen mark">
+    #|  <g class="specimen-lines" aria-hidden="true">
+    #|    <path d="M70 86H236"></path>
+    #|    <path d="M70 123H188"></path>
+    #|    <path d="M70 160H252"></path>
+    #|    <path d="M70 197H216"></path>
+    #|    <path d="M70 234H270"></path>
     #|  </g>
-    #|  <g class="mark-brace">
-    #|    <path d="M214 54c-42 0-58 21-58 54v26c0 25-16 41-46 46 30 5 46 21 46 46v26c0 33 16 54 58 54"></path>
-    #|    <path d="M306 54c42 0 58 21 58 54v26c0 25 16 41 46 46-30 5-46 21-46 46v26c0 33-16 54-58 54"></path>
-    #|  </g>
-    #|  <g class="mark-flow">
-    #|    <path d="M88 92h68c26 0 40 20 54 40l22 32"></path>
-    #|    <path d="M88 268h68c26 0 40-20 54-40l22-32"></path>
-    #|    <path d="M288 164l22-32c14-20 28-40 54-40h68"></path>
-    #|    <path d="M288 196l22 32c14 20 28 40 54 40h68"></path>
-    #|  </g>
-    #|  <g class="mark-tokens" aria-hidden="true">
-    #|    <rect x="60" y="72" width="34" height="24" rx="3"></rect>
-    #|    <rect x="60" y="252" width="34" height="24" rx="3"></rect>
-    #|    <rect x="426" y="72" width="34" height="24" rx="3"></rect>
-    #|    <rect x="426" y="252" width="34" height="24" rx="3"></rect>
-    #|    <rect x="246" y="52" width="28" height="18" rx="2"></rect>
-    #|    <rect x="246" y="290" width="28" height="18" rx="2"></rect>
-    #|  </g>
-    #|  <g class="mark-core">
-    #|    <rect class="mark-plate" x="214" y="134" width="92" height="92" rx="18"></rect>
-    #|    <image href="assets/pkl-icon.svg" x="230" y="150" width="60" height="60"></image>
-    #|  </g>
-    #|  <g class="mark-pulse" aria-hidden="true">
-    #|    <circle cx="232" cy="164" r="3"><animate attributeName="opacity" values=".18;.82;.18" dur="4.8s" repeatCount="indefinite"></animate></circle>
-    #|    <circle cx="288" cy="196" r="3"><animate attributeName="opacity" values=".82;.18;.82" dur="4.8s" repeatCount="indefinite"></animate></circle>
-    #|  </g>
+    #|  <path class="specimen-spine" d="M382 46c-64 0-73 48-73 82 0 32-23 43-54 52 31 9 54 20 54 52 0 34 9 82 73 82"></path>
+    #|  <path class="specimen-echo" d="M408 66c-42 3-50 34-50 61 0 28-16 42-38 53 22 11 38 25 38 53 0 27 8 58 50 61"></path>
+    #|  <path class="specimen-thread" d="M68 282c70-26 126-19 168 13 48 36 106 31 178-17">
+    #|    <animate attributeName="opacity" values=".34;.58;.34" dur="10s" repeatCount="indefinite"></animate>
+    #|  </path>
     #|</svg>
   )
 }
@@ -575,60 +553,43 @@ fn site_css() -> String {
     #|}
     #|
     #|.brand-mark {
-    #|  width: min(520px, 100%);
+    #|  width: min(470px, 100%);
     #|  justify-self: center;
     #|  overflow: visible;
     #|}
     #|
     #|.brand-mark path,
-    #|.brand-mark rect,
     #|.brand-mark circle {
     #|  vector-effect: non-scaling-stroke;
     #|}
     #|
-    #|.brand-mark .mark-rule {
+    #|.brand-mark .specimen-lines path {
     #|  fill: none;
     #|  stroke: rgba(237, 242, 223, 0.18);
     #|  stroke-width: 1;
     #|}
     #|
-    #|.brand-mark .mark-brace path {
+    #|.brand-mark .specimen-spine {
     #|  fill: none;
     #|  stroke: var(--accent);
-    #|  stroke-width: 1.6;
+    #|  stroke-width: 2.2;
     #|  stroke-linecap: round;
-    #|  opacity: 0.7;
+    #|  opacity: 0.78;
     #|}
     #|
-    #|.brand-mark .mark-flow path {
+    #|.brand-mark .specimen-echo {
+    #|  fill: none;
+    #|  stroke: rgba(200, 217, 135, 0.2);
+    #|  stroke-width: 1;
+    #|  stroke-linecap: round;
+    #|}
+    #|
+    #|.brand-mark .specimen-thread {
     #|  fill: none;
     #|  stroke: var(--accent-deep);
-    #|  stroke-width: 1.4;
+    #|  stroke-width: 1.2;
     #|  stroke-linecap: round;
-    #|  stroke-dasharray: 10 16;
-    #|  animation: mark-flow 9s linear infinite;
-    #|}
-    #|
-    #|.brand-mark .mark-tokens rect {
-    #|  fill: var(--paper);
-    #|  stroke: rgba(200, 217, 135, 0.34);
-    #|  stroke-width: 1;
-    #|}
-    #|
-    #|.brand-mark .mark-plate {
-    #|  fill: var(--surface-raised);
-    #|  stroke: rgba(200, 217, 135, 0.46);
-    #|  stroke-width: 1;
-    #|}
-    #|
-    #|.brand-mark .mark-pulse circle {
-    #|  fill: var(--accent);
-    #|}
-    #|
-    #|@keyframes mark-flow {
-    #|  to {
-    #|    stroke-dashoffset: -156;
-    #|  }
+    #|  opacity: 0.55;
     #|}
     #|
     #|.track-grid {

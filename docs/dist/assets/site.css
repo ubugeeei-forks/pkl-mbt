@@ -123,60 +123,43 @@ body.home-page {
 }
 
 .brand-mark {
-  width: min(520px, 100%);
+  width: min(470px, 100%);
   justify-self: center;
   overflow: visible;
 }
 
 .brand-mark path,
-.brand-mark rect,
 .brand-mark circle {
   vector-effect: non-scaling-stroke;
 }
 
-.brand-mark .mark-rule {
+.brand-mark .specimen-lines path {
   fill: none;
   stroke: rgba(237, 242, 223, 0.18);
   stroke-width: 1;
 }
 
-.brand-mark .mark-brace path {
+.brand-mark .specimen-spine {
   fill: none;
   stroke: var(--accent);
-  stroke-width: 1.6;
+  stroke-width: 2.2;
   stroke-linecap: round;
-  opacity: 0.7;
+  opacity: 0.78;
 }
 
-.brand-mark .mark-flow path {
+.brand-mark .specimen-echo {
+  fill: none;
+  stroke: rgba(200, 217, 135, 0.2);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.brand-mark .specimen-thread {
   fill: none;
   stroke: var(--accent-deep);
-  stroke-width: 1.4;
+  stroke-width: 1.2;
   stroke-linecap: round;
-  stroke-dasharray: 10 16;
-  animation: mark-flow 9s linear infinite;
-}
-
-.brand-mark .mark-tokens rect {
-  fill: var(--paper);
-  stroke: rgba(200, 217, 135, 0.34);
-  stroke-width: 1;
-}
-
-.brand-mark .mark-plate {
-  fill: var(--surface-raised);
-  stroke: rgba(200, 217, 135, 0.46);
-  stroke-width: 1;
-}
-
-.brand-mark .mark-pulse circle {
-  fill: var(--accent);
-}
-
-@keyframes mark-flow {
-  to {
-    stroke-dashoffset: -156;
-  }
+  opacity: 0.55;
 }
 
 .track-grid {
