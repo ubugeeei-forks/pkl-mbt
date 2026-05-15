@@ -22,13 +22,17 @@ tags = new Listing {
 
 ## Learning Path
 
-1. Read **Core Concepts** to understand values, modules, object bodies, and
+1. Read **Core Concepts** to understand modules, values, object bodies, and
    member lookup.
-2. Move through examples with parser and evaluator output side by side.
-3. Use **API Reference** when you need the MoonBit entry points.
-4. Use **Language Spec** when you need exact syntax or semantic rules.
-5. Check **Implementation Status** when a construct behaves differently from
-   Apple Pkl.
+2. Read **Modules and Imports** before splitting a configuration across files.
+3. Read **Objects and Collections** when you need nested output, listings,
+   mappings, or amendments.
+4. Read **Types and Constraints** before relying on class contracts, callable
+   signatures, nullable values, unions, or numeric predicates.
+5. Read **Evaluation and Output** to understand `parse`, `check`, `eval`, PCF,
+   and current renderer gaps.
+6. Use **Language Spec** and **Implementation Status** when a construct behaves
+   differently from Apple Pkl.
 
 ## Run the Local CLI
 
@@ -40,3 +44,12 @@ moon run cmd/main --target native -- check fixtures/cli.pkl
 The CLI currently exposes `parse`, `check`, `eval`, and `parse-many`. Treat it as
 an implementation probe while the port is still growing.
 
+## What to Read Next
+
+| Need | Page |
+| --- | --- |
+| "What is a module?" | Modules and Imports |
+| "How do nested values render?" | Objects and Collections |
+| "Which annotations are enforced?" | Types and Constraints |
+| "Which command should I run?" | Evaluation and Output |
+| "Is this Apple Pkl compatible yet?" | Compatibility |

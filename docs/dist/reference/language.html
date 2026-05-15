@@ -16,7 +16,7 @@
     <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
   </header>
   <div id="site-shell" class="site-shell">
-    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link is-active" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a></div></aside>
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span><small>How Pkl files compose through declarations, imports, amends, and extends.</small></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span><small>Object bodies, member lookup, listings, mappings, amendments, and PCF shape.</small></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span><small>Primitive annotations, nullable values, unions, classes, callables, and numeric predicates.</small></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span><small>Practical patterns for source-backed module graphs and cache-aware edits.</small></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span><small>Parse, check, eval, PCF rendering, and current output-format boundaries.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span><small>A compact map of Pkl syntax accepted by the parser and implemented semantically.</small></a><a class="nav-link is-active" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span><small>Evaluation, typechecking, imports, constraints, and renderer semantics.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span><small>Current pkl: module support and roadmap boundaries for stdlib compatibility.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span><small>How this documentation relates to Apple Pkl, upstream fixtures, pkspec, and roadmap slices.</small></a></div></aside>
     <main class="content">
       <article class="doc">
         <header class="doc-header">
@@ -27,6 +27,21 @@
         <div class="markdown-body"><h1>Language Spec</h1>
 <p>This page is the reader-facing shape of the language contract. The executable
 contract remains in <code>specs/Spec.pkl</code> and <code>specs/Test.pkl</code>.</p>
+<h2>Syntax Map</h2>
+<p>Use <strong>Syntax Reference</strong> for the compact grammar map. The high-level shape is:</p>
+<ul>
+<li>modules: declarations, imports, relations, bindings, and declarations</li>
+<li>expressions: literals, access, calls, lambdas, conditionals, operators, and</li>
+</ul>
+<p>object construction</p>
+<ul>
+<li>object bodies: properties, shorthand object members, listings, mappings, and</li>
+</ul>
+<p>amendments</p>
+<ul>
+<li>types: primitives, nullable types, collections, unions, aliases, classes, and</li>
+</ul>
+<p>constrained annotations</p>
 <h2>Expressions</h2>
 <p>The parser accepts integer arithmetic, booleans, strings, <code>null</code>, identifiers,
 parentheses, object literals, collection literals, member access, calls,
@@ -57,6 +72,37 @@ lambdas, conditionals, imports, and a broad slice of upstream parser fixtures.</
 <p>Implemented typechecking covers primitive types, nullable types, generic
 collections, union-style narrowing, class inheritance, imported class metadata,
 and constrained annotations in the supported numeric slice.</p>
+<h2>Semantic Model</h2>
+<p>Pkl evaluation produces a structured module value. This implementation models
+that value graph with runtime values for primitives, objects, listings, mappings,
+classes, and callables.</p>
+<p>The typechecker runs over the parsed program before evaluation and reports
+diagnostics for mismatched annotations, missing members, invalid callable calls,
+and supported constraint failures.</p>
+<p><code>AnalysisSession</code> ties semantics to a source graph: imported modules are parsed,
+typechecked, cached, and evaluated through ripple-backed queries.</p>
+<h2>Standard Library</h2>
+<p>The standard library surface is deliberately narrow today. <code>pkl:math.maxInt32</code>
+and a targeted <code>pkl:test.catch</code> flow are available; broad <code>pkl:base</code>,
+<code>pkl:reflect</code>, Regex, Duration, DataSize, Bytes, and I/O built-ins are roadmap
+work.</p>
+<h2>Output Model</h2>
+<p>Evaluation output is PCF today. JSON, YAML, plist, and properties should be
+treated as planned renderers, not available features.</p>
+<h2>Compatibility Boundary</h2>
+<p>The docs use three labels in prose:</p>
+<ul>
+<li><strong>Pkl model</strong>: the language concept readers should learn.</li>
+<li><strong>Current implementation</strong>: what this MoonBit port can parse, check, evaluate,</li>
+</ul>
+<p>or render now.</p>
+<ul>
+<li>
+<p><strong>Roadmap</strong>: behavior tracked in <code>specs/Roadmap.pkl</code> but not yet supported.</p>
+</li>
+</ul>
+<p>The parser can accept syntax that later semantic layers do not fully support.
+That is intentional, but every user-facing page should make the boundary clear.</p>
 <h2>Compatibility Notes</h2>
 <p>The parser is intentionally ahead of the evaluator and typechecker. Some syntax
 parses as tolerant or unsupported placeholders until semantic support lands.

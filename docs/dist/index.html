@@ -50,16 +50,18 @@ official Apple Pkl documentation.</p>
 </blockquote>
 <p>The site is organized around three reader jobs:</p>
 <ul>
-<li>
-<p><strong>Learn Pkl</strong>: start with the language model, then move into modules, collections, constraints, imports, and rendering.</p>
-</li>
-<li>
-<p><strong>API Reference</strong>: map the parser, interpreter, typechecker, and analysis-session entry points exposed by this MoonBit implementation.</p>
-</li>
-<li>
-<p><strong>Language Spec</strong>: separate the Pkl language contract from implementation status so readers can tell what is supported today.</p>
-</li>
+<li><strong>Learn Pkl</strong>: move from module shape to objects, collections, types,</li>
 </ul>
+<p>constraints, imports, evaluation, and output.</p>
+<ul>
+<li><strong>API Reference</strong>: map the parser, evaluator, typechecker, renderer, CLI, and</li>
+</ul>
+<p>analysis-session entry points exposed by this MoonBit implementation.</p>
+<ul>
+<li><strong>Language Spec</strong>: separate syntax, semantics, standard library expectations,</li>
+</ul>
+<p>and implementation status so readers can tell what is Pkl and what is port
+maturity.</p>
 <h2>Why This Structure</h2>
 <p>The original Pkl docs mix learning material, reference material, and implementation
 surfaces in ways that make it hard to choose a path. This version keeps the
@@ -70,6 +72,28 @@ contract that can be checked against implementation slices.</p>
 implementation lens. It teaches the language model first, then marks
 compatibility gaps and package entry points where the implementation still
 matters.</p>
+<h2>Map</h2>
+<ul>
+<li><strong>Getting Started</strong>: the shortest route from a first module to local CLI use.</li>
+<li><strong>Modules and Imports</strong>: module declarations, <code>amends</code>, <code>extends</code>, aliases,</li>
+</ul>
+<p>source graphs, and cache boundaries.</p>
+<ul>
+<li><strong>Objects and Collections</strong>: object bodies, member lookup, listings, mappings,</li>
+</ul>
+<p>amendments, and rendering shape.</p>
+<ul>
+<li><strong>Types and Constraints</strong>: primitive annotations, nullable types, collection</li>
+</ul>
+<p>generics, unions, classes, callable annotations, and numeric constraints.</p>
+<ul>
+<li><strong>Language Spec</strong>: syntax map, semantic model, compatibility boundary, and</li>
+</ul>
+<p>pointers to the executable pkspec contract.</p>
+<ul>
+<li><strong>Standard Library</strong>: current <code>pkl:</code> support and the roadmap for <code>pkl:base</code>,</li>
+</ul>
+<p><code>pkl:math</code>, <code>pkl:reflect</code>, <code>pkl:test</code>, and I/O-adjacent built-ins.</p>
 </article>
   </main>
   <script src="assets/site.js"></script>

@@ -2,3 +2,7 @@ import {
   "mizchi/markdown" @markdown,
   "moonbitlang/core/string",
 }
+
+import {
+  "moonbitlang/x/fs" @fs,
+} for "test"

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standard Library - Pkl</title>
+  <meta name="description" content="Current pkl: module support and roadmap boundaries for stdlib compatibility.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pkl-icon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-section="Reference">
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Pkl home"><img class="brand-logo" src="../assets/pkl-icon.svg" alt=""><span>Pkl</span><strong>Unofficial</strong></a>
+    <nav class="topnav" aria-label="Primary"><a href="../learn/">Getting Started</a><a href="../reference/api.html">API Reference</a><a href="../reference/language.html">Language Spec</a></nav>
+    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
+    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <div id="site-shell" class="site-shell">
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span><small>How Pkl files compose through declarations, imports, amends, and extends.</small></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span><small>Object bodies, member lookup, listings, mappings, amendments, and PCF shape.</small></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span><small>Primitive annotations, nullable values, unions, classes, callables, and numeric predicates.</small></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span><small>Practical patterns for source-backed module graphs and cache-aware edits.</small></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span><small>Parse, check, eval, PCF rendering, and current output-format boundaries.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span><small>A compact map of Pkl syntax accepted by the parser and implemented semantically.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span><small>Evaluation, typechecking, imports, constraints, and renderer semantics.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a><a class="nav-link is-active" href="../reference/stdlib.html"><span>Standard Library</span><small>Current pkl: module support and roadmap boundaries for stdlib compatibility.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span><small>How this documentation relates to Apple Pkl, upstream fixtures, pkspec, and roadmap slices.</small></a></div></aside>
+    <main class="content">
+      <article class="doc">
+        <header class="doc-header">
+          <p class="section-label">Reference</p>
+          <h1>Standard Library</h1>
+          <p>Current pkl: module support and roadmap boundaries for stdlib compatibility.</p>
+        </header>
+        <div class="markdown-body"><h1>Standard Library</h1>
+<p>Apple Pkl's standard library is large. This MoonBit port intentionally exposes a
+small <code>pkl:</code> surface today and tracks the rest as explicit compatibility work.</p>
+<h2>Current Surface</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pkl:math</code></td>
+<td><code>maxInt32</code> is available</td>
+</tr>
+<tr>
+<td><code>pkl:test</code></td>
+<td>targeted <code>catch</code> flow for upstream constraint fixtures</td>
+</tr>
+<tr>
+<td><code>pkl:base</code></td>
+<td>language primitives exist, broad instance methods are not complete</td>
+</tr>
+<tr>
+<td><code>pkl:reflect</code></td>
+<td>roadmap</td>
+</tr>
+<tr>
+<td><code>pkl:json</code>, <code>pkl:yaml</code>, <code>pkl:xml</code></td>
+<td>roadmap / not implemented</td>
+</tr>
+</tbody>
+</table>
+<h2><code>pkl:math</code></h2>
+<p>The resolver recognizes <code>pkl:math</code> for the implemented <code>maxInt32</code> path.</p>
+<pre><code class="language-pkl">import &quot;pkl:math&quot; as math
+
+max = math.maxInt32
+</code></pre>
+<p>Math functions such as <code>min</code>, <code>max</code>, <code>abs</code>, <code>sqrt</code>, <code>pow</code>, <code>ceil</code>, <code>floor</code>, and
+<code>round</code> are roadmap work.</p>
+<h2><code>pkl:test</code></h2>
+<p><code>pkl:test.catch</code> is supported narrowly enough for selected upstream constraint
+fixtures that need to observe rejected object construction.</p>
+<p>This should not be treated as a complete test-runner implementation. A CLI test
+command and broader <code>pkl:test</code> behavior are roadmap work.</p>
+<h2>Base Methods</h2>
+<p>The language core supports primitive values and explicit collection values, but
+most <code>pkl:base</code> instance methods remain open:</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Listing</td>
+<td><code>length</code>, <code>map</code>, <code>filter</code>, <code>fold</code>, <code>join</code>, <code>reverse</code></td>
+</tr>
+<tr>
+<td>Mapping</td>
+<td><code>keys</code>, <code>values</code>, <code>containsKey</code>, <code>getOrNull</code></td>
+</tr>
+<tr>
+<td>String</td>
+<td><code>length</code>, <code>split</code>, <code>replaceAll</code>, <code>contains</code>, <code>startsWith</code></td>
+</tr>
+<tr>
+<td>Int / Float</td>
+<td><code>abs</code>, <code>toString</code>, <code>toFloat</code>, numeric projections</td>
+</tr>
+</tbody>
+</table>
+<p>Document examples should avoid relying on these methods until the corresponding
+roadmap slices are implemented.</p>
+<h2>I/O Built-ins</h2>
+<p><code>read</code>, <code>read?</code>, <code>trace</code>, and <code>throw</code> are not complete. They are intentionally
+tracked as an architectural slice because <code>read()</code> introduces a sandbox policy:
+file, env, and property access must be decided before the evaluator exposes it.</p>
+<h2>Data Types</h2>
+<p>Regex, Duration, DataSize, and Bytes are also roadmap work. The parser can be
+ahead of semantic support, so the status page is the authority for whether a
+stdlib feature is usable today.</p>
+</div>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

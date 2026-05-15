@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Types and Constraints - Pkl</title>
+  <meta name="description" content="Primitive annotations, nullable values, unions, classes, callables, and numeric predicates.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pkl-icon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-section="Learn">
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Pkl home"><img class="brand-logo" src="../assets/pkl-icon.svg" alt=""><span>Pkl</span><strong>Unofficial</strong></a>
+    <nav class="topnav" aria-label="Primary"><a href="../learn/">Getting Started</a><a href="../reference/api.html">API Reference</a><a href="../reference/language.html">Language Spec</a></nav>
+    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
+    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <div id="site-shell" class="site-shell">
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span><small>How Pkl files compose through declarations, imports, amends, and extends.</small></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span><small>Object bodies, member lookup, listings, mappings, amendments, and PCF shape.</small></a><a class="nav-link is-active" href="../learn/types-and-constraints.html"><span>Types and Constraints</span><small>Primitive annotations, nullable values, unions, classes, callables, and numeric predicates.</small></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span><small>Practical patterns for source-backed module graphs and cache-aware edits.</small></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span><small>Parse, check, eval, PCF rendering, and current output-format boundaries.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span><small>A compact map of Pkl syntax accepted by the parser and implemented semantically.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span><small>Evaluation, typechecking, imports, constraints, and renderer semantics.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span><small>Current pkl: module support and roadmap boundaries for stdlib compatibility.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span><small>How this documentation relates to Apple Pkl, upstream fixtures, pkspec, and roadmap slices.</small></a></div></aside>
+    <main class="content">
+      <article class="doc">
+        <header class="doc-header">
+          <p class="section-label">Learn</p>
+          <h1>Types and Constraints</h1>
+          <p>Primitive annotations, nullable values, unions, classes, callables, and numeric predicates.</p>
+        </header>
+        <div class="markdown-body"><h1>Types and Constraints</h1>
+<p>Pkl annotations make configuration safer to edit. This implementation supports a
+large part of the type-and-constraint path, but the support is intentionally
+called out so readers can tell what is language model and what is port maturity.</p>
+<h2>Primitive Annotations</h2>
+<pre><code class="language-pkl">name: String = &quot;api&quot;
+port: Int = 8080
+enabled: Boolean = true
+</code></pre>
+<p>The typechecker rejects values that do not match the declared type.</p>
+<h2>Nullable Types</h2>
+<p>Append <code>?</code> to allow <code>null</code>.</p>
+<pre><code class="language-pkl">description: String? = null
+</code></pre>
+<p>Null guards and non-null assertions are understood by the typechecker for the
+implemented subset.</p>
+<pre><code class="language-pkl">function label(x: String?): String =
+  if (x != null) x else &quot;none&quot;
+</code></pre>
+<h2>Collection Types</h2>
+<pre><code class="language-pkl">ports: Listing&lt;Int&gt; = new Listing {
+  8080
+  9000
+}
+
+labels: Mapping&lt;String, String&gt; = new Mapping {
+  [&quot;api&quot;] = &quot;public&quot;
+}
+</code></pre>
+<p>The implementation checks element types for explicit <code>Listing</code> and <code>Mapping</code>
+values. Constraint propagation inside collection element annotations is still a
+roadmap item.</p>
+<h2>Union Types</h2>
+<pre><code class="language-pkl">value: String | Int = &quot;8080&quot;
+</code></pre>
+<p><code>is</code> guards narrow unions in conditionals:</p>
+<pre><code class="language-pkl">function asPort(x: String | Int): Int =
+  if (x is Int) x else 0
+</code></pre>
+<h2>Type Aliases</h2>
+<pre><code class="language-pkl">typealias Port = Int(isBetween(1, 65535))
+
+port: Port = 8080
+</code></pre>
+<p>Simple type aliases flow through value annotations, object members, callable
+returns, and parts of the callable constraint path.</p>
+<h2>Classes</h2>
+<p>Classes describe object contracts.</p>
+<pre><code class="language-pkl">class Service {
+  name: String
+  port: Int = 8080
+}
+
+service: Service = new {
+  name = &quot;api&quot;
+}
+</code></pre>
+<p>The current implementation supports class properties, defaults, typed object
+construction, inheritance for the implemented slice, and method declarations /
+invocations. Generic classes are not complete yet.</p>
+<h2>Callables</h2>
+<p>Functions and lambdas can carry parameter and return annotations.</p>
+<pre><code class="language-pkl">function add(x: Int, y: Int): Int = x + y
+
+inc = (x: Int): Int -&gt; x + 1
+</code></pre>
+<p>Runtime validation exists for function/lambda returns and class method returns
+in the implemented slice.</p>
+<h2>Numeric Constraints</h2>
+<p>Supported numeric predicates include:</p>
+<table>
+<thead>
+<tr>
+<th>Predicate</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isBetween</code></td>
+<td><code>Int(isBetween(1, 65535))</code></td>
+</tr>
+<tr>
+<td><code>isPositive</code></td>
+<td><code>Int(isPositive)</code></td>
+</tr>
+<tr>
+<td><code>isGreaterThan</code></td>
+<td><code>Int(isGreaterThan(0))</code></td>
+</tr>
+<tr>
+<td><code>isLessThan</code></td>
+<td><code>Int(isLessThan(10))</code></td>
+</tr>
+<tr>
+<td>negation</td>
+<td><code>Int(!isPositive)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Multiple numeric constraints can be listed in one annotation.</p>
+<pre><code class="language-pkl">replicas: Int(isPositive, isLessThan(10)) = 3
+</code></pre>
+<p>User-defined numeric predicate factories are supported for plain and
+modifier-qualified function declarations.</p>
+<pre><code class="language-pkl">const function above(n) = (x) -&gt; x &gt; n
+
+replicas: Int(above(0)) = 3
+</code></pre>
+<p>String, Float, Regex, and collection-element constraints are documented as Pkl
+concepts but remain roadmap work in this port.</p>
+</div>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

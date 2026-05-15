@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Import Patterns - Pkl</title>
+  <meta name="description" content="Practical patterns for source-backed module graphs and cache-aware edits.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pkl-icon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-section="Learn">
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Pkl home"><img class="brand-logo" src="../assets/pkl-icon.svg" alt=""><span>Pkl</span><strong>Unofficial</strong></a>
+    <nav class="topnav" aria-label="Primary"><a href="../learn/">Getting Started</a><a href="../reference/api.html">API Reference</a><a href="../reference/language.html">Language Spec</a></nav>
+    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
+    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <div id="site-shell" class="site-shell">
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span><small>How Pkl files compose through declarations, imports, amends, and extends.</small></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span><small>Object bodies, member lookup, listings, mappings, amendments, and PCF shape.</small></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span><small>Primitive annotations, nullable values, unions, classes, callables, and numeric predicates.</small></a><a class="nav-link is-active" href="../learn/imports-and-modules.html"><span>Import Patterns</span><small>Practical patterns for source-backed module graphs and cache-aware edits.</small></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span><small>Parse, check, eval, PCF rendering, and current output-format boundaries.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span><small>A compact map of Pkl syntax accepted by the parser and implemented semantically.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span><small>Evaluation, typechecking, imports, constraints, and renderer semantics.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span><small>Current pkl: module support and roadmap boundaries for stdlib compatibility.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span><small>How this documentation relates to Apple Pkl, upstream fixtures, pkspec, and roadmap slices.</small></a></div></aside>
+    <main class="content">
+      <article class="doc">
+        <header class="doc-header">
+          <p class="section-label">Learn</p>
+          <h1>Import Patterns</h1>
+          <p>Practical patterns for source-backed module graphs and cache-aware edits.</p>
+        </header>
+        <div class="markdown-body"><h1>Import Patterns</h1>
+<p>This page turns the module model into practical patterns for a docs reader or
+tooling author.</p>
+<h2>Template plus Environment</h2>
+<p>Use a base file for defaults and an environment file for overrides.</p>
+<pre><code class="language-pkl">// base.pkl
+name = &quot;api&quot;
+port = 8080
+replicas = 1
+</code></pre>
+<pre><code class="language-pkl">// prod.pkl
+amends &quot;base.pkl&quot;
+
+replicas = 4
+</code></pre>
+<p>The CLI loads the imported source graph before typechecking or evaluation.</p>
+<h2>Named Imports</h2>
+<p>Use named imports when the imported module is a dependency, not a base template.</p>
+<pre><code class="language-pkl">import &quot;database.pkl&quot; as db
+
+service {
+  host = db.host
+  port = db.port
+}
+</code></pre>
+<h2>Expression Imports</h2>
+<p>Use <code>import(&quot;...&quot;)</code> when a module value should be assigned or passed around.</p>
+<pre><code class="language-pkl">database = import(&quot;database.pkl&quot;)
+port = database.port
+</code></pre>
+<h2>Cache Boundary</h2>
+<p><code>AnalysisSession</code> is the cache boundary. A host tool supplies sources, asks for a
+path, and gets typecheck/evaluation results.</p>
+<pre><code class="language-moonbit">let session = @pkl.AnalysisSession::new()
+session.set_source(&quot;base.pkl&quot;, &quot;name = \&quot;api\&quot;&quot;)
+session.set_source(&quot;main.pkl&quot;, &quot;import \&quot;base.pkl\&quot; as base\nname = base.name&quot;)
+let result = session.eval_path(&quot;main.pkl&quot;)
+</code></pre>
+<p>When a source changes, ripple-backed queries recompute affected paths while
+preserving unrelated work.</p>
+<h2>Cycles and Missing Sources</h2>
+<p>The session reports unresolved imports and cyclic imports as diagnostics. That
+behavior is important for editors: a document can stay open and analyzable even
+while a neighboring file is missing or temporarily invalid.</p>
+</div>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

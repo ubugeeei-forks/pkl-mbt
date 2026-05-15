@@ -16,7 +16,7 @@
     <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
   </header>
   <div id="site-shell" class="site-shell">
-    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link is-active" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a></div></aside>
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span><small>How Pkl files compose through declarations, imports, amends, and extends.</small></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span><small>Object bodies, member lookup, listings, mappings, amendments, and PCF shape.</small></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span><small>Primitive annotations, nullable values, unions, classes, callables, and numeric predicates.</small></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span><small>Practical patterns for source-backed module graphs and cache-aware edits.</small></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span><small>Parse, check, eval, PCF rendering, and current output-format boundaries.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link is-active" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span><small>A compact map of Pkl syntax accepted by the parser and implemented semantically.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span><small>Evaluation, typechecking, imports, constraints, and renderer semantics.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span><small>Current pkl: module support and roadmap boundaries for stdlib compatibility.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span><small>How this documentation relates to Apple Pkl, upstream fixtures, pkspec, and roadmap slices.</small></a></div></aside>
     <main class="content">
       <article class="doc">
         <header class="doc-header">
@@ -28,31 +28,125 @@
 <p>The MoonBit package surface is intentionally small. It exists to parse,
 evaluate, typecheck, and render Pkl source for tests, CLI use, and future editor
 integrations.</p>
+<h2>Public Flow</h2>
+<pre><code class="language-text">source -&gt; parse_source -&gt; typecheck_source -&gt; eval_source -&gt; render_value
+                      \-&gt; AnalysisSession for source graphs and caching
+</code></pre>
 <h2>Parsing</h2>
 <pre><code class="language-moonbit">let parsed = @pkl.parse_source(&quot;1 + 2&quot;)
 </code></pre>
 <p><code>parse_source</code> returns diagnostics, a CST-backed root node, and a reduced
 semantic program model.</p>
+<p>Important fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>root</code></td>
+<td>CST root from <code>mizchi/cst</code></td>
+</tr>
+<tr>
+<td><code>program</code></td>
+<td>reduced semantic model used by later phases</td>
+</tr>
+<tr>
+<td><code>diagnostics</code></td>
+<td>parse diagnostics</td>
+</tr>
+<tr>
+<td><code>unsupported_syntax</code></td>
+<td>accepted-but-not-semantic source spans</td>
+</tr>
+</tbody>
+</table>
 <h2>Evaluation</h2>
 <pre><code class="language-moonbit">let value = @pkl.eval_source(&quot;name = \&quot;hawk\&quot;&quot;)
 </code></pre>
 <p><code>eval_source</code> evaluates the implemented subset and returns either <code>EvalOk</code> or
 <code>EvalError</code>.</p>
+<p>Use <code>AnalysisSession::eval_path</code> instead when imports matter.</p>
 <h2>Typechecking</h2>
 <pre><code class="language-moonbit">let result = @pkl.typecheck_source(&quot;name: String = \&quot;hawk\&quot;&quot;)
 </code></pre>
 <p><code>typecheck_source</code> validates primitive annotations, selected constrained
 annotations, object members, calls, classes, and imports for the current slice.</p>
+<p><code>render_type</code> is used by the CLI to print a successful typecheck result.</p>
 <h2>Analysis Session</h2>
 <pre><code class="language-moonbit">let session = @pkl.AnalysisSession::new()
 session.set_source(&quot;main.pkl&quot;, &quot;import \&quot;base.pkl\&quot; as base\nbase.name&quot;)
 </code></pre>
 <p><code>AnalysisSession</code> is the boundary for source graphs, import resolution, cached
 typechecking, and cached evaluation.</p>
+<p>Key methods:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_source(path, source)</code></td>
+<td>provide or replace a source file</td>
+</tr>
+<tr>
+<td><code>typecheck_path(path)</code></td>
+<td>typecheck a file with its source graph</td>
+</tr>
+<tr>
+<td><code>eval_path(path)</code></td>
+<td>evaluate a file with its source graph</td>
+</tr>
+<tr>
+<td><code>reset_stats()</code></td>
+<td>reset cache counters</td>
+</tr>
+<tr>
+<td><code>stats()</code></td>
+<td>inspect parse/typecheck/eval counts</td>
+</tr>
+</tbody>
+</table>
 <h2>Renderers</h2>
 <p><code>render_value</code> currently emits PCF-style output for primitives, nested objects,
 listings, and mappings. JSON, YAML, plist, and properties renderers are tracked
 as future compatibility work.</p>
+<h2>CLI Surface</h2>
+<p>The native command currently exposes:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parse</code></td>
+<td>parse a single file</td>
+</tr>
+<tr>
+<td><code>parse-many</code></td>
+<td>parse many files for compatibility suites</td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td>typecheck a file and imports</td>
+</tr>
+<tr>
+<td><code>eval</code></td>
+<td>evaluate a file and print PCF</td>
+</tr>
+</tbody>
+</table>
+<p>The CLI delegates imports to <code>AnalysisSession</code>; it is not a separate semantic
+implementation.</p>
 </div>
       </article>
     </main>

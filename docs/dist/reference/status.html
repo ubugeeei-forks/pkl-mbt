@@ -16,7 +16,7 @@
     <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
   </header>
   <div id="site-shell" class="site-shell">
-    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link is-active" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a></div></aside>
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span><small>How Pkl files compose through declarations, imports, amends, and extends.</small></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span><small>Object bodies, member lookup, listings, mappings, amendments, and PCF shape.</small></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span><small>Primitive annotations, nullable values, unions, classes, callables, and numeric predicates.</small></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span><small>Practical patterns for source-backed module graphs and cache-aware edits.</small></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span><small>Parse, check, eval, PCF rendering, and current output-format boundaries.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span><small>A compact map of Pkl syntax accepted by the parser and implemented semantically.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span><small>Evaluation, typechecking, imports, constraints, and renderer semantics.</small></a><a class="nav-link is-active" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span><small>Current pkl: module support and roadmap boundaries for stdlib compatibility.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span><small>How this documentation relates to Apple Pkl, upstream fixtures, pkspec, and roadmap slices.</small></a></div></aside>
     <main class="content">
       <article class="doc">
         <header class="doc-header">
@@ -73,6 +73,54 @@ incremental-analysis experiments.</p>
 <li>
 <p><code>SPEC.md</code></p>
 </li>
+</ul>
+<h2>Coverage Shape</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Strongest Today</th>
+<th>Main Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parser</td>
+<td>Upstream parser corpus parse-only acceptance</td>
+<td>Some accepted syntax lowers to placeholders</td>
+</tr>
+<tr>
+<td>Evaluator</td>
+<td>Modules, objects, imports, collections, classes, callables, numeric constraints, PCF</td>
+<td>Generators, broad stdlib, non-numeric constraints, additional renderers</td>
+</tr>
+<tr>
+<td>Typechecker</td>
+<td>Primitive, nullable, collections, unions, class/callable contracts, numeric constraints</td>
+<td>Generics, String/Float/Regex constraints, deeper stdlib types</td>
+</tr>
+<tr>
+<td>CLI</td>
+<td><code>parse</code>, <code>parse-many</code>, <code>check</code>, <code>eval</code></td>
+<td>format flag, test runner</td>
+</tr>
+<tr>
+<td>Docs</td>
+<td>Learning path, syntax, semantics, stdlib, API, compatibility</td>
+<td>Examples should grow with each implemented spec slice</td>
+</tr>
+</tbody>
+</table>
+<h2>Roadmap Clusters</h2>
+<p>The roadmap is grouped by compatibility theme:</p>
+<ul>
+<li>renderer formats: JSON, YAML, properties, plist</li>
+<li><code>pkl:base</code>, <code>pkl:math</code>, <code>pkl:reflect</code>, Regex, Duration, DataSize, Bytes</li>
+<li>object body <code>for</code>, <code>when</code>, hidden/local rendering behavior</li>
+<li>generic classes and functions</li>
+<li>String, Float, and collection-element constraints</li>
+<li>CLI format and test-runner expansion</li>
+<li>broader upstream fixture evaluation and gold-output diffs</li>
 </ul>
 </div>
       </article>

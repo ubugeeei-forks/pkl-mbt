@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluation and Output - Pkl</title>
+  <meta name="description" content="Parse, check, eval, PCF rendering, and current output-format boundaries.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pkl-icon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-section="Learn">
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Pkl home"><img class="brand-logo" src="../assets/pkl-icon.svg" alt=""><span>Pkl</span><strong>Unofficial</strong></a>
+    <nav class="topnav" aria-label="Primary"><a href="../learn/">Getting Started</a><a href="../reference/api.html">API Reference</a><a href="../reference/language.html">Language Spec</a></nav>
+    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
+    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <div id="site-shell" class="site-shell">
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span><small>How Pkl files compose through declarations, imports, amends, and extends.</small></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span><small>Object bodies, member lookup, listings, mappings, amendments, and PCF shape.</small></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span><small>Primitive annotations, nullable values, unions, classes, callables, and numeric predicates.</small></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span><small>Practical patterns for source-backed module graphs and cache-aware edits.</small></a><a class="nav-link is-active" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span><small>Parse, check, eval, PCF rendering, and current output-format boundaries.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span><small>A compact map of Pkl syntax accepted by the parser and implemented semantically.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span><small>Evaluation, typechecking, imports, constraints, and renderer semantics.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span><small>Current pkl: module support and roadmap boundaries for stdlib compatibility.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span><small>How this documentation relates to Apple Pkl, upstream fixtures, pkspec, and roadmap slices.</small></a></div></aside>
+    <main class="content">
+      <article class="doc">
+        <header class="doc-header">
+          <p class="section-label">Learn</p>
+          <h1>Evaluation and Output</h1>
+          <p>Parse, check, eval, PCF rendering, and current output-format boundaries.</p>
+        </header>
+        <div class="markdown-body"><h1>Evaluation and Output</h1>
+<p>Pkl evaluation turns a module into a structured value. The current MoonBit port
+uses the same core through the CLI and the package API.</p>
+<h2>Parse</h2>
+<pre><code class="language-bash">moon run cmd/main --target native -- parse fixtures/cli.pkl
+</code></pre>
+<p><code>parse</code> returns <code>ok</code> when the file builds a CST-backed syntax tree and reduced
+program model without parse diagnostics.</p>
+<p><code>parse-many</code> is used by compatibility scripts to check many upstream parser
+fixtures in one command.</p>
+<pre><code class="language-bash">moon run cmd/main --target native -- parse-many a.pkl b.pkl
+</code></pre>
+<h2>Check</h2>
+<pre><code class="language-bash">moon run cmd/main --target native -- check fixtures/cli.pkl
+</code></pre>
+<p><code>check</code> loads the file and its import graph, then prints the inferred module
+type or diagnostics.</p>
+<h2>Eval</h2>
+<pre><code class="language-bash">moon run cmd/main --target native -- eval fixtures/cli.pkl
+</code></pre>
+<p><code>eval</code> loads the same graph and prints PCF-style output.</p>
+<pre><code class="language-pkl">name = &quot;hawk&quot;
+age = 2
+</code></pre>
+<h2>PCF Today</h2>
+<p>The current <code>render_value</code> entry point emits the canonical Pkl Configuration
+Format shape for the implemented value graph:</p>
+<ul>
+<li>
+<p>primitive <code>Int</code>, <code>Boolean</code>, <code>String</code>, and <code>Null</code></p>
+</li>
+<li>
+<p>module-level object members</p>
+</li>
+<li>
+<p>nested objects</p>
+</li>
+<li>
+<p>listings</p>
+</li>
+<li>
+<p>mappings</p>
+</li>
+</ul>
+<p>Nested object/listing/mapping output follows the upstream PCF shape used by the
+selected Apple Pkl smoke fixtures.</p>
+<h2>Other Formats</h2>
+<p>JSON, YAML, plist, and Java properties output are roadmap work. The renderer
+plan is intentionally separate from evaluation so the core value graph can stay
+stable while output formats are added.</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PCF</td>
+<td>Implemented for the current value graph</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>Roadmap, <code>PKL-072</code></td>
+</tr>
+<tr>
+<td>YAML</td>
+<td>Roadmap, <code>PKL-073</code></td>
+</tr>
+<tr>
+<td>properties</td>
+<td>Roadmap, <code>PKL-074</code></td>
+</tr>
+<tr>
+<td>plist</td>
+<td>Not implemented</td>
+</tr>
+</tbody>
+</table>
+<h2>Diagnostics</h2>
+<p>Parse, typecheck, and evaluation diagnostics are plain messages today. The
+parser still preserves source spans internally through the CST, so richer
+editor-oriented diagnostics can be built without changing the public learning
+model.</p>
+</div>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

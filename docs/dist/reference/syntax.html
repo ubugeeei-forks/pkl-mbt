@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syntax Reference - Pkl</title>
+  <meta name="description" content="A compact map of Pkl syntax accepted by the parser and implemented semantically.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pkl-icon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-section="Reference">
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Pkl home"><img class="brand-logo" src="../assets/pkl-icon.svg" alt=""><span>Pkl</span><strong>Unofficial</strong></a>
+    <nav class="topnav" aria-label="Primary"><a href="../learn/">Getting Started</a><a href="../reference/api.html">API Reference</a><a href="../reference/language.html">Language Spec</a></nav>
+    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
+    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <div id="site-shell" class="site-shell">
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span><small>How Pkl files compose through declarations, imports, amends, and extends.</small></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span><small>Object bodies, member lookup, listings, mappings, amendments, and PCF shape.</small></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span><small>Primitive annotations, nullable values, unions, classes, callables, and numeric predicates.</small></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span><small>Practical patterns for source-backed module graphs and cache-aware edits.</small></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span><small>Parse, check, eval, PCF rendering, and current output-format boundaries.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link is-active" href="../reference/syntax.html"><span>Syntax Reference</span><small>A compact map of Pkl syntax accepted by the parser and implemented semantically.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span><small>Evaluation, typechecking, imports, constraints, and renderer semantics.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span><small>Current pkl: module support and roadmap boundaries for stdlib compatibility.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span><small>How this documentation relates to Apple Pkl, upstream fixtures, pkspec, and roadmap slices.</small></a></div></aside>
+    <main class="content">
+      <article class="doc">
+        <header class="doc-header">
+          <p class="section-label">Reference</p>
+          <h1>Syntax Reference</h1>
+          <p>A compact map of Pkl syntax accepted by the parser and implemented semantically.</p>
+        </header>
+        <div class="markdown-body"><h1>Syntax Reference</h1>
+<p>The parser accepts a broad Pkl syntax slice, including constructs that are ahead
+of evaluator or typechecker support. Treat this page as the compact syntax map;
+use Implementation Status for support depth.</p>
+<h2>Module Forms</h2>
+<pre><code class="language-pkl">module app.config
+
+amends &quot;base.pkl&quot;
+extends &quot;template.pkl&quot;
+
+import &quot;db.pkl&quot; as db
+</code></pre>
+<p>Supported module forms:</p>
+<ul>
+<li>
+<p>module declarations</p>
+</li>
+<li>
+<p><code>amends</code> and <code>extends</code></p>
+</li>
+<li>
+<p>import declarations with aliases</p>
+</li>
+<li>
+<p>top-level properties</p>
+</li>
+<li>
+<p>module-level <code>local</code> bindings</p>
+</li>
+<li>
+<p>class declarations</p>
+</li>
+<li>
+<p>function declarations</p>
+</li>
+<li>
+<p>typealias declarations</p>
+</li>
+</ul>
+<h2>Literals and Values</h2>
+<pre><code class="language-pkl">name = &quot;api&quot;
+count = 3
+enabled = true
+missing = null
+</code></pre>
+<p>Common string escapes such as <code>\n</code>, <code>\t</code>, <code>\r</code>, <code>\&quot;</code>, and <code>\\</code> are decoded and
+rendered.</p>
+<h2>Expressions</h2>
+<p>Accepted expression families include:</p>
+<ul>
+<li>
+<p>identifiers and member access</p>
+</li>
+<li>
+<p>safe member access</p>
+</li>
+<li>
+<p>subscript access</p>
+</li>
+<li>
+<p>arithmetic and comparison operators</p>
+</li>
+<li>
+<p>boolean operators</p>
+</li>
+<li>
+<p>null coalescing</p>
+</li>
+<li>
+<p><code>is</code> and <code>as</code> type operands</p>
+</li>
+<li>
+<p><code>if (...) ... else ...</code></p>
+</li>
+<li>
+<p>object literals</p>
+</li>
+<li>
+<p>typed object literals</p>
+</li>
+<li>
+<p>listings and mappings</p>
+</li>
+<li>
+<p>calls and lambdas</p>
+</li>
+<li>
+<p><code>import(&quot;...&quot;)</code></p>
+</li>
+<li>
+<p>non-null assertions</p>
+</li>
+<li>
+<p>object amendments</p>
+</li>
+</ul>
+<h2>Object Bodies</h2>
+<pre><code class="language-pkl">server {
+  host = &quot;localhost&quot;
+  port = 8080
+}
+</code></pre>
+<p>The object-body shorthand is accepted for module and object members. More
+advanced object-body generators such as <code>for</code> and <code>when</code> are roadmap work for
+evaluation.</p>
+<h2>Callable Syntax</h2>
+<pre><code class="language-pkl">function add(x: Int, y: Int): Int = x + y
+inc = (x: Int): Int -&gt; x + 1
+</code></pre>
+<p>Modifier-qualified function declarations such as <code>const function</code> parse as
+function declarations in the implemented subset.</p>
+<h2>Type Syntax</h2>
+<pre><code class="language-pkl">name: String = &quot;api&quot;
+maybeName: String? = null
+ports: Listing&lt;Int&gt; = new Listing { 8080 }
+value: String | Int = &quot;api&quot;
+</code></pre>
+<p>Type text is preserved in annotations and then interpreted by the typechecker
+for the supported subset.</p>
+</div>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

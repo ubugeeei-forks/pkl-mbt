@@ -28,3 +28,24 @@ Use these files when implementation behavior and documentation need to agree:
 - `specs/Roadmap.pkl`
 - `SPEC.md`
 
+## Coverage Shape
+
+| Layer | Strongest Today | Main Gap |
+| --- | --- | --- |
+| Parser | Upstream parser corpus parse-only acceptance | Some accepted syntax lowers to placeholders |
+| Evaluator | Modules, objects, imports, collections, classes, callables, numeric constraints, PCF | Generators, broad stdlib, non-numeric constraints, additional renderers |
+| Typechecker | Primitive, nullable, collections, unions, class/callable contracts, numeric constraints | Generics, String/Float/Regex constraints, deeper stdlib types |
+| CLI | `parse`, `parse-many`, `check`, `eval` | format flag, test runner |
+| Docs | Learning path, syntax, semantics, stdlib, API, compatibility | Examples should grow with each implemented spec slice |
+
+## Roadmap Clusters
+
+The roadmap is grouped by compatibility theme:
+
+- renderer formats: JSON, YAML, properties, plist
+- `pkl:base`, `pkl:math`, `pkl:reflect`, Regex, Duration, DataSize, Bytes
+- object body `for`, `when`, hidden/local rendering behavior
+- generic classes and functions
+- String, Float, and collection-element constraints
+- CLI format and test-runner expansion
+- broader upstream fixture evaluation and gold-output diffs

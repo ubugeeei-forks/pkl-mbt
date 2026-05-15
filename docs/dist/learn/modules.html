@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modules and Imports - Pkl</title>
+  <meta name="description" content="How Pkl files compose through declarations, imports, amends, and extends.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pkl-icon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-section="Learn">
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Pkl home"><img class="brand-logo" src="../assets/pkl-icon.svg" alt=""><span>Pkl</span><strong>Unofficial</strong></a>
+    <nav class="topnav" aria-label="Primary"><a href="../learn/">Getting Started</a><a href="../reference/api.html">API Reference</a><a href="../reference/language.html">Language Spec</a></nav>
+    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
+    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <div id="site-shell" class="site-shell">
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a><a class="nav-link is-active" href="../learn/modules.html"><span>Modules and Imports</span><small>How Pkl files compose through declarations, imports, amends, and extends.</small></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span><small>Object bodies, member lookup, listings, mappings, amendments, and PCF shape.</small></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span><small>Primitive annotations, nullable values, unions, classes, callables, and numeric predicates.</small></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span><small>Practical patterns for source-backed module graphs and cache-aware edits.</small></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span><small>Parse, check, eval, PCF rendering, and current output-format boundaries.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span><small>A compact map of Pkl syntax accepted by the parser and implemented semantically.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span><small>Evaluation, typechecking, imports, constraints, and renderer semantics.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span><small>Current pkl: module support and roadmap boundaries for stdlib compatibility.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span><small>How this documentation relates to Apple Pkl, upstream fixtures, pkspec, and roadmap slices.</small></a></div></aside>
+    <main class="content">
+      <article class="doc">
+        <header class="doc-header">
+          <p class="section-label">Learn</p>
+          <h1>Modules and Imports</h1>
+          <p>How Pkl files compose through declarations, imports, amends, and extends.</p>
+        </header>
+        <div class="markdown-body"><h1>Modules and Imports</h1>
+<p>A Pkl file evaluates as a module. The module can declare a name, import other
+modules, expose top-level properties, define local helpers, and reuse another
+module through <code>amends</code> or <code>extends</code>.</p>
+<pre><code class="language-pkl">module app.config
+
+import &quot;base.pkl&quot; as base
+
+local defaultPort = 8080
+
+name = base.name
+port: Int(isBetween(1, 65535)) = defaultPort
+</code></pre>
+<h2>Module Declaration</h2>
+<p><code>module app.config</code> names the module. The current MoonBit port preserves the
+module name for parsing and diagnostics; evaluation still returns the module's
+object-shaped value.</p>
+<p>Use a module declaration when the file is meant to be imported or checked as a
+stable contract.</p>
+<h2>Imports</h2>
+<p>Imports bind another module's evaluated exports under an alias.</p>
+<pre><code class="language-pkl">import &quot;database.pkl&quot; as db
+
+url = db.host + &quot;:&quot; + db.port
+</code></pre>
+<p>Relative import paths are resolved from the importing file. <code>AnalysisSession</code>
+stores each source by path and caches parse, typecheck, and evaluation work
+against that source graph.</p>
+<h2><code>import()</code> Expressions</h2>
+<p>The expression form is useful when a module value is part of another expression.</p>
+<pre><code class="language-pkl">database = import(&quot;database.pkl&quot;)
+label = database.name
+</code></pre>
+<p>Implementation note: both import declarations and <code>import()</code> expressions resolve
+through the same source graph in the CLI and <code>AnalysisSession</code>.</p>
+<h2>Amends and Extends</h2>
+<p><code>amends</code> and <code>extends</code> reuse another module as a base object.</p>
+<pre><code class="language-pkl">amends &quot;base.pkl&quot;
+
+port = 9000
+</code></pre>
+<p><code>amends</code> is the common configuration-specialization path: start with a template,
+override the pieces this module owns, and keep the rest from the base.</p>
+<p><code>extends</code> is also parsed and evaluated for the implemented subset. Use
+Implementation Status when a more advanced Apple Pkl inheritance case behaves
+differently.</p>
+<h2>Local Bindings</h2>
+<p><code>local</code> bindings are available to expressions in the same module but are not part
+of rendered output.</p>
+<pre><code class="language-pkl">local host = &quot;127.0.0.1&quot;
+address = host + &quot;:8080&quot;
+</code></pre>
+<p>Implementation note: module-level <code>local</code> bindings are supported. Object-body
+<code>hidden</code> / <code>local</code> rendering distinctions are tracked separately because they
+affect every renderer.</p>
+</div>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

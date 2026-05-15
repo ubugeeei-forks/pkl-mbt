@@ -16,7 +16,7 @@
     <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
   </header>
   <div id="site-shell" class="site-shell">
-    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link is-active" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a></div></aside>
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span><small>Unofficial documentation for the Pkl language.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link is-active" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of the Pkl language.</small></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span><small>How Pkl files compose through declarations, imports, amends, and extends.</small></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span><small>Object bodies, member lookup, listings, mappings, amendments, and PCF shape.</small></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span><small>Primitive annotations, nullable values, unions, classes, callables, and numeric predicates.</small></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span><small>Practical patterns for source-backed module graphs and cache-aware edits.</small></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span><small>Parse, check, eval, PCF rendering, and current output-format boundaries.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>MoonBit entry points for working with Pkl source.</small></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span><small>A compact map of Pkl syntax accepted by the parser and implemented semantically.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span><small>Evaluation, typechecking, imports, constraints, and renderer semantics.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span><small>Current pkl: module support and roadmap boundaries for stdlib compatibility.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span><small>How this documentation relates to Apple Pkl, upstream fixtures, pkspec, and roadmap slices.</small></a></div></aside>
     <main class="content">
       <article class="doc">
         <header class="doc-header">
@@ -37,22 +37,63 @@ tags = new Listing {
 </code></pre>
 <h2>Learning Path</h2>
 <ol>
-<li>Read <strong>Core Concepts</strong> to understand values, modules, object bodies, and</li>
+<li>Read <strong>Core Concepts</strong> to understand modules, values, object bodies, and</li>
 </ol>
 <p>member lookup.</p>
 <ol start="2">
-<li>Move through examples with parser and evaluator output side by side.</li>
-<li>Use <strong>API Reference</strong> when you need the MoonBit entry points.</li>
-<li>Use <strong>Language Spec</strong> when you need exact syntax or semantic rules.</li>
-<li>Check <strong>Implementation Status</strong> when a construct behaves differently from</li>
+<li>Read <strong>Modules and Imports</strong> before splitting a configuration across files.</li>
+<li>Read <strong>Objects and Collections</strong> when you need nested output, listings,</li>
 </ol>
-<p>Apple Pkl.</p>
+<p>mappings, or amendments.</p>
+<ol start="4">
+<li>Read <strong>Types and Constraints</strong> before relying on class contracts, callable</li>
+</ol>
+<p>signatures, nullable values, unions, or numeric predicates.</p>
+<ol start="5">
+<li>Read <strong>Evaluation and Output</strong> to understand <code>parse</code>, <code>check</code>, <code>eval</code>, PCF,</li>
+</ol>
+<p>and current renderer gaps.</p>
+<ol start="6">
+<li>Use <strong>Language Spec</strong> and <strong>Implementation Status</strong> when a construct behaves</li>
+</ol>
+<p>differently from Apple Pkl.</p>
 <h2>Run the Local CLI</h2>
 <pre><code class="language-bash">moon run cmd/main --target native -- eval fixtures/cli.pkl
 moon run cmd/main --target native -- check fixtures/cli.pkl
 </code></pre>
 <p>The CLI currently exposes <code>parse</code>, <code>check</code>, <code>eval</code>, and <code>parse-many</code>. Treat it as
 an implementation probe while the port is still growing.</p>
+<h2>What to Read Next</h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;What is a module?&quot;</td>
+<td>Modules and Imports</td>
+</tr>
+<tr>
+<td>&quot;How do nested values render?&quot;</td>
+<td>Objects and Collections</td>
+</tr>
+<tr>
+<td>&quot;Which annotations are enforced?&quot;</td>
+<td>Types and Constraints</td>
+</tr>
+<tr>
+<td>&quot;Which command should I run?&quot;</td>
+<td>Evaluation and Output</td>
+</tr>
+<tr>
+<td>&quot;Is this Apple Pkl compatible yet?&quot;</td>
+<td>Compatibility</td>
+</tr>
+</tbody>
+</table>
 </div>
       </article>
     </main>

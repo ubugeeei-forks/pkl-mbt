@@ -53,17 +53,29 @@ test "rendered site shell exposes learning api and spec routes" {
   inspect(home.html.contains("<h1 id=\"home-title\">Pkl</h1>"), content="true")
   inspect(home.html.contains("aria-label=\"Pkl home\""), content="true")
   inspect(home.html.contains("Unofficial"), content="true")
-  inspect(home.html.contains("Unofficial language documentation"), content="true")
+  inspect(
+    home.html.contains("Unofficial language documentation"),
+    content="true",
+  )
   inspect(home.html.contains("assets/pkl-icon.svg"), content="true")
-  inspect(home.html.contains("pkl-mbt object grammar brand mark"), content="false")
+  inspect(
+    home.html.contains("pkl-mbt object grammar brand mark"),
+    content="false",
+  )
   inspect(home.html.contains("<span>pkl-mbt</span>"), content="false")
-  inspect(home.html.contains("MoonBit port / documentation sourcebook"), content="false")
+  inspect(
+    home.html.contains("MoonBit port / documentation sourcebook"),
+    content="false",
+  )
   inspect(home.html.contains("read the MoonBit package API"), content="false")
   inspect(home.html.contains("A calm, modern"), content="false")
   inspect(home.html.contains("hero-card"), content="false")
   inspect(home.html.contains("class=\"hero\""), content="false")
   inspect(home.html.contains("hero-lede"), content="false")
-  inspect(home.html.contains("Documentation for the MoonBit implementation"), content="false")
+  inspect(
+    home.html.contains("Documentation for the MoonBit implementation"),
+    content="false",
+  )
   inspect(home.html.contains("class=\"home-page\""), content="true")
   inspect(home.html.contains("<header"), content="false")
   inspect(home.html.contains("home-nav"), content="false")
@@ -75,7 +87,10 @@ test "rendered site shell exposes learning api and spec routes" {
   inspect(home.html.contains("specimen-thread"), content="true")
   inspect(home.html.contains("animate"), content="true")
   inspect(home.html.contains("specimen-seal"), content="false")
-  inspect(home.html.contains("<image href=\"assets/pkl-icon.svg\""), content="false")
+  inspect(
+    home.html.contains("<image href=\"assets/pkl-icon.svg\""),
+    content="false",
+  )
   inspect(home.html.contains("mark-field"), content="false")
   inspect(home.html.contains("mark-flow"), content="false")
   inspect(home.html.contains("mark-tokens"), content="false")
@@ -93,7 +108,10 @@ test "rendered site shell exposes learning api and spec routes" {
   inspect(home.html.contains("home-overview"), content="false")
   inspect(home.html.contains("doc-map"), content="false")
   inspect(home.html.contains("status-rail"), content="false")
-  inspect(home.html.contains("<article class=\"home-notes markdown-body\">"), content="true")
+  inspect(
+    home.html.contains("<article class=\"home-notes markdown-body\">"),
+    content="true",
+  )
   inspect(home.html.contains("markdown-body"), content="true")
 }
 
@@ -115,4 +133,24 @@ test "site theme stays neutral and markdown first" {
   inspect(css.contains("--amber"), content="false")
   inspect(css.contains("--rose"), content="false")
   inspect(css.contains("repeating-linear-gradient"), content="false")
+}
+
+///|
+test "documentation covers learning api language and ecosystem paths" {
+  let expected = [
+    "docs/content/learn/modules.md", "docs/content/learn/objects-and-collections.md",
+    "docs/content/learn/types-and-constraints.md", "docs/content/learn/imports-and-modules.md",
+    "docs/content/learn/evaluation-and-output.md", "docs/content/reference/syntax.md",
+    "docs/content/reference/semantics.md", "docs/content/reference/stdlib.md", "docs/content/reference/api.md",
+    "docs/content/ecosystem/compatibility.md",
+  ]
+  for path in expected {
+    inspect(@fs.path_exists(path), content="true")
+  }
+  let language = @fs.read_file_to_string("docs/content/reference/language.md") catch {
+    _ => ""
+  }
+  inspect(language.contains("Syntax Map"), content="true")
+  inspect(language.contains("Semantic Model"), content="true")
+  inspect(language.contains("Compatibility Boundary"), content="true")
 }

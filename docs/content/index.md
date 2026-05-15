@@ -12,9 +12,13 @@ order: 1
 
 The site is organized around three reader jobs:
 
-- **Learn Pkl**: start with the language model, then move into modules, collections, constraints, imports, and rendering.
-- **API Reference**: map the parser, interpreter, typechecker, and analysis-session entry points exposed by this MoonBit implementation.
-- **Language Spec**: separate the Pkl language contract from implementation status so readers can tell what is supported today.
+- **Learn Pkl**: move from module shape to objects, collections, types,
+  constraints, imports, evaluation, and output.
+- **API Reference**: map the parser, evaluator, typechecker, renderer, CLI, and
+  analysis-session entry points exposed by this MoonBit implementation.
+- **Language Spec**: separate syntax, semantics, standard library expectations,
+  and implementation status so readers can tell what is Pkl and what is port
+  maturity.
 
 ## Why This Structure
 
@@ -29,3 +33,17 @@ This site treats Pkl as the primary subject and the MoonBit port as the current
 implementation lens. It teaches the language model first, then marks
 compatibility gaps and package entry points where the implementation still
 matters.
+
+## Map
+
+- **Getting Started**: the shortest route from a first module to local CLI use.
+- **Modules and Imports**: module declarations, `amends`, `extends`, aliases,
+  source graphs, and cache boundaries.
+- **Objects and Collections**: object bodies, member lookup, listings, mappings,
+  amendments, and rendering shape.
+- **Types and Constraints**: primitive annotations, nullable types, collection
+  generics, unions, classes, callable annotations, and numeric constraints.
+- **Language Spec**: syntax map, semantic model, compatibility boundary, and
+  pointers to the executable pkspec contract.
+- **Standard Library**: current `pkl:` support and the roadmap for `pkl:base`,
+  `pkl:math`, `pkl:reflect`, `pkl:test`, and I/O-adjacent built-ins.
