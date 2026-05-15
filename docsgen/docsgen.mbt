@@ -257,33 +257,37 @@ fn hero_html(current : DocPage) -> String {
     #|<section class="hero">
     #|  <div class="hero-copy">
     #|    <p class="eyebrow">Unofficial MoonBit port</p>
-    #|    <h1>pkl-mbt</h1>
-    #|    <p class="hero-lede">A calm, modern documentation system for learning Pkl, reading the API, and tracking the language specification without confusing this fork with Apple's official implementation.</p>
+    #|    <h1>Pkl for MoonBit</h1>
+    #|    <p class="hero-lede">Learn the implemented subset, inspect the package API, and track language coverage without mixing this fork with Apple's official Pkl documentation.</p>
     #|    <div class="hero-actions">
     #|      <a class="primary-action" href="learn/index.html">Start Learning</a>
     #|      <a class="secondary-action" href="reference/api.html">API Reference</a>
     #|    </div>
     #|  </div>
-    #|  <div class="key-visual" aria-hidden="true">
-    #|    <img class="kv-logo" src="assets/pkl-icon.svg" alt="">
-    #|    <div class="kv-orbit kv-one"></div>
-    #|    <div class="kv-orbit kv-two"></div>
-    #|    <div class="kv-panel">
-    #|      <span class="kv-kicker">Pkl module</span>
-    #|      <pre>name = "moon"
-    #|schema = new {
-    #|  parser = "cst"
-    #|  cache = "ripple"
-    #|}</pre>
+    #|  <div class="implementation-panel" aria-label="Implementation snapshot">
+    #|    <div class="panel-topline">
+    #|      <span>pkl-mbt</span>
+    #|      <strong>Unofficial</strong>
     #|    </div>
-    #|    <div class="kv-rail">
-    #|      <span>CST</span><span>types</span><span>eval</span>
+    #|    <pre><code>module demo
+    #|
+    #|name = "service"
+    #|port: Int(isBetween(1, 65535)) = 8080
+    #|
+    #|runtime = new {
+    #|  parser = "mizchi/cst"
+    #|  cache = "mizchi/ripple"
+    #|}</code></pre>
+    #|    <dl>
+    #|      <div><dt>Parser</dt><dd>CST-backed</dd></div>
+    #|      <div><dt>Typechecker</dt><dd>constraint slice</dd></div>
+    #|      <div><dt>Renderer</dt><dd>PCF now</dd></div>
+    #|    </dl>
     #|    </div>
-    #|  </div>
-    #|  <div class="hero-cards" aria-label="Documentation paths">
-    #|    <a class="hero-card" href="learn/index.html"><span>01</span><strong>Learn by doing</strong><small>Hands-on tutorials and examples that build the working mental model.</small></a>
-    #|    <a class="hero-card" href="reference/api.html"><span>02</span><strong>Browse the API</strong><small>Parser, evaluator, typechecker, and analysis-session entry points.</small></a>
-    #|    <a class="hero-card" href="reference/language.html"><span>03</span><strong>Read the spec</strong><small>Language rules separated from implementation status and roadmap notes.</small></a>
+    #|  <div class="route-list" aria-label="Documentation paths">
+    #|    <a href="learn/index.html"><span>Learn</span><strong>Start with the working language slice.</strong><small>Values, modules, objects, constraints, imports, and CLI workflows.</small></a>
+    #|    <a href="reference/api.html"><span>API</span><strong>Use the MoonBit package entry points.</strong><small>Parser, evaluator, typechecker, analysis session, and renderer surface.</small></a>
+    #|    <a href="reference/language.html"><span>Spec</span><strong>Separate language rules from implementation status.</strong><small>Syntax, semantics, compatibility notes, and pkspec contract sources.</small></a>
     #|  </div>
     #|</section>
   )
@@ -394,19 +398,20 @@ fn site_js() -> String {
 fn site_css() -> String {
   (
     #|:root {
-    #|  color-scheme: light;
-    #|  --bg: #f8faf7;
-    #|  --surface: #ffffff;
-    #|  --ink: #15191b;
-    #|  --muted: #66716d;
-    #|  --line: #dbe3de;
-    #|  --jade: #0b6f63;
-    #|  --moss: #8aa05d;
-    #|  --amber: #c8872f;
-    #|  --rose: #b95459;
-    #|  --code: #18211f;
-    #|  --code-text: #dce9e2;
-    #|  --shadow: 0 24px 80px rgba(20, 30, 26, 0.14);
+    #|  color-scheme: dark;
+    #|  --bg: #0b0f0e;
+    #|  --surface: #101615;
+    #|  --surface-2: #151c1a;
+    #|  --ink: #f3f6f0;
+    #|  --muted: #9da8a1;
+    #|  --line: #24302c;
+    #|  --jade: #7fc7b3;
+    #|  --moss: #9ab665;
+    #|  --amber: #e0a44b;
+    #|  --rose: #ee8f91;
+    #|  --code: #090d0c;
+    #|  --code-text: #dfe9e3;
+    #|  --shadow: 0 28px 90px rgba(0, 0, 0, 0.38);
     #|}
     #|
     #|* {
@@ -420,8 +425,8 @@ fn site_css() -> String {
     #|body {
     #|  margin: 0;
     #|  background:
-    #|    linear-gradient(180deg, rgba(248, 250, 247, 0.94), rgba(248, 250, 247, 1)),
-    #|    repeating-linear-gradient(90deg, rgba(11, 111, 99, 0.06) 0 1px, transparent 1px 88px);
+    #|    linear-gradient(180deg, rgba(15, 22, 20, 0.92), rgba(11, 15, 14, 1) 420px),
+    #|    repeating-linear-gradient(90deg, rgba(127, 199, 179, 0.055) 0 1px, transparent 1px 96px);
     #|  color: var(--ink);
     #|  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     #|  letter-spacing: 0;
@@ -441,8 +446,8 @@ fn site_css() -> String {
     #|  justify-content: space-between;
     #|  min-height: 64px;
     #|  padding: 0 28px;
-    #|  border-bottom: 1px solid rgba(219, 227, 222, 0.86);
-    #|  background: rgba(248, 250, 247, 0.84);
+    #|  border-bottom: 1px solid rgba(127, 199, 179, 0.16);
+    #|  background: rgba(10, 14, 13, 0.82);
     #|  backdrop-filter: blur(18px);
     #|}
     #|
@@ -464,9 +469,9 @@ fn site_css() -> String {
     #|}
     #|
     #|.brand strong {
-    #|  border: 1px solid rgba(185, 84, 89, 0.3);
+    #|  border: 1px solid rgba(238, 143, 145, 0.28);
     #|  border-radius: 999px;
-    #|  background: rgba(185, 84, 89, 0.08);
+    #|  background: rgba(238, 143, 145, 0.1);
     #|  color: var(--rose);
     #|  padding: 3px 8px;
     #|  font-size: 11px;
@@ -487,7 +492,7 @@ fn site_css() -> String {
     #|
     #|.topnav a:hover {
     #|  color: var(--ink);
-    #|  background: rgba(11, 111, 99, 0.08);
+    #|  background: rgba(127, 199, 179, 0.08);
     #|}
     #|
     #|.search-box {
@@ -510,7 +515,7 @@ fn site_css() -> String {
     #|  height: 34px;
     #|  border: 1px solid var(--line);
     #|  border-radius: 999px;
-    #|  background: rgba(255, 255, 255, 0.72);
+    #|  background: rgba(16, 22, 21, 0.84);
     #|  padding: 0 13px;
     #|  color: var(--ink);
     #|  font: inherit;
@@ -518,8 +523,8 @@ fn site_css() -> String {
     #|}
     #|
     #|.search-box input:focus {
-    #|  border-color: rgba(11, 111, 99, 0.48);
-    #|  outline: 3px solid rgba(11, 111, 99, 0.12);
+    #|  border-color: rgba(127, 199, 179, 0.46);
+    #|  outline: 3px solid rgba(127, 199, 179, 0.12);
     #|}
     #|
     #|.menu-button {
@@ -542,10 +547,10 @@ fn site_css() -> String {
     #|.site-shell {
     #|  display: grid;
     #|  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-    #|  gap: 44px;
+    #|  gap: 48px;
     #|  width: min(1440px, 100%);
     #|  margin: 0 auto;
-    #|  padding: 28px clamp(20px, 4vw, 56px) 72px;
+    #|  padding: 30px clamp(20px, 4vw, 56px) 72px;
     #|}
     #|
     #|.sidebar {
@@ -591,7 +596,7 @@ fn site_css() -> String {
     #|.nav-link:hover,
     #|.nav-link.is-active {
     #|  border-left-color: var(--amber);
-    #|  background: rgba(255, 255, 255, 0.72);
+    #|  background: rgba(255, 255, 255, 0.06);
     #|}
     #|
     #|.content {
@@ -603,8 +608,8 @@ fn site_css() -> String {
     #|  grid-template-columns: minmax(0, 0.98fr) minmax(360px, 0.82fr);
     #|  gap: clamp(22px, 4vw, 56px);
     #|  align-items: center;
-    #|  min-height: clamp(560px, 72vh, 760px);
-    #|  padding: 34px 0 28px;
+    #|  min-height: auto;
+    #|  padding: 46px 0 22px;
     #|}
     #|
     #|.eyebrow,
@@ -618,17 +623,18 @@ fn site_css() -> String {
     #|
     #|.hero h1 {
     #|  margin: 0;
-    #|  font-size: clamp(58px, 10vw, 136px);
-    #|  line-height: 0.9;
+    #|  max-width: 780px;
+    #|  font-size: clamp(46px, 7vw, 86px);
+    #|  line-height: 0.96;
     #|  letter-spacing: 0;
     #|}
     #|
     #|.hero-lede {
-    #|  width: min(660px, 100%);
+    #|  width: min(720px, 100%);
     #|  margin: 24px 0 0;
-    #|  color: #39443f;
-    #|  font-size: clamp(18px, 2vw, 24px);
-    #|  line-height: 1.5;
+    #|  color: #c7d2cc;
+    #|  font-size: clamp(17px, 1.7vw, 22px);
+    #|  line-height: 1.58;
     #|}
     #|
     #|.hero-actions {
@@ -650,132 +656,112 @@ fn site_css() -> String {
     #|
     #|.primary-action {
     #|  background: var(--ink);
-    #|  color: white;
+    #|  color: #0b0f0e;
     #|}
     #|
     #|.secondary-action {
     #|  border: 1px solid var(--line);
-    #|  background: rgba(255, 255, 255, 0.72);
+    #|  background: rgba(255, 255, 255, 0.04);
     #|}
     #|
-    #|.key-visual {
-    #|  position: relative;
-    #|  min-height: 500px;
+    #|.implementation-panel {
+    #|  border: 1px solid rgba(127, 199, 179, 0.16);
     #|  border-radius: 8px;
-    #|  overflow: hidden;
-    #|  background:
-    #|    linear-gradient(145deg, rgba(21, 25, 27, 0.96), rgba(16, 34, 31, 0.98)),
-    #|    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    #|  background: linear-gradient(180deg, rgba(18, 27, 25, 0.96), rgba(10, 14, 13, 0.98));
     #|  box-shadow: var(--shadow);
+    #|  overflow: hidden;
     #|}
     #|
-    #|.kv-logo {
-    #|  position: absolute;
-    #|  top: 96px;
-    #|  left: 50%;
-    #|  width: 118px;
-    #|  height: 118px;
-    #|  opacity: 0.9;
-    #|  transform: translateX(-50%);
-    #|  filter: drop-shadow(0 24px 42px rgba(200, 135, 47, 0.26));
-    #|}
-    #|
-    #|.kv-orbit {
-    #|  position: absolute;
-    #|  border: 1px solid rgba(220, 233, 226, 0.24);
-    #|  transform: rotate(-18deg);
-    #|}
-    #|
-    #|.kv-one {
-    #|  inset: 70px 36px 86px;
-    #|  border-radius: 50%;
-    #|}
-    #|
-    #|.kv-two {
-    #|  inset: 118px 74px 132px;
-    #|  border-color: rgba(200, 135, 47, 0.4);
-    #|  border-radius: 50%;
-    #|}
-    #|
-    #|.kv-panel {
-    #|  position: absolute;
-    #|  left: 34px;
-    #|  right: 34px;
-    #|  bottom: 34px;
-    #|  border: 1px solid rgba(220, 233, 226, 0.18);
-    #|  border-radius: 8px;
-    #|  background: rgba(10, 18, 17, 0.82);
-    #|  padding: 18px;
-    #|}
-    #|
-    #|.kv-kicker {
-    #|  display: block;
-    #|  margin-bottom: 10px;
-    #|  color: #a9c7be;
+    #|.panel-topline {
+    #|  display: flex;
+    #|  align-items: center;
+    #|  justify-content: space-between;
+    #|  border-bottom: 1px solid var(--line);
+    #|  padding: 14px 16px;
+    #|  color: var(--muted);
     #|  font-size: 12px;
-    #|  font-weight: 760;
+    #|  font-weight: 740;
     #|  text-transform: uppercase;
     #|}
     #|
-    #|.kv-panel pre {
+    #|.panel-topline strong {
+    #|  color: var(--rose);
+    #|}
+    #|
+    #|.implementation-panel pre {
     #|  margin: 0;
+    #|  border-bottom: 1px solid var(--line);
+    #|  background: var(--code);
+    #|  padding: 22px;
+    #|  overflow: auto;
     #|  color: var(--code-text);
-    #|  font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    #|  white-space: pre-wrap;
+    #|  font: 14px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     #|}
     #|
-    #|.kv-rail {
-    #|  position: absolute;
-    #|  top: 34px;
-    #|  left: 34px;
-    #|  display: flex;
-    #|  gap: 8px;
+    #|.implementation-panel dl {
+    #|  display: grid;
+    #|  grid-template-columns: repeat(3, minmax(0, 1fr));
+    #|  margin: 0;
     #|}
     #|
-    #|.kv-rail span {
-    #|  border: 1px solid rgba(220, 233, 226, 0.2);
-    #|  border-radius: 999px;
-    #|  padding: 7px 10px;
-    #|  color: #dce9e2;
-    #|  font-size: 12px;
-    #|  font-weight: 740;
+    #|.implementation-panel dl div {
+    #|  padding: 16px;
     #|}
     #|
-    #|.hero-cards {
+    #|.implementation-panel dl div + div {
+    #|  border-left: 1px solid var(--line);
+    #|}
+    #|
+    #|.implementation-panel dt {
+    #|  margin-bottom: 4px;
+    #|  color: var(--muted);
+    #|  font-size: 11px;
+    #|  font-weight: 780;
+    #|  text-transform: uppercase;
+    #|}
+    #|
+    #|.implementation-panel dd {
+    #|  margin: 0;
+    #|  font-size: 13px;
+    #|  font-weight: 720;
+    #|}
+    #|
+    #|.route-list {
     #|  grid-column: 1 / -1;
     #|  display: grid;
     #|  grid-template-columns: repeat(3, minmax(0, 1fr));
-    #|  gap: 14px;
-    #|  margin-top: -6px;
+    #|  border-top: 1px solid var(--line);
+    #|  border-bottom: 1px solid var(--line);
+    #|  margin-top: 8px;
     #|}
     #|
-    #|.hero-card {
+    #|.route-list a {
     #|  display: grid;
-    #|  gap: 8px;
-    #|  min-height: 144px;
-    #|  border: 1px solid rgba(219, 227, 222, 0.88);
-    #|  border-radius: 8px;
-    #|  background: rgba(255, 255, 255, 0.7);
-    #|  padding: 18px;
-    #|  box-shadow: 0 14px 48px rgba(20, 30, 26, 0.08);
+    #|  gap: 7px;
+    #|  min-height: 132px;
+    #|  padding: 18px 18px 20px;
     #|}
     #|
-    #|.hero-card:hover {
-    #|  border-color: rgba(11, 111, 99, 0.34);
-    #|  background: rgba(255, 255, 255, 0.92);
+    #|.route-list a + a {
+    #|  border-left: 1px solid var(--line);
     #|}
     #|
-    #|.hero-card span {
+    #|.route-list a:hover {
+    #|  background: rgba(255, 255, 255, 0.045);
+    #|}
+    #|
+    #|.route-list span {
     #|  color: var(--amber);
     #|  font-size: 12px;
     #|  font-weight: 800;
     #|}
     #|
-    #|.hero-card strong {
-    #|  font-size: 18px;
+    #|.route-list strong {
+    #|  font-size: 17px;
+    #|  line-height: 1.25;
     #|}
     #|
-    #|.hero-card small {
+    #|.route-list small {
     #|  color: var(--muted);
     #|  font-size: 14px;
     #|  line-height: 1.48;
@@ -829,7 +815,7 @@ fn site_css() -> String {
     #|.markdown-body p,
     #|.markdown-body ul,
     #|.markdown-body ol {
-    #|  color: #2e3834;
+    #|  color: #ccd6d0;
     #|}
     #|
     #|.markdown-body a {
@@ -919,18 +905,13 @@ fn site_css() -> String {
     #|    padding-top: 28px;
     #|  }
     #|
-    #|  .key-visual {
-    #|    min-height: 360px;
-    #|  }
-    #|
-    #|  .kv-logo {
-    #|    top: 54px;
-    #|    width: 86px;
-    #|    height: 86px;
-    #|  }
-    #|
-    #|  .hero-cards {
+    #|  .route-list {
     #|    grid-template-columns: 1fr;
+    #|  }
+    #|
+    #|  .route-list a + a {
+    #|    border-left: 0;
+    #|    border-top: 1px solid var(--line);
     #|  }
     #|}
     #|

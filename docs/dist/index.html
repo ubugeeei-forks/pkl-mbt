@@ -21,33 +21,37 @@
       <section class="hero">
   <div class="hero-copy">
     <p class="eyebrow">Unofficial MoonBit port</p>
-    <h1>pkl-mbt</h1>
-    <p class="hero-lede">A calm, modern documentation system for learning Pkl, reading the API, and tracking the language specification without confusing this fork with Apple's official implementation.</p>
+    <h1>Pkl for MoonBit</h1>
+    <p class="hero-lede">Learn the implemented subset, inspect the package API, and track language coverage without mixing this fork with Apple's official Pkl documentation.</p>
     <div class="hero-actions">
       <a class="primary-action" href="learn/index.html">Start Learning</a>
       <a class="secondary-action" href="reference/api.html">API Reference</a>
     </div>
   </div>
-  <div class="key-visual" aria-hidden="true">
-    <img class="kv-logo" src="assets/pkl-icon.svg" alt="">
-    <div class="kv-orbit kv-one"></div>
-    <div class="kv-orbit kv-two"></div>
-    <div class="kv-panel">
-      <span class="kv-kicker">Pkl module</span>
-      <pre>name = "moon"
-schema = new {
-  parser = "cst"
-  cache = "ripple"
-}</pre>
+  <div class="implementation-panel" aria-label="Implementation snapshot">
+    <div class="panel-topline">
+      <span>pkl-mbt</span>
+      <strong>Unofficial</strong>
     </div>
-    <div class="kv-rail">
-      <span>CST</span><span>types</span><span>eval</span>
+    <pre><code>module demo
+
+name = "service"
+port: Int(isBetween(1, 65535)) = 8080
+
+runtime = new {
+  parser = "mizchi/cst"
+  cache = "mizchi/ripple"
+}</code></pre>
+    <dl>
+      <div><dt>Parser</dt><dd>CST-backed</dd></div>
+      <div><dt>Typechecker</dt><dd>constraint slice</dd></div>
+      <div><dt>Renderer</dt><dd>PCF now</dd></div>
+    </dl>
     </div>
-  </div>
-  <div class="hero-cards" aria-label="Documentation paths">
-    <a class="hero-card" href="learn/index.html"><span>01</span><strong>Learn by doing</strong><small>Hands-on tutorials and examples that build the working mental model.</small></a>
-    <a class="hero-card" href="reference/api.html"><span>02</span><strong>Browse the API</strong><small>Parser, evaluator, typechecker, and analysis-session entry points.</small></a>
-    <a class="hero-card" href="reference/language.html"><span>03</span><strong>Read the spec</strong><small>Language rules separated from implementation status and roadmap notes.</small></a>
+  <div class="route-list" aria-label="Documentation paths">
+    <a href="learn/index.html"><span>Learn</span><strong>Start with the working language slice.</strong><small>Values, modules, objects, constraints, imports, and CLI workflows.</small></a>
+    <a href="reference/api.html"><span>API</span><strong>Use the MoonBit package entry points.</strong><small>Parser, evaluator, typechecker, analysis session, and renderer surface.</small></a>
+    <a href="reference/language.html"><span>Spec</span><strong>Separate language rules from implementation status.</strong><small>Syntax, semantics, compatibility notes, and pkspec contract sources.</small></a>
   </div>
 </section>
       <article class="doc">

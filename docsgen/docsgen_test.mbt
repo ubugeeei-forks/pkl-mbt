@@ -51,4 +51,7 @@ test "rendered site shell exposes learning api and spec routes" {
   inspect(home.html.contains("data-section=\"Start\""), content="true")
   inspect(home.html.contains("Unofficial"), content="true")
   inspect(home.html.contains("assets/pkl-icon.svg"), content="true")
+  inspect(home.html.contains("A calm, modern"), content="false")
+  inspect(home.html.contains("hero-card"), content="false")
+  inspect(home.html.contains("route-list"), content="true")
 }
