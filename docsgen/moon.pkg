@@ -2,4 +2,3 @@ import {
   "mizchi/markdown" @markdown,
   "moonbitlang/core/string",
 }
-

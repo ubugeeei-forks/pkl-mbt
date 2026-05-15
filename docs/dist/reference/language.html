@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Spec - pkl-mbt</title>
+  <meta name="description" content="Syntax and semantic rules separated from implementation notes.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pkl-icon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-section="Reference">
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="pkl-mbt home"><img class="brand-logo" src="../assets/pkl-icon.svg" alt=""><span>pkl-mbt</span><strong>Unofficial</strong></a>
+    <nav class="topnav" aria-label="Primary"><a href="../learn/">Getting Started</a><a href="../reference/api.html">API Reference</a><a href="../reference/language.html">Language Spec</a></nav>
+    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
+    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <div id="site-shell" class="site-shell">
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>pkl-mbt</span><small>Unofficial documentation for the MoonBit port of Pkl.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of Pkl in this port.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>The public MoonBit entry points exposed by pkl-mbt.</small></a><a class="nav-link is-active" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a></div></aside>
+    <main class="content">
+      
+      <article class="doc">
+        <header class="doc-header">
+          <p class="section-label">Reference</p>
+          <h1>Language Spec</h1>
+          <p>Syntax and semantic rules separated from implementation notes.</p>
+        </header>
+        <div class="markdown-body"><h1>Language Spec</h1>
+<p>This page is the reader-facing shape of the language contract. The executable
+contract remains in <code>specs/Spec.pkl</code> and <code>specs/Test.pkl</code>.</p>
+<h2>Expressions</h2>
+<p>The parser accepts integer arithmetic, booleans, strings, <code>null</code>, identifiers,
+parentheses, object literals, collection literals, member access, calls,
+lambdas, conditionals, imports, and a broad slice of upstream parser fixtures.</p>
+<h2>Modules</h2>
+<p>Supported module-level forms include:</p>
+<ul>
+<li>
+<p><code>module</code> declarations</p>
+</li>
+<li>
+<p><code>amends</code> and <code>extends</code> relations</p>
+</li>
+<li>
+<p>imports with aliases</p>
+</li>
+<li>
+<p>top-level properties</p>
+</li>
+<li>
+<p><code>local</code> module bindings</p>
+</li>
+<li>
+<p>class, function, and typealias declarations for the implemented subset</p>
+</li>
+</ul>
+<h2>Types</h2>
+<p>Implemented typechecking covers primitive types, nullable types, generic
+collections, union-style narrowing, class inheritance, imported class metadata,
+and constrained annotations in the supported numeric slice.</p>
+<h2>Compatibility Notes</h2>
+<p>The parser is intentionally ahead of the evaluator and typechecker. Some syntax
+parses as tolerant or unsupported placeholders until semantic support lands.
+Stdlib coverage is still narrow, with <code>pkl:math.maxInt32</code> and <code>pkl:test.catch</code>
+available today.</p>
+</div>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

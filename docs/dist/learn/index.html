@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started - pkl-mbt</title>
+  <meta name="description" content="A guided route from first module to confident edits.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pkl-icon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-section="Learn">
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="pkl-mbt home"><img class="brand-logo" src="../assets/pkl-icon.svg" alt=""><span>pkl-mbt</span><strong>Unofficial</strong></a>
+    <nav class="topnav" aria-label="Primary"><a href="../learn/">Getting Started</a><a href="../reference/api.html">API Reference</a><a href="../reference/language.html">Language Spec</a></nav>
+    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
+    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <div id="site-shell" class="site-shell">
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>pkl-mbt</span><small>Unofficial documentation for the MoonBit port of Pkl.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link is-active" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of Pkl in this port.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>The public MoonBit entry points exposed by pkl-mbt.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a></div></aside>
+    <main class="content">
+      
+      <article class="doc">
+        <header class="doc-header">
+          <p class="section-label">Learn</p>
+          <h1>Getting Started</h1>
+          <p>A guided route from first module to confident edits.</p>
+        </header>
+        <div class="markdown-body"><h1>Getting Started</h1>
+<p>Start with a tiny module and keep one mental model in view: Pkl evaluates a
+module into structured data, while types and constraints make that data safer to
+change.</p>
+<pre><code class="language-pkl">name = &quot;api&quot;
+port: Int(isBetween(1, 65535)) = 8080
+tags = new Listing {
+  &quot;moonbit&quot;
+  &quot;pkl&quot;
+}
+</code></pre>
+<h2>Learning Path</h2>
+<ol>
+<li>Read <strong>Core Concepts</strong> to understand values, modules, object bodies, and</li>
+</ol>
+<p>member lookup.</p>
+<ol start="2">
+<li>Move through examples with parser and evaluator output side by side.</li>
+<li>Use <strong>API Reference</strong> when you need the MoonBit entry points.</li>
+<li>Use <strong>Language Spec</strong> when you need exact syntax or semantic rules.</li>
+<li>Check <strong>Implementation Status</strong> when a construct behaves differently from</li>
+</ol>
+<p>Apple Pkl.</p>
+<h2>Run the Local CLI</h2>
+<pre><code class="language-bash">moon run cmd/main --target native -- eval fixtures/cli.pkl
+moon run cmd/main --target native -- check fixtures/cli.pkl
+</code></pre>
+<p>The CLI currently exposes <code>parse</code>, <code>check</code>, <code>eval</code>, and <code>parse-many</code>. Treat it as
+an implementation probe while the port is still growing.</p>
+</div>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

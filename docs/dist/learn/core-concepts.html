@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Core Concepts - pkl-mbt</title>
+  <meta name="description" content="The smallest useful model of Pkl in this port.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pkl-icon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-section="Learn">
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="pkl-mbt home"><img class="brand-logo" src="../assets/pkl-icon.svg" alt=""><span>pkl-mbt</span><strong>Unofficial</strong></a>
+    <nav class="topnav" aria-label="Primary"><a href="../learn/">Getting Started</a><a href="../reference/api.html">API Reference</a><a href="../reference/language.html">Language Spec</a></nav>
+    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
+    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <div id="site-shell" class="site-shell">
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>pkl-mbt</span><small>Unofficial documentation for the MoonBit port of Pkl.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link is-active" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of Pkl in this port.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span><small>The public MoonBit entry points exposed by pkl-mbt.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a></div></aside>
+    <main class="content">
+      
+      <article class="doc">
+        <header class="doc-header">
+          <p class="section-label">Learn</p>
+          <h1>Core Concepts</h1>
+          <p>The smallest useful model of Pkl in this port.</p>
+        </header>
+        <div class="markdown-body"><h1>Core Concepts</h1>
+<h2>Modules</h2>
+<p>A module is the top-level unit. In pkl-mbt, top-level properties evaluate to an
+object value, and import clauses are resolved through <code>AnalysisSession</code>.</p>
+<pre><code class="language-pkl">module demo
+
+name = &quot;hawk&quot;
+age = 2
+</code></pre>
+<h2>Objects</h2>
+<p>Objects are named member collections. Member lookup works for both explicit
+object literals and module results.</p>
+<pre><code class="language-pkl">bird = new {
+  name = &quot;hawk&quot;
+}
+
+bird.name
+</code></pre>
+<h2>Constraints</h2>
+<p>The current implementation supports a focused numeric constraint slice,
+including <code>isBetween</code>, <code>isPositive</code>, <code>isGreaterThan</code>, <code>isLessThan</code>, negation, and
+plain-function predicate factories.</p>
+<pre><code class="language-pkl">const function above(n) = (x) -&gt; x &gt; n
+
+class Service {
+  replicas: Int(above(0))
+}
+</code></pre>
+<h2>Imports</h2>
+<p>Source-backed imports are cached through <code>AnalysisSession</code>, which is where
+incremental analysis and future typecheck cache behavior belong.</p>
+</div>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

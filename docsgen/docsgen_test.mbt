@@ -17,6 +17,7 @@ test "page metadata comes from markdown frontmatter" {
   )
   inspect(page.slug, content="learn/index")
   inspect(page.href, content="learn/")
+  inspect(page.path, content="learn/index.html")
   inspect(page.title, content="Learning Path")
   inspect(page.section, content="Learn")
   inspect(page.description, content="A guided route through Pkl.")
@@ -28,20 +29,16 @@ test "page metadata comes from markdown frontmatter" {
 test "rendered site shell exposes learning api and spec routes" {
   let pages = [
     page_from_markdown(
-      "docs/content/index.md",
-      "---\ntitle: Home\nsection: Start\ndescription: Overview\norder: 1\n---\n# Home",
+      "docs/content/index.md", "---\ntitle: Home\nsection: Start\ndescription: Overview\norder: 1\n---\n# Home",
     ),
     page_from_markdown(
-      "docs/content/learn/index.md",
-      "---\ntitle: Learning Path\nsection: Learn\ndescription: Learn Pkl\norder: 10\n---\n# Learning Path",
+      "docs/content/learn/index.md", "---\ntitle: Learning Path\nsection: Learn\ndescription: Learn Pkl\norder: 10\n---\n# Learning Path",
     ),
     page_from_markdown(
-      "docs/content/reference/api.md",
-      "---\ntitle: API\nsection: Reference\ndescription: API surface\norder: 20\n---\n# API",
+      "docs/content/reference/api.md", "---\ntitle: API\nsection: Reference\ndescription: API surface\norder: 20\n---\n# API",
     ),
     page_from_markdown(
-      "docs/content/reference/language.md",
-      "---\ntitle: Language Spec\nsection: Reference\ndescription: Language rules\norder: 30\n---\n# Language Spec",
+      "docs/content/reference/language.md", "---\ntitle: Language Spec\nsection: Reference\ndescription: Language rules\norder: 30\n---\n# Language Spec",
     ),
   ]
   let rendered = render_site(pages)
@@ -52,4 +49,6 @@ test "rendered site shell exposes learning api and spec routes" {
   inspect(home.html.contains("API"), content="true")
   inspect(home.html.contains("Language Spec"), content="true")
   inspect(home.html.contains("data-section=\"Start\""), content="true")
+  inspect(home.html.contains("Unofficial"), content="true")
+  inspect(home.html.contains("assets/pkl-icon.svg"), content="true")
 }

@@ -61,7 +61,11 @@ fn metadata_string(
 }
 
 ///|
-fn metadata_int(fm : @markdown.Frontmatter?, key : String, default : Int) -> Int {
+fn metadata_int(
+  fm : @markdown.Frontmatter?,
+  key : String,
+  default : Int,
+) -> Int {
   match metadata_value(fm, key) {
     Some(value) => @string.parse_int(value) catch { _ => default }
     None => default
@@ -80,7 +84,11 @@ fn trim_prefix(value : String, prefix : String) -> String {
 ///|
 fn trim_suffix(value : String, suffix : String) -> String {
   if value.has_suffix(suffix) {
-    String::unsafe_substring(value, start=0, end=value.length() - suffix.length())
+    String::unsafe_substring(
+      value,
+      start=0,
+      end=value.length() - suffix.length(),
+    )
   } else {
     value
   }
@@ -104,7 +112,11 @@ fn href_from_slug(slug : String) -> String {
 
 ///|
 fn path_from_slug(slug : String) -> String {
-  href_from_slug(slug)
+  if slug == "index" {
+    "index.html"
+  } else {
+    slug + ".html"
+  }
 }
 
 ///|
@@ -222,8 +234,8 @@ fn top_links(current : DocPage, pages : Array[DocPage]) -> String {
   let links : Array[String] = []
   for page in sorted_pages(pages) {
     if page.slug == "learn/index" ||
-       page.slug == "reference/api" ||
-       page.slug == "reference/language" {
+      page.slug == "reference/api" ||
+      page.slug == "reference/language" {
       links.push(
         "<a href=\"" +
         html_escape(nav_href(current, page)) +
@@ -244,15 +256,16 @@ fn hero_html(current : DocPage) -> String {
   (
     #|<section class="hero">
     #|  <div class="hero-copy">
-    #|    <p class="eyebrow">Pure MoonBit Pkl</p>
+    #|    <p class="eyebrow">Unofficial MoonBit port</p>
     #|    <h1>pkl-mbt</h1>
-    #|    <p class="hero-lede">A calm, modern documentation system for learning Pkl, reading the API, and tracking the language specification without losing the implementation context.</p>
+    #|    <p class="hero-lede">A calm, modern documentation system for learning Pkl, reading the API, and tracking the language specification without confusing this fork with Apple's official implementation.</p>
     #|    <div class="hero-actions">
     #|      <a class="primary-action" href="learn/index.html">Start Learning</a>
     #|      <a class="secondary-action" href="reference/api.html">API Reference</a>
     #|    </div>
     #|  </div>
     #|  <div class="key-visual" aria-hidden="true">
+    #|    <img class="kv-logo" src="assets/pkl-icon.svg" alt="">
     #|    <div class="kv-orbit kv-one"></div>
     #|    <div class="kv-orbit kv-two"></div>
     #|    <div class="kv-panel">
@@ -266,6 +279,11 @@ fn hero_html(current : DocPage) -> String {
     #|    <div class="kv-rail">
     #|      <span>CST</span><span>types</span><span>eval</span>
     #|    </div>
+    #|  </div>
+    #|  <div class="hero-cards" aria-label="Documentation paths">
+    #|    <a class="hero-card" href="learn/index.html"><span>01</span><strong>Learn by doing</strong><small>Hands-on tutorials and examples that build the working mental model.</small></a>
+    #|    <a class="hero-card" href="reference/api.html"><span>02</span><strong>Browse the API</strong><small>Parser, evaluator, typechecker, and analysis-session entry points.</small></a>
+    #|    <a class="hero-card" href="reference/language.html"><span>03</span><strong>Read the spec</strong><small>Language rules separated from implementation status and roadmap notes.</small></a>
     #|  </div>
     #|</section>
   )
@@ -295,12 +313,14 @@ fn render_page(current : DocPage, pages : Array[DocPage]) -> String {
     $|  <meta name="viewport" content="width=device-width, initial-scale=1">
     $|  <title>\{escaped_title}</title>
     $|  <meta name="description" content="\{escaped_description}">
+    $|  <link rel="icon" type="image/svg+xml" href="\{depth_prefix(current.path)}assets/pkl-icon.svg">
     $|  <link rel="stylesheet" href="\{depth_prefix(current.path)}assets/site.css">
     $|</head>
     $|<body data-section="\{html_escape(current.section)}">
     $|  <header class="topbar">
-    $|    <a class="brand" href="\{depth_prefix(current.path)}index.html" aria-label="pkl-mbt home"><span class="brand-mark"></span><span>pkl-mbt</span></a>
+    $|    <a class="brand" href="\{depth_prefix(current.path)}index.html" aria-label="pkl-mbt home"><img class="brand-logo" src="\{depth_prefix(current.path)}assets/pkl-icon.svg" alt=""><span>pkl-mbt</span><strong>Unofficial</strong></a>
     $|    <nav class="topnav" aria-label="Primary">\{top}</nav>
+    $|    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
     $|    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
     $|  </header>
     $|  <div id="site-shell" class="site-shell">
@@ -327,7 +347,10 @@ fn render_page(current : DocPage, pages : Array[DocPage]) -> String {
 pub fn render_site(pages : Array[DocPage]) -> Array[RenderedPage] {
   let rendered : Array[RenderedPage] = []
   for page in sorted_pages(pages) {
-    rendered.push(RenderedPage::{ path: page.path, html: render_page(page, pages) })
+    rendered.push(RenderedPage::{
+      path: page.path,
+      html: render_page(page, pages),
+    })
   }
   rendered
 }
@@ -345,12 +368,23 @@ fn site_js() -> String {
   (
     #|const button = document.querySelector(".menu-button");
     #|const shell = document.querySelector("#site-shell");
+    #|const search = document.querySelector(".search-box input");
+    #|const links = Array.from(document.querySelectorAll(".nav-link"));
     #|
     #|if (button && shell) {
     #|  button.addEventListener("click", () => {
     #|    const expanded = button.getAttribute("aria-expanded") === "true";
     #|    button.setAttribute("aria-expanded", expanded ? "false" : "true");
     #|    shell.classList.toggle("is-open", !expanded);
+    #|  });
+    #|}
+    #|
+    #|if (search) {
+    #|  search.addEventListener("input", () => {
+    #|    const query = search.value.trim().toLowerCase();
+    #|    for (const link of links) {
+    #|      link.hidden = query.length > 0 && !link.textContent.toLowerCase().includes(query);
+    #|    }
     #|  });
     #|}
   )
@@ -424,13 +458,19 @@ fn site_css() -> String {
     #|  font-size: 15px;
     #|}
     #|
-    #|.brand-mark {
-    #|  width: 24px;
-    #|  height: 24px;
-    #|  border-radius: 7px;
-    #|  background:
-    #|    linear-gradient(135deg, var(--jade), #10201d 54%, var(--amber));
-    #|  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+    #|.brand-logo {
+    #|  width: 26px;
+    #|  height: 26px;
+    #|}
+    #|
+    #|.brand strong {
+    #|  border: 1px solid rgba(185, 84, 89, 0.3);
+    #|  border-radius: 999px;
+    #|  background: rgba(185, 84, 89, 0.08);
+    #|  color: var(--rose);
+    #|  padding: 3px 8px;
+    #|  font-size: 11px;
+    #|  line-height: 1;
     #|}
     #|
     #|.topnav {
@@ -448,6 +488,38 @@ fn site_css() -> String {
     #|.topnav a:hover {
     #|  color: var(--ink);
     #|  background: rgba(11, 111, 99, 0.08);
+    #|}
+    #|
+    #|.search-box {
+    #|  position: relative;
+    #|  display: flex;
+    #|  align-items: center;
+    #|  width: min(240px, 24vw);
+    #|}
+    #|
+    #|.search-box span {
+    #|  position: absolute;
+    #|  width: 1px;
+    #|  height: 1px;
+    #|  overflow: hidden;
+    #|  clip: rect(0, 0, 0, 0);
+    #|}
+    #|
+    #|.search-box input {
+    #|  width: 100%;
+    #|  height: 34px;
+    #|  border: 1px solid var(--line);
+    #|  border-radius: 999px;
+    #|  background: rgba(255, 255, 255, 0.72);
+    #|  padding: 0 13px;
+    #|  color: var(--ink);
+    #|  font: inherit;
+    #|  font-size: 13px;
+    #|}
+    #|
+    #|.search-box input:focus {
+    #|  border-color: rgba(11, 111, 99, 0.48);
+    #|  outline: 3px solid rgba(11, 111, 99, 0.12);
     #|}
     #|
     #|.menu-button {
@@ -529,10 +601,10 @@ fn site_css() -> String {
     #|.hero {
     #|  display: grid;
     #|  grid-template-columns: minmax(0, 0.98fr) minmax(360px, 0.82fr);
-    #|  gap: clamp(28px, 5vw, 72px);
+    #|  gap: clamp(22px, 4vw, 56px);
     #|  align-items: center;
-    #|  min-height: clamp(520px, 78vh, 760px);
-    #|  padding: 34px 0 72px;
+    #|  min-height: clamp(560px, 72vh, 760px);
+    #|  padding: 34px 0 28px;
     #|}
     #|
     #|.eyebrow,
@@ -597,6 +669,17 @@ fn site_css() -> String {
     #|  box-shadow: var(--shadow);
     #|}
     #|
+    #|.kv-logo {
+    #|  position: absolute;
+    #|  top: 96px;
+    #|  left: 50%;
+    #|  width: 118px;
+    #|  height: 118px;
+    #|  opacity: 0.9;
+    #|  transform: translateX(-50%);
+    #|  filter: drop-shadow(0 24px 42px rgba(200, 135, 47, 0.26));
+    #|}
+    #|
     #|.kv-orbit {
     #|  position: absolute;
     #|  border: 1px solid rgba(220, 233, 226, 0.24);
@@ -656,6 +739,46 @@ fn site_css() -> String {
     #|  color: #dce9e2;
     #|  font-size: 12px;
     #|  font-weight: 740;
+    #|}
+    #|
+    #|.hero-cards {
+    #|  grid-column: 1 / -1;
+    #|  display: grid;
+    #|  grid-template-columns: repeat(3, minmax(0, 1fr));
+    #|  gap: 14px;
+    #|  margin-top: -6px;
+    #|}
+    #|
+    #|.hero-card {
+    #|  display: grid;
+    #|  gap: 8px;
+    #|  min-height: 144px;
+    #|  border: 1px solid rgba(219, 227, 222, 0.88);
+    #|  border-radius: 8px;
+    #|  background: rgba(255, 255, 255, 0.7);
+    #|  padding: 18px;
+    #|  box-shadow: 0 14px 48px rgba(20, 30, 26, 0.08);
+    #|}
+    #|
+    #|.hero-card:hover {
+    #|  border-color: rgba(11, 111, 99, 0.34);
+    #|  background: rgba(255, 255, 255, 0.92);
+    #|}
+    #|
+    #|.hero-card span {
+    #|  color: var(--amber);
+    #|  font-size: 12px;
+    #|  font-weight: 800;
+    #|}
+    #|
+    #|.hero-card strong {
+    #|  font-size: 18px;
+    #|}
+    #|
+    #|.hero-card small {
+    #|  color: var(--muted);
+    #|  font-size: 14px;
+    #|  line-height: 1.48;
     #|}
     #|
     #|.doc {
@@ -764,6 +887,10 @@ fn site_css() -> String {
     #|    display: none;
     #|  }
     #|
+    #|  .search-box {
+    #|    width: min(220px, 38vw);
+    #|  }
+    #|
     #|  .menu-button {
     #|    display: block;
     #|  }
@@ -795,11 +922,26 @@ fn site_css() -> String {
     #|  .key-visual {
     #|    min-height: 360px;
     #|  }
+    #|
+    #|  .kv-logo {
+    #|    top: 54px;
+    #|    width: 86px;
+    #|    height: 86px;
+    #|  }
+    #|
+    #|  .hero-cards {
+    #|    grid-template-columns: 1fr;
+    #|  }
     #|}
     #|
     #|@media (max-width: 560px) {
     #|  .topbar {
     #|    padding: 0 16px;
+    #|  }
+    #|
+    #|  .brand strong,
+    #|  .search-box {
+    #|    display: none;
     #|  }
     #|
     #|  .hero h1 {

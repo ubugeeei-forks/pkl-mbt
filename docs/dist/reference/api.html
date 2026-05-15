@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Reference - pkl-mbt</title>
+  <meta name="description" content="The public MoonBit entry points exposed by pkl-mbt.">
+  <link rel="icon" type="image/svg+xml" href="../assets/pkl-icon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-section="Reference">
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="pkl-mbt home"><img class="brand-logo" src="../assets/pkl-icon.svg" alt=""><span>pkl-mbt</span><strong>Unofficial</strong></a>
+    <nav class="topnav" aria-label="Primary"><a href="../learn/">Getting Started</a><a href="../reference/api.html">API Reference</a><a href="../reference/language.html">Language Spec</a></nav>
+    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
+    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
+  </header>
+  <div id="site-shell" class="site-shell">
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>pkl-mbt</span><small>Unofficial documentation for the MoonBit port of Pkl.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of Pkl in this port.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link is-active" href="../reference/api.html"><span>API Reference</span><small>The public MoonBit entry points exposed by pkl-mbt.</small></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="../reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a></div></aside>
+    <main class="content">
+      
+      <article class="doc">
+        <header class="doc-header">
+          <p class="section-label">Reference</p>
+          <h1>API Reference</h1>
+          <p>The public MoonBit entry points exposed by pkl-mbt.</p>
+        </header>
+        <div class="markdown-body"><h1>API Reference</h1>
+<p>The public package surface is intentionally small. It is optimized for tests,
+CLI use, and future editor integrations.</p>
+<h2>Parsing</h2>
+<pre><code class="language-moonbit">let parsed = @pkl.parse_source(&quot;1 + 2&quot;)
+</code></pre>
+<p><code>parse_source</code> returns diagnostics, a CST-backed root node, and a reduced
+semantic program model.</p>
+<h2>Evaluation</h2>
+<pre><code class="language-moonbit">let value = @pkl.eval_source(&quot;name = \&quot;hawk\&quot;&quot;)
+</code></pre>
+<p><code>eval_source</code> evaluates the implemented subset and returns either <code>EvalOk</code> or
+<code>EvalError</code>.</p>
+<h2>Typechecking</h2>
+<pre><code class="language-moonbit">let result = @pkl.typecheck_source(&quot;name: String = \&quot;hawk\&quot;&quot;)
+</code></pre>
+<p><code>typecheck_source</code> validates primitive annotations, selected constrained
+annotations, object members, calls, classes, and imports for the current slice.</p>
+<h2>Analysis Session</h2>
+<pre><code class="language-moonbit">let session = @pkl.AnalysisSession::new()
+session.set_source(&quot;main.pkl&quot;, &quot;import \&quot;base.pkl\&quot; as base\nbase.name&quot;)
+</code></pre>
+<p><code>AnalysisSession</code> is the boundary for source graphs, import resolution, cached
+typechecking, and cached evaluation.</p>
+<h2>Renderers</h2>
+<p><code>render_value</code> currently emits PCF-style output for primitives, nested objects,
+listings, and mappings. JSON, YAML, plist, and properties renderers are tracked
+as future compatibility work.</p>
+</div>
+      </article>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

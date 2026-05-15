@@ -6,12 +6,16 @@ local moonSources: Listing<String> = new {
   "moon.mod.json"
   "cmd/**/*.mbt"
   "cmd/**/moon.pkg"
+  "docsgen/**/*.mbt"
+  "docsgen/**/moon.pkg"
   "README.mbt.md"
 }
 
 local generatedInterfaces: Listing<String> = new {
   "pkg.generated.mbti"
   "cmd/main/pkg.generated.mbti"
+  "docsgen/pkg.generated.mbti"
+  "docsgen/main/pkg.generated.mbti"
 }
 
 local specSources: Listing<String> = new {
@@ -22,6 +26,18 @@ local specSources: Listing<String> = new {
 
 local supportScripts: Listing<String> = new {
   "scripts/**/*.sh"
+}
+
+local docSources: Listing<String> = new {
+  "docs/content/**/*.md"
+  "docs/assets/**/*"
+  "docsgen/**/*.mbt"
+  "docsgen/**/moon.pkg"
+  "docsgen/**/*.generated.mbti"
+}
+
+local docOutputs: Listing<String> = new {
+  "docs/dist/**/*"
 }
 
 local upstreamFixtureSources: Listing<String> = new {
@@ -165,11 +181,38 @@ local specNext: Task = new {
   cache = false
 }
 
+local docs: Task = new {
+  name = "docs"
+  description = "Render the static documentation site"
+  cmd = "rm -rf docs/dist && moon run docsgen/main --target js -- docs/content docs/dist"
+  inputs = new {
+    ...docSources
+    "moon.mod.json"
+  }
+  outputs = docOutputs
+  tools = commonTools
+  cache = false
+}
+
+local docsCheck: Task = new {
+  name = "docs-check"
+  description = "Verify the static documentation site is up to date"
+  cmd =
+    "rm -rf docs/dist && moon run docsgen/main --target js -- docs/content docs/dist && git diff --exit-code -- docs/dist"
+  inputs = new {
+    ...docSources
+    "moon.mod.json"
+  }
+  outputs = docOutputs
+  tools = commonTools
+  cache = false
+}
+
 local ci: Task = new {
   name = "ci"
   description = "Local CI gate for the default target"
   cmd = "true"
-  deps { fmtCheck; infoCheck; check; test; pkspecExec; specCheck }
+  deps { fmtCheck; infoCheck; check; test; pkspecExec; specCheck; docsCheck }
   tools = commonTools
   cache = false
 }
@@ -216,6 +259,8 @@ tasks {
   spec
   specCheck
   specNext
+  docs
+  docsCheck
   ci
   releaseCheck
   preCommit
