@@ -256,10 +256,16 @@ test "getting started begins with installation" {
   }
   inspect(source.contains("## Installation"), content="true")
   inspect(source.contains("## First Module"), content="true")
+  inspect(source.contains("brew install pkl"), content="true")
   inspect(
-    source.contains("moon run docsserve/main --target native -- docs/dist 4173"),
+    source.contains("https://pkl-lang.org/main/current/pkl-cli/index.html"),
     content="true",
   )
+  inspect(source.contains("pkl --version"), content="true")
+  inspect(source.contains("pkl eval config.pkl"), content="true")
+  inspect(source.contains("moon run"), content="false")
+  inspect(source.contains("pkf run"), content="false")
+  inspect(source.contains("Install MoonBit"), content="false")
   let page = page_from_markdown("docs/content/learn/index.md", source)
   inspect(page.html.contains("<pre><code>"), content="false")
   inspect(page.html.contains("<ol start="), content="false")
@@ -272,4 +278,17 @@ test "getting started begins with installation" {
     None => false
   }
   inspect(installation_first, content="true")
+}
+
+///|
+test "learn pages do not require repository implementation commands" {
+  let learn_pages = [
+    "docs/content/learn/index.md", "docs/content/learn/evaluation-and-output.md",
+    "docs/content/learn/debugging-diagnostics.md",
+  ]
+  for path in learn_pages {
+    let source = @fs.read_file_to_string(path) catch { _ => "" }
+    inspect(source.contains("moon run"), content="false")
+    inspect(source.contains("pkf run"), content="false")
+  }
 }

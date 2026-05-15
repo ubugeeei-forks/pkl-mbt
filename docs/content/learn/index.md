@@ -1,69 +1,65 @@
 ---
 title: Getting Started
 section: Learn
-description: Install the local toolchain, run a module, then choose a learning path.
+description: Install the Pkl CLI, run a module, then choose a learning path.
 order: 10
 ---
 
 # Getting Started
 
-Install the MoonBit implementation first. This site is an unofficial Pkl
-language guide, so the first practical step is getting the local port and docs
-running before studying syntax in isolation.
+Install the Pkl CLI first. This site is an unofficial Pkl language guide, so the
+learning path should start from the official `pkl` command rather than this
+repository's implementation tools.
 
 ## Installation
 
-### 1. Install MoonBit
+### 1. Install Pkl
 
-Use the MoonBit toolchain expected by this repository. The automated setup uses
-the official Unix installer:
-
-```bash
-curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
-```
-
-Open a fresh shell and confirm the compiler is available:
+The official Pkl CLI documentation lists native executables and package-manager
+paths for macOS, Linux, and Windows. On macOS or Linux with Homebrew:
 
 ```bash
-moon version
+brew install pkl
 ```
 
-### 2. Clone the Repository
+On Windows with WinGet:
 
 ```bash
-git clone git@github.com:ubugeeei-forks/pkl-mbt.git
-cd pkl-mbt
-moon update
+winget install Apple.Pkl
 ```
 
-### 3. Check the Implementation
+Use the [official Pkl CLI documentation](https://pkl-lang.org/main/current/pkl-cli/index.html)
+for direct binary downloads, Mise setup, Java executable setup, and
+platform-specific update commands.
 
-Run the core MoonBit checks before trusting examples or generated docs:
+### 2. Confirm the CLI
 
 ```bash
-moon fmt
-moon check --deny-warn --target js
-moon test --target js
+pkl --version
 ```
 
-### 4. Build and Serve the Docs
+### 3. Create a Module
 
-Generate the static site from Markdown, then serve the pre-rendered output:
+Create `config.pkl`:
+
+```pkl
+name = "api"
+port: Int(isBetween(1, 65535)) = 8080
+tags = new Listing {
+  "pkl"
+  "configuration"
+}
+```
+
+### 4. Evaluate It
 
 ```bash
-moon run docsgen/main --target js -- docs/content docs/dist
-moon run docsserve/main --target native -- docs/dist 4173
+pkl eval config.pkl
+pkl eval -f json config.pkl
 ```
 
-If you have `pkf`, the same flow is available through the project taskfile:
-
-```bash
-pkf run docs
-pkf run docs-serve
-```
-
-Open `http://127.0.0.1:4173/learn/index.html` for this page, or
-`http://127.0.0.1:4173/index.html` for the full documentation map.
+If you are editing this repository rather than learning Pkl as a language, use
+the **Tooling** page for local implementation commands.
 
 ## First Module
 
@@ -75,8 +71,8 @@ change.
 name = "api"
 port: Int(isBetween(1, 65535)) = 8080
 tags = new Listing {
-  "moonbit"
   "pkl"
+  "configuration"
 }
 ```
 
@@ -94,15 +90,15 @@ tags = new Listing {
 10. Read **Debugging and Diagnostics** when a module parses but does not check, evaluate, or render as expected.
 11. Use **Language Spec** and **Implementation Status** when a construct behaves differently from Apple Pkl.
 
-## Run the Local CLI
+## Run the Pkl CLI
 
 ```bash
-moon run cmd/main --target native -- eval fixtures/cli.pkl
-moon run cmd/main --target native -- check fixtures/cli.pkl
+pkl eval config.pkl
+pkl eval -f yaml config.pkl
 ```
 
-The CLI currently exposes `parse`, `check`, `eval`, and `parse-many`. Treat it as
-an implementation probe while the port is still growing.
+The default renderer chooses PCF when no format is set. Use `-f json`, `-f yaml`,
+or another supported renderer when you want output for a specific consumer.
 
 ## What to Read Next
 

@@ -38,8 +38,7 @@ matters.
 
 ## Map
 
-- **Getting Started**: installation, docs serving, first module, and local CLI
-  use.
+- **Getting Started**: Pkl CLI installation, first module, and output rendering.
 - **Authoring Templates**: how to shape reusable base modules and environment
   overlays.
 - **Functions and Control Flow**: conditionals, operators, declarations,

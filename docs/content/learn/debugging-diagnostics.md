@@ -1,7 +1,7 @@
 ---
 title: Debugging and Diagnostics
 section: Learn
-description: How to reduce broken Pkl modules, inspect parser/typechecker/evaluator stages, and read current diagnostics.
+description: How to reduce broken Pkl modules, classify failures, and read diagnostics.
 order: 75
 ---
 
@@ -12,16 +12,16 @@ evaluation, import resolution, or rendering.
 
 ## Stage the Failure
 
-Run the narrowest command first.
+Start with the official CLI behavior.
 
 ```bash
-moon run cmd/main --target native -- parse fixtures/cli.pkl
-moon run cmd/main --target native -- check fixtures/cli.pkl
-moon run cmd/main --target native -- eval fixtures/cli.pkl
+pkl eval config.pkl
+pkl eval -f json config.pkl
 ```
 
-If `parse` fails, later stages are not meaningful. If `check` fails but `parse`
-passes, the syntax is accepted but the semantic contract is not.
+If evaluation fails before output appears, classify the error by reading the
+diagnostic: syntax, import resolution, typing, constraints, evaluation, or
+rendering. Contributor-only stage commands live in **Tooling**.
 
 ## Reduce the Module
 
@@ -42,18 +42,27 @@ evaluator, renderer, or docs.
 
 ## Check Import Graphs
 
-For import failures, verify that every source is present in the same
-`AnalysisSession` or reachable from the CLI path.
+For import failures, reduce the graph to two files and evaluate the importing
+module.
 
-```moonbit
-let session = @pkl.AnalysisSession::new()
-session.set_source("base.pkl", "name = \"api\"")
-session.set_source("main.pkl", "import \"base.pkl\" as base\nname = base.name")
-let result = session.typecheck_path("main.pkl")
+```pkl
+// base.pkl
+name = "api"
 ```
 
-Missing sources and cycles should produce diagnostics instead of falling back to
-empty modules.
+```pkl
+// main.pkl
+import "base.pkl" as base
+
+name = base.name
+```
+
+```bash
+pkl eval main.pkl
+```
+
+Missing sources, invalid URIs, and import cycles should produce diagnostics
+instead of silent fallback values.
 
 ## Watch the Compatibility Boundary
 

@@ -1,85 +1,93 @@
 ---
 title: Evaluation and Output
 section: Learn
-description: Parse, check, eval, PCF rendering, and current output-format boundaries.
+description: Evaluate Pkl modules and choose output formats with the Pkl CLI.
 order: 70
 ---
 
 # Evaluation and Output
 
-Pkl evaluation turns a module into a structured value. The current MoonBit port
-uses the same core through the CLI and the package API.
+Pkl evaluation turns a module into a structured value. For language learning,
+use the official `pkl` CLI as the baseline. Implementation-stage commands for
+this repository live in **Tooling**.
 
-## Parse
-
-```bash
-moon run cmd/main --target native -- parse fixtures/cli.pkl
-```
-
-`parse` returns `ok` when the file builds a CST-backed syntax tree and reduced
-program model without parse diagnostics.
-
-`parse-many` is used by compatibility scripts to check many upstream parser
-fixtures in one command.
+## Evaluate a Module
 
 ```bash
-moon run cmd/main --target native -- parse-many a.pkl b.pkl
+pkl eval config.pkl
 ```
 
-## Check
-
-```bash
-moon run cmd/main --target native -- check fixtures/cli.pkl
-```
-
-`check` loads the file and its import graph, then prints the inferred module
-type or diagnostics.
-
-## Eval
-
-```bash
-moon run cmd/main --target native -- eval fixtures/cli.pkl
-```
-
-`eval` loads the same graph and prints PCF-style output.
+When no format is set, the default renderer chooses PCF. This is useful while
+learning because the output keeps Pkl's object/listing/mapping shape visible.
 
 ```pkl
-name = "hawk"
-age = 2
+name = "api"
+port = 8080
+tags = new Listing {
+  "pkl"
+  "configuration"
+}
 ```
 
-## PCF Today
+## Evaluate an Expression
 
-The current `render_value` entry point emits the canonical Pkl Configuration
-Format shape for the implemented value graph:
+Use `-x` when you only need one value from a module:
 
-- primitive `Int`, `Boolean`, `String`, and `Null`
-- module-level object members
-- nested objects
-- listings
-- mappings
+```bash
+pkl eval -x name config.pkl
+pkl eval -x port config.pkl
+```
 
-Nested object/listing/mapping output follows the upstream PCF shape used by the
-selected Apple Pkl smoke fixtures.
+## Render for a Consumer
 
-## Other Formats
+Use `-f` to choose an output format:
 
-JSON, YAML, plist, and Java properties output are roadmap work. The renderer
-plan is intentionally separate from evaluation so the core value graph can stay
-stable while output formats are added.
+```bash
+pkl eval -f json config.pkl
+pkl eval -f yaml config.pkl
+```
 
-| Format | Status |
+Use `-o` when the output should be written to a file:
+
+```bash
+pkl eval -f json -o config.json config.pkl
+```
+
+## Validation
+
+```bash
+pkl eval config.pkl
+```
+
+Evaluation must parse the module, resolve imports, enforce type annotations, and
+run constraints before output is produced. If a constraint fails, fix the source
+instead of treating rendering as a separate step.
+
+## Implementation Boundary
+
+The MoonBit port currently exposes lower-level parser, typechecker, evaluator,
+and renderer entry points for contributors. The learning model still starts from
+the language-level `pkl eval` behavior and only calls out implementation gaps
+when they affect compatibility.
+
+## Output Formats
+
+Pkl's CLI supports multiple renderers through `-f`. This documentation treats
+PCF, JSON, YAML, properties, plist, and related formats as language-facing output
+contracts. The port's implementation status page tracks which of those contracts
+are implemented locally.
+
+| Format | CLI Usage |
 | --- | --- |
-| PCF | Implemented for the current value graph |
-| JSON | Roadmap, `PKL-072` |
-| YAML | Roadmap, `PKL-073` |
-| properties | Roadmap, `PKL-074` |
-| plist | Not implemented |
+| PCF | `pkl eval config.pkl` |
+| JSON | `pkl eval -f json config.pkl` |
+| YAML | `pkl eval -f yaml config.pkl` |
+| properties | `pkl eval -f properties config.pkl` |
+| plist | `pkl eval -f plist config.pkl` |
 
 ## Diagnostics
 
-Parse, typecheck, and evaluation diagnostics are plain messages today. The
-parser still preserves source spans internally through the CST, so richer
-editor-oriented diagnostics can be built without changing the public learning
-model.
-
+Diagnostics surface from the stage that failed: syntax, import resolution,
+typing, constraints, evaluation, or rendering. Keep the smallest failing module
+nearby, then compare the behavior with **Implementation Status** when the local
+port differs from the official CLI.

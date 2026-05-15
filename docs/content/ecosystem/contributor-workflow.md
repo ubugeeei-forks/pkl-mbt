@@ -24,6 +24,9 @@ This keeps docs from becoming a wishlist detached from executable behavior.
 
 ## Commands
 
+These commands are for contributors to this MoonBit implementation. They are not
+the Pkl language installation path.
+
 ```bash
 moon fmt
 moon check --deny-warn --target js
@@ -33,7 +36,8 @@ moon test --target native
 moon info
 ```
 
-If `pkf` is installed, use the project tasks:
+`pkf` wraps the repository task graph from `Taskfile.pkl`. It is convenient for
+this project, but it is not an official Pkl tool:
 
 ```bash
 pkf run ci

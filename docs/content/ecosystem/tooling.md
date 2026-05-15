@@ -7,6 +7,10 @@ order: 200
 
 # Tooling
 
+This page is repository maintenance material. The Learn path uses the official
+`pkl` CLI; `pkf` and `moon` are implementation tools for this MoonBit port, not
+Pkl installation requirements.
+
 This repository keeps task orchestration in `Taskfile.pkl`.
 
 ```bash
@@ -17,6 +21,9 @@ pkf run docs-serve
 ```
 
 ## MoonBit
+
+Use raw `moon` commands when working on the implementation itself or when the
+task runner is unavailable.
 
 ```bash
 moon fmt
