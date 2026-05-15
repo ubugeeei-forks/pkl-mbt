@@ -8,6 +8,8 @@ local moonSources: Listing<String> = new {
   "cmd/**/moon.pkg"
   "docsgen/**/*.mbt"
   "docsgen/**/moon.pkg"
+  "docsserve/**/*.mbt"
+  "docsserve/**/moon.pkg"
   "README.mbt.md"
 }
 
@@ -208,6 +210,20 @@ local docsCheck: Task = new {
   cache = false
 }
 
+local docsServe: Task = new {
+  name = "docs-serve"
+  description = "Serve the generated documentation with a MoonBit HTTP server"
+  cmd = "moon run docsserve/main --target native -- docs/dist 4173"
+  inputs = new {
+    ...docOutputs
+    "docsserve/**/*.mbt"
+    "docsserve/**/moon.pkg"
+    "moon.mod.json"
+  }
+  tools = commonTools
+  cache = false
+}
+
 local ci: Task = new {
   name = "ci"
   description = "Local CI gate for the default target"
@@ -261,6 +277,7 @@ tasks {
   specNext
   docs
   docsCheck
+  docsServe
   ci
   releaseCheck
   preCommit

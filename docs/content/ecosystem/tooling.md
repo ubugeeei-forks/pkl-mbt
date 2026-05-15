@@ -13,6 +13,7 @@ This repository keeps task orchestration in `Taskfile.pkl`.
 pkf run ci
 pkf run release-check
 pkf run docs
+pkf run docs-serve
 ```
 
 ## MoonBit
@@ -40,6 +41,15 @@ Markdown-to-HTML step.
 ```bash
 pkf run docs
 pkf run docs-check
+pkf run docs-serve
+```
+
+`docs-serve` is a native MoonBit file server built on `moonbitlang/async`.
+Use the raw command when pkfire is unavailable, or change the last argument when
+port `4173` is already in use:
+
+```bash
+moon run docsserve/main --target native -- docs/dist 4173
 ```
 
 ## Coverage Discipline

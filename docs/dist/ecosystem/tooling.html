@@ -29,6 +29,7 @@
 <pre><code class="language-bash">pkf run ci
 pkf run release-check
 pkf run docs
+pkf run docs-serve
 </code></pre>
 <h2>MoonBit</h2>
 <pre><code class="language-bash">moon fmt
@@ -46,6 +47,12 @@ pre-rendered into <code>docs/dist</code> by <code>docsgen</code>, which uses <co
 Markdown-to-HTML step.</p>
 <pre><code class="language-bash">pkf run docs
 pkf run docs-check
+pkf run docs-serve
+</code></pre>
+<p><code>docs-serve</code> is a native MoonBit file server built on <code>moonbitlang/async</code>.
+Use the raw command when pkfire is unavailable, or change the last argument when
+port <code>4173</code> is already in use:</p>
+<pre><code class="language-bash">moon run docsserve/main --target native -- docs/dist 4173
 </code></pre>
 <h2>Coverage Discipline</h2>
 <p>When a pkspec slice changes user-facing behavior, update the docs in the same
