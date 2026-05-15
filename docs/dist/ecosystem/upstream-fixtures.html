@@ -55,15 +55,13 @@ to keep compatibility honest.</p>
 </tbody>
 </table>
 <h2>Parse Suite</h2>
-<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">./scripts/upstream-parse-suite.sh</span></span>
-<span class="line"></span></code></pre>
+<div class="code-block" data-language="bash"><div class="code-block-toolbar"><span class="code-language">bash</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">./scripts/upstream-parse-suite.sh</span></span></code></pre></div>
 <p>The parse suite answers one question: can the parser accept this source and
 preserve enough structure to move on?</p>
 <p>It does not claim that the evaluator, typechecker, stdlib, or renderer supports
 the fixture.</p>
 <h2>Smoke Suite</h2>
-<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">./scripts/upstream-smoke.sh</span></span>
-<span class="line"></span></code></pre>
+<div class="code-block" data-language="bash"><div class="code-block-toolbar"><span class="code-language">bash</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">./scripts/upstream-smoke.sh</span></span></code></pre></div>
 <p>Smoke fixtures are stronger. They exercise selected upstream examples through
 the native CLI and compare expected behavior for implemented slices.</p>
 <h2>Gold Output</h2>

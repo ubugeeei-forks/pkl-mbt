@@ -437,6 +437,41 @@ fn highlight_code(lang : String, source : String) -> String {
 }
 
 ///|
+fn code_language_label(lang : String) -> String {
+  if lang.is_empty() {
+    "text"
+  } else {
+    lang
+  }
+}
+
+///|
+fn trim_code_block_tail(source : String) -> String {
+  let mut text = source
+  while text.has_suffix("\n") || text.has_suffix("\r") {
+    if text.has_suffix("\n") {
+      text = trim_suffix(text, "\n")
+    } else {
+      text = trim_suffix(text, "\r")
+    }
+  }
+  text
+}
+
+///|
+fn render_code_block(lang : String, source : String) -> String {
+  let label = code_language_label(lang)
+  let code = trim_code_block_tail(source)
+  "<div class=\"code-block\" data-language=\"" +
+  html_escape(label) +
+  "\"><div class=\"code-block-toolbar\"><span class=\"code-language\">" +
+  html_escape(label) +
+  "</span><button class=\"copy-code-button\" type=\"button\" aria-label=\"Copy code\">Copy</button></div>" +
+  highlight_code(lang, code) +
+  "</div>"
+}
+
+///|
 fn highlight_code_blocks(html : String) -> String {
   let open_marker = "<pre><code class=\"language-"
   let lang_end_marker = "\">"
@@ -459,7 +494,7 @@ fn highlight_code_blocks(html : String) -> String {
                 let code = decode_code_html(
                   substring(html, code_start, code_end),
                 )
-                out.write_string(highlight_code(lang, code))
+                out.write_string(render_code_block(lang, code))
                 pos = code_end + close_marker.length()
               }
               None => {
@@ -758,6 +793,49 @@ fn site_js() -> String {
     #|const shell = document.querySelector("#site-shell");
     #|const search = document.querySelector(".search-box input");
     #|const links = Array.from(document.querySelectorAll(".nav-link"));
+    #|const copyButtons = Array.from(document.querySelectorAll(".copy-code-button"));
+    #|
+    #|const copyTextWithSelection = (text) => {
+    #|  const textarea = document.createElement("textarea");
+    #|  textarea.value = text;
+    #|  textarea.setAttribute("readonly", "");
+    #|  textarea.style.position = "fixed";
+    #|  textarea.style.top = "0";
+    #|  textarea.style.left = "0";
+    #|  textarea.style.width = "1px";
+    #|  textarea.style.height = "1px";
+    #|  textarea.style.opacity = "0";
+    #|  document.body.appendChild(textarea);
+    #|  textarea.focus();
+    #|  textarea.select();
+    #|  textarea.setSelectionRange(0, textarea.value.length);
+    #|  try {
+    #|    return document.execCommand("copy");
+    #|  } finally {
+    #|    textarea.remove();
+    #|  }
+    #|};
+    #|
+    #|const copyText = async (text) => {
+    #|  if (copyTextWithSelection(text)) return true;
+    #|  try {
+    #|    if (navigator.clipboard) {
+    #|      await navigator.clipboard.writeText(text);
+    #|      return true;
+    #|    }
+    #|  } catch {}
+    #|  return false;
+    #|};
+    #|
+    #|const selectCode = (code) => {
+    #|  const selection = window.getSelection();
+    #|  if (!selection) return false;
+    #|  const range = document.createRange();
+    #|  range.selectNodeContents(code);
+    #|  selection.removeAllRanges();
+    #|  selection.addRange(range);
+    #|  return true;
+    #|};
     #|
     #|if (button && shell) {
     #|  button.addEventListener("click", () => {
@@ -773,6 +851,30 @@ fn site_js() -> String {
     #|    for (const link of links) {
     #|      link.hidden = query.length > 0 && !link.textContent.toLowerCase().includes(query);
     #|    }
+    #|  });
+    #|}
+    #|
+    #|for (const copyButton of copyButtons) {
+    #|  copyButton.addEventListener("click", async () => {
+    #|    const block = copyButton.closest(".code-block");
+    #|    const code = block ? block.querySelector("pre code") : null;
+    #|    if (!code) return;
+    #|    const previousText = copyButton.textContent;
+    #|    const previousState = copyButton.dataset.state || "";
+    #|    try {
+    #|      const copied = await copyText(code.textContent.replace(/\n$/, ""));
+    #|      if (!copied) throw new Error("Clipboard unavailable");
+    #|      copyButton.textContent = "Copied";
+    #|      copyButton.dataset.state = "copied";
+    #|    } catch {
+    #|      selectCode(code);
+    #|      copyButton.textContent = "Selected";
+    #|      copyButton.dataset.state = "selected";
+    #|    }
+    #|    window.setTimeout(() => {
+    #|      copyButton.textContent = previousText || "Copy";
+    #|      copyButton.dataset.state = previousState;
+    #|    }, 1400);
     #|  });
     #|}
   )
@@ -1271,7 +1373,7 @@ fn site_css() -> String {
     #|  overflow: auto;
     #|  border-radius: 6px;
     #|  background: var(--code);
-    #|  padding: 18px;
+    #|  padding: 14px 16px 15px;
     #|  color: var(--code-text);
     #|}
     #|
@@ -1279,6 +1381,66 @@ fn site_css() -> String {
     #|  background: transparent;
     #|  padding: 0;
     #|  color: inherit;
+    #|}
+    #|
+    #|.markdown-body .code-block {
+    #|  overflow: hidden;
+    #|  border: 1px solid rgba(237, 242, 223, 0.12);
+    #|  border-radius: 6px;
+    #|  margin: 20px 0;
+    #|  background: var(--code);
+    #|}
+    #|
+    #|.markdown-body .code-block-toolbar {
+    #|  display: flex;
+    #|  align-items: center;
+    #|  justify-content: space-between;
+    #|  gap: 12px;
+    #|  min-height: 32px;
+    #|  border-bottom: 1px solid rgba(237, 242, 223, 0.1);
+    #|  padding: 4px 8px 4px 12px;
+    #|  color: var(--code-comment);
+    #|  font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    #|}
+    #|
+    #|.markdown-body .code-language {
+    #|  overflow: hidden;
+    #|  text-overflow: ellipsis;
+    #|  white-space: nowrap;
+    #|  letter-spacing: 0;
+    #|}
+    #|
+    #|.copy-code-button {
+    #|  flex: 0 0 auto;
+    #|  border: 1px solid rgba(237, 242, 223, 0.18);
+    #|  border-radius: 4px;
+    #|  background: rgba(237, 242, 223, 0.04);
+    #|  padding: 4px 8px;
+    #|  color: var(--code-text);
+    #|  font: inherit;
+    #|  cursor: pointer;
+    #|}
+    #|
+    #|.copy-code-button:hover,
+    #|.copy-code-button:focus-visible {
+    #|  border-color: rgba(237, 242, 223, 0.34);
+    #|  background: rgba(237, 242, 223, 0.08);
+    #|}
+    #|
+    #|.copy-code-button[data-state="copied"] {
+    #|  border-color: rgba(200, 217, 135, 0.42);
+    #|  color: var(--accent);
+    #|}
+    #|
+    #|.copy-code-button[data-state="selected"] {
+    #|  border-color: rgba(208, 179, 106, 0.42);
+    #|  color: var(--accent-warm);
+    #|}
+    #|
+    #|.markdown-body .code-block pre {
+    #|  margin: 0;
+    #|  border-radius: 0;
+    #|  border: 0;
     #|}
     #|
     #|.markdown-body .highlight {

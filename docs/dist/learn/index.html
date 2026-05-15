@@ -32,87 +32,76 @@ running before studying syntax in isolation.</p>
 <h3>1. Install MoonBit</h3>
 <p>Use the MoonBit toolchain expected by this repository. The automated setup uses
 the official Unix installer:</p>
-<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">curl</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">-fsSL</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">https://cli.moonbitlang.com/install/unix.sh</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">|</span><span style="color: #c9d1d9"> </span><span style="color: #d2a8ff">bash</span></span>
-<span class="line"></span></code></pre>
+<div class="code-block" data-language="bash"><div class="code-block-toolbar"><span class="code-language">bash</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">curl</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">-fsSL</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">https://cli.moonbitlang.com/install/unix.sh</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">|</span><span style="color: #c9d1d9"> </span><span style="color: #d2a8ff">bash</span></span></code></pre></div>
 <p>Open a fresh shell and confirm the compiler is available:</p>
-<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">version</span></span>
-<span class="line"></span></code></pre>
+<div class="code-block" data-language="bash"><div class="code-block-toolbar"><span class="code-language">bash</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">version</span></span></code></pre></div>
 <h3>2. Clone the Repository</h3>
-<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">git</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">clone</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">git@github.com:ubugeeei-forks/pkl-mbt.git</span></span>
+<div class="code-block" data-language="bash"><div class="code-block-toolbar"><span class="code-language">bash</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">git</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">clone</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">git@github.com:ubugeeei-forks/pkl-mbt.git</span></span>
 <span class="line"><span style="color: #d2a8ff">cd</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">pkl-mbt</span></span>
-<span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">update</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">update</span></span></code></pre></div>
 <h3>3. Check the Implementation</h3>
 <p>Run the core MoonBit checks before trusting examples or generated docs:</p>
-<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">fmt</span></span>
+<div class="code-block" data-language="bash"><div class="code-block-toolbar"><span class="code-language">bash</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">fmt</span></span>
 <span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">check</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--deny-warn</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">js</span></span>
-<span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">test</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">js</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">test</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">js</span></span></code></pre></div>
 <h3>4. Build and Serve the Docs</h3>
 <p>Generate the static site from Markdown, then serve the pre-rendered output:</p>
-<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docsgen/main</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">js</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs/content</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs/dist</span></span>
-<span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docsserve/main</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">native</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs/dist</span><span style="color: #c9d1d9"> </span><span style="color: #79c0ff">4173</span></span>
-<span class="line"></span></code></pre>
+<div class="code-block" data-language="bash"><div class="code-block-toolbar"><span class="code-language">bash</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docsgen/main</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">js</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs/content</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs/dist</span></span>
+<span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docsserve/main</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">native</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs/dist</span><span style="color: #c9d1d9"> </span><span style="color: #79c0ff">4173</span></span></code></pre></div>
 <p>If you have <code>pkf</code>, the same flow is available through the project taskfile:</p>
-<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">pkf</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs</span></span>
-<span class="line"><span style="color: #d2a8ff">pkf</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs-serve</span></span>
-<span class="line"></span></code></pre>
+<div class="code-block" data-language="bash"><div class="code-block-toolbar"><span class="code-language">bash</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">pkf</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs</span></span>
+<span class="line"><span style="color: #d2a8ff">pkf</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">docs-serve</span></span></code></pre></div>
 <p>Open <code>http://127.0.0.1:4173/learn/index.html</code> for this page, or
 <code>http://127.0.0.1:4173/index.html</code> for the full documentation map.</p>
 <h2>First Module</h2>
 <p>Start with a tiny module and keep one mental model in view: Pkl evaluates a
 module into structured data, while types and constraints make that data safer to
 change.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">name</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;api&quot;</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">name</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;api&quot;</span></span>
 <span class="line"><span class="tok-property">port</span><span class="tok-operator">:</span> <span class="tok-type">Int</span><span class="tok-punctuation">(</span><span class="tok-call">isBetween</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">65535</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-number">8080</span></span>
 <span class="line"><span class="tok-property">tags</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">Listing</span> <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-string">&quot;moonbit&quot;</span></span>
 <span class="line">  <span class="tok-string">&quot;pkl&quot;</span></span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <h2>Learning Path</h2>
 <ol>
-<li>Read <strong>Core Concepts</strong> to understand modules, values, object bodies, and</li>
+<li>
+<p>Read <strong>Core Concepts</strong> to understand modules, values, object bodies, and member lookup.</p>
+</li>
+<li>
+<p>Read <strong>Modules and Imports</strong> before splitting a configuration across files.</p>
+</li>
+<li>
+<p>Read <strong>Authoring Templates</strong> before designing base modules and environment overlays.</p>
+</li>
+<li>
+<p>Read <strong>Objects and Collections</strong> when you need nested output, listings, mappings, or amendments.</p>
+</li>
+<li>
+<p>Read <strong>Functions and Control Flow</strong> when derived values start to repeat.</p>
+</li>
+<li>
+<p>Read <strong>Types and Constraints</strong> before relying on class contracts, callable signatures, nullable values, unions, or numeric predicates.</p>
+</li>
+<li>
+<p>Read <strong>Classes and Methods</strong> when object contracts need defaults, inheritance, or behavior.</p>
+</li>
+<li>
+<p>Read <strong>Constraints in Practice</strong> before turning validation into reusable rules.</p>
+</li>
+<li>
+<p>Read <strong>Evaluation and Output</strong> to understand <code>parse</code>, <code>check</code>, <code>eval</code>, PCF, and current renderer gaps.</p>
+</li>
+<li>
+<p>Read <strong>Debugging and Diagnostics</strong> when a module parses but does not check, evaluate, or render as expected.</p>
+</li>
+<li>
+<p>Use <strong>Language Spec</strong> and <strong>Implementation Status</strong> when a construct behaves differently from Apple Pkl.</p>
+</li>
 </ol>
-<p>member lookup.</p>
-<ol start="2">
-<li>Read <strong>Modules and Imports</strong> before splitting a configuration across files.</li>
-<li>Read <strong>Authoring Templates</strong> before designing base modules and environment</li>
-</ol>
-<p>overlays.</p>
-<ol start="4">
-<li>Read <strong>Objects and Collections</strong> when you need nested output, listings,</li>
-</ol>
-<p>mappings, or amendments.</p>
-<ol start="5">
-<li>Read <strong>Functions and Control Flow</strong> when derived values start to repeat.</li>
-<li>Read <strong>Types and Constraints</strong> before relying on class contracts, callable</li>
-</ol>
-<p>signatures, nullable values, unions, or numeric predicates.</p>
-<ol start="7">
-<li>Read <strong>Classes and Methods</strong> when object contracts need defaults,</li>
-</ol>
-<p>inheritance, or behavior.</p>
-<ol start="8">
-<li>Read <strong>Constraints in Practice</strong> before turning validation into reusable</li>
-</ol>
-<p>rules.</p>
-<ol start="9">
-<li>Read <strong>Evaluation and Output</strong> to understand <code>parse</code>, <code>check</code>, <code>eval</code>, PCF,</li>
-</ol>
-<p>and current renderer gaps.</p>
-<ol start="10">
-<li>Read <strong>Debugging and Diagnostics</strong> when a module parses but does not check,</li>
-</ol>
-<pre><code>evaluate, or render as expected.</code></pre>
-<ol start="11">
-<li>Use <strong>Language Spec</strong> and <strong>Implementation Status</strong> when a construct</li>
-</ol>
-<pre><code>behaves differently from Apple Pkl.</code></pre>
 <h2>Run the Local CLI</h2>
-<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">cmd/main</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">native</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">eval</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">fixtures/cli.pkl</span></span>
-<span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">cmd/main</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">native</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">check</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">fixtures/cli.pkl</span></span>
-<span class="line"></span></code></pre>
+<div class="code-block" data-language="bash"><div class="code-block-toolbar"><span class="code-language">bash</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">cmd/main</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">native</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">eval</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">fixtures/cli.pkl</span></span>
+<span class="line"><span style="color: #d2a8ff">moon</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">run</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">cmd/main</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--target</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">native</span><span style="color: #c9d1d9"> </span><span style="color: #7ee787">--</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">check</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">fixtures/cli.pkl</span></span></code></pre></div>
 <p>The CLI currently exposes <code>parse</code>, <code>check</code>, <code>eval</code>, and <code>parse-many</code>. Treat it as
 an implementation probe while the port is still growing.</p>
 <h2>What to Read Next</h2>

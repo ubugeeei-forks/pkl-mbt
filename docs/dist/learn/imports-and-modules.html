@@ -29,39 +29,34 @@
 tooling author.</p>
 <h2>Template plus Environment</h2>
 <p>Use a base file for defaults and an environment file for overrides.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-comment">// base.pkl</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-comment">// base.pkl</span></span>
 <span class="line"><span class="tok-property">name</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;api&quot;</span></span>
 <span class="line"><span class="tok-property">port</span> <span class="tok-operator">=</span> <span class="tok-number">8080</span></span>
-<span class="line"><span class="tok-property">replicas</span> <span class="tok-operator">=</span> <span class="tok-number">1</span></span>
-<span class="line"></span></code></pre>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-comment">// prod.pkl</span></span>
+<span class="line"><span class="tok-property">replicas</span> <span class="tok-operator">=</span> <span class="tok-number">1</span></span></code></pre></div>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-comment">// prod.pkl</span></span>
 <span class="line"><span class="tok-keyword">amends</span> <span class="tok-string">&quot;base.pkl&quot;</span></span>
 <span class="line"></span>
-<span class="line"><span class="tok-property">replicas</span> <span class="tok-operator">=</span> <span class="tok-number">4</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-property">replicas</span> <span class="tok-operator">=</span> <span class="tok-number">4</span></span></code></pre></div>
 <p>The CLI loads the imported source graph before typechecking or evaluation.</p>
 <h2>Named Imports</h2>
 <p>Use named imports when the imported module is a dependency, not a base template.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">import</span> <span class="tok-string">&quot;database.pkl&quot;</span> <span class="tok-keyword">as</span> db</span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">import</span> <span class="tok-string">&quot;database.pkl&quot;</span> <span class="tok-keyword">as</span> db</span>
 <span class="line"></span>
 <span class="line">service <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">host</span> <span class="tok-operator">=</span> db<span class="tok-punctuation">.</span>host</span>
 <span class="line">  <span class="tok-property">port</span> <span class="tok-operator">=</span> db<span class="tok-punctuation">.</span>port</span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <h2>Expression Imports</h2>
 <p>Use <code>import(&quot;...&quot;)</code> when a module value should be assigned or passed around.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">database</span> <span class="tok-operator">=</span> <span class="tok-keyword">import</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;database.pkl&quot;</span><span class="tok-punctuation">)</span></span>
-<span class="line"><span class="tok-property">port</span> <span class="tok-operator">=</span> database<span class="tok-punctuation">.</span>port</span>
-<span class="line"></span></code></pre>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">database</span> <span class="tok-operator">=</span> <span class="tok-keyword">import</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;database.pkl&quot;</span><span class="tok-punctuation">)</span></span>
+<span class="line"><span class="tok-property">port</span> <span class="tok-operator">=</span> database<span class="tok-punctuation">.</span>port</span></code></pre></div>
 <h2>Cache Boundary</h2>
 <p><code>AnalysisSession</code> is the cache boundary. A host tool supplies sources, asks for a
 path, and gets typecheck/evaluation results.</p>
-<pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #ff7b72">let</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">session</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">=</span><span style="color: #c9d1d9"> </span><span style="color: #d2a8ff">@</span><span style="color: #c9d1d9">pkl</span><span style="color: #c9d1d9">.</span><span style="color: #ffa657">AnalysisSession</span><span style="color: #c9d1d9">::</span><span style="color: #c9d1d9">new</span><span style="color: #c9d1d9">(</span><span style="color: #c9d1d9">)</span></span>
+<div class="code-block" data-language="moonbit"><div class="code-block-toolbar"><span class="code-language">moonbit</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #ff7b72">let</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">session</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">=</span><span style="color: #c9d1d9"> </span><span style="color: #d2a8ff">@</span><span style="color: #c9d1d9">pkl</span><span style="color: #c9d1d9">.</span><span style="color: #ffa657">AnalysisSession</span><span style="color: #c9d1d9">::</span><span style="color: #c9d1d9">new</span><span style="color: #c9d1d9">(</span><span style="color: #c9d1d9">)</span></span>
 <span class="line"><span style="color: #c9d1d9">session</span><span style="color: #c9d1d9">.</span><span style="color: #c9d1d9">set_source</span><span style="color: #c9d1d9">(</span><span style="color: #a5d6ff">&quot;base.pkl&quot;</span><span style="color: #c9d1d9">,</span><span style="color: #c9d1d9"> </span><span style="color: #a5d6ff">&quot;name = \&quot;api\&quot;&quot;</span><span style="color: #c9d1d9">)</span></span>
 <span class="line"><span style="color: #c9d1d9">session</span><span style="color: #c9d1d9">.</span><span style="color: #c9d1d9">set_source</span><span style="color: #c9d1d9">(</span><span style="color: #a5d6ff">&quot;main.pkl&quot;</span><span style="color: #c9d1d9">,</span><span style="color: #c9d1d9"> </span><span style="color: #a5d6ff">&quot;import \&quot;base.pkl\&quot; as base\nname = base.name&quot;</span><span style="color: #c9d1d9">)</span></span>
-<span class="line"><span style="color: #ff7b72">let</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">result</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">=</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">session</span><span style="color: #c9d1d9">.</span><span style="color: #c9d1d9">eval_path</span><span style="color: #c9d1d9">(</span><span style="color: #a5d6ff">&quot;main.pkl&quot;</span><span style="color: #c9d1d9">)</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span style="color: #ff7b72">let</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">result</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">=</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">session</span><span style="color: #c9d1d9">.</span><span style="color: #c9d1d9">eval_path</span><span style="color: #c9d1d9">(</span><span style="color: #a5d6ff">&quot;main.pkl&quot;</span><span style="color: #c9d1d9">)</span></span></code></pre></div>
 <p>When a source changes, ripple-backed queries recompute affected paths while
 preserving unrelated work.</p>
 <h2>Cycles and Missing Sources</h2>

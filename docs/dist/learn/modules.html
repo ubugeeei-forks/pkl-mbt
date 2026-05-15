@@ -28,15 +28,14 @@
 <p>A Pkl file evaluates as a module. The module can declare a name, import other
 modules, expose top-level properties, define local helpers, and reuse another
 module through <code>amends</code> or <code>extends</code>.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">module</span> app<span class="tok-punctuation">.</span>config</span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">module</span> app<span class="tok-punctuation">.</span>config</span>
 <span class="line"></span>
 <span class="line"><span class="tok-keyword">import</span> <span class="tok-string">&quot;base.pkl&quot;</span> <span class="tok-keyword">as</span> base</span>
 <span class="line"></span>
 <span class="line"><span class="tok-keyword">local</span> <span class="tok-property">defaultPort</span> <span class="tok-operator">=</span> <span class="tok-number">8080</span></span>
 <span class="line"></span>
 <span class="line"><span class="tok-property">name</span> <span class="tok-operator">=</span> base<span class="tok-punctuation">.</span>name</span>
-<span class="line"><span class="tok-property">port</span><span class="tok-operator">:</span> <span class="tok-type">Int</span><span class="tok-punctuation">(</span><span class="tok-call">isBetween</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">65535</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> defaultPort</span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-property">port</span><span class="tok-operator">:</span> <span class="tok-type">Int</span><span class="tok-punctuation">(</span><span class="tok-call">isBetween</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">65535</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> defaultPort</span></code></pre></div>
 <h2>Module Declaration</h2>
 <p><code>module app.config</code> names the module. The current MoonBit port preserves the
 module name for parsing and diagnostics; evaluation still returns the module's
@@ -45,26 +44,23 @@ object-shaped value.</p>
 stable contract.</p>
 <h2>Imports</h2>
 <p>Imports bind another module's evaluated exports under an alias.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">import</span> <span class="tok-string">&quot;database.pkl&quot;</span> <span class="tok-keyword">as</span> db</span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">import</span> <span class="tok-string">&quot;database.pkl&quot;</span> <span class="tok-keyword">as</span> db</span>
 <span class="line"></span>
-<span class="line"><span class="tok-property">url</span> <span class="tok-operator">=</span> db<span class="tok-punctuation">.</span>host <span class="tok-operator">+</span> <span class="tok-string">&quot;:&quot;</span> <span class="tok-operator">+</span> db<span class="tok-punctuation">.</span>port</span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-property">url</span> <span class="tok-operator">=</span> db<span class="tok-punctuation">.</span>host <span class="tok-operator">+</span> <span class="tok-string">&quot;:&quot;</span> <span class="tok-operator">+</span> db<span class="tok-punctuation">.</span>port</span></code></pre></div>
 <p>Relative import paths are resolved from the importing file. <code>AnalysisSession</code>
 stores each source by path and caches parse, typecheck, and evaluation work
 against that source graph.</p>
 <h2><code>import()</code> Expressions</h2>
 <p>The expression form is useful when a module value is part of another expression.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">database</span> <span class="tok-operator">=</span> <span class="tok-keyword">import</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;database.pkl&quot;</span><span class="tok-punctuation">)</span></span>
-<span class="line"><span class="tok-property">label</span> <span class="tok-operator">=</span> database<span class="tok-punctuation">.</span>name</span>
-<span class="line"></span></code></pre>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">database</span> <span class="tok-operator">=</span> <span class="tok-keyword">import</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;database.pkl&quot;</span><span class="tok-punctuation">)</span></span>
+<span class="line"><span class="tok-property">label</span> <span class="tok-operator">=</span> database<span class="tok-punctuation">.</span>name</span></code></pre></div>
 <p>Implementation note: both import declarations and <code>import()</code> expressions resolve
 through the same source graph in the CLI and <code>AnalysisSession</code>.</p>
 <h2>Amends and Extends</h2>
 <p><code>amends</code> and <code>extends</code> reuse another module as a base object.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">amends</span> <span class="tok-string">&quot;base.pkl&quot;</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">amends</span> <span class="tok-string">&quot;base.pkl&quot;</span></span>
 <span class="line"></span>
-<span class="line"><span class="tok-property">port</span> <span class="tok-operator">=</span> <span class="tok-number">9000</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-property">port</span> <span class="tok-operator">=</span> <span class="tok-number">9000</span></span></code></pre></div>
 <p><code>amends</code> is the common configuration-specialization path: start with a template,
 override the pieces this module owns, and keep the rest from the base.</p>
 <p><code>extends</code> is also parsed and evaluated for the implemented subset. Use
@@ -73,9 +69,8 @@ differently.</p>
 <h2>Local Bindings</h2>
 <p><code>local</code> bindings are available to expressions in the same module but are not part
 of rendered output.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">local</span> <span class="tok-property">host</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;127.0.0.1&quot;</span></span>
-<span class="line"><span class="tok-property">address</span> <span class="tok-operator">=</span> host <span class="tok-operator">+</span> <span class="tok-string">&quot;:8080&quot;</span></span>
-<span class="line"></span></code></pre>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">local</span> <span class="tok-property">host</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;127.0.0.1&quot;</span></span>
+<span class="line"><span class="tok-property">address</span> <span class="tok-operator">=</span> host <span class="tok-operator">+</span> <span class="tok-string">&quot;:8080&quot;</span></span></code></pre></div>
 <p>Implementation note: module-level <code>local</code> bindings are supported. Object-body
 <code>hidden</code> / <code>local</code> rendering distinctions are tracked separately because they
 affect every renderer.</p>

@@ -82,26 +82,17 @@ tags = new Listing {
 
 ## Learning Path
 
-1. Read **Core Concepts** to understand modules, values, object bodies, and
-   member lookup.
+1. Read **Core Concepts** to understand modules, values, object bodies, and member lookup.
 2. Read **Modules and Imports** before splitting a configuration across files.
-3. Read **Authoring Templates** before designing base modules and environment
-   overlays.
-4. Read **Objects and Collections** when you need nested output, listings,
-   mappings, or amendments.
+3. Read **Authoring Templates** before designing base modules and environment overlays.
+4. Read **Objects and Collections** when you need nested output, listings, mappings, or amendments.
 5. Read **Functions and Control Flow** when derived values start to repeat.
-6. Read **Types and Constraints** before relying on class contracts, callable
-   signatures, nullable values, unions, or numeric predicates.
-7. Read **Classes and Methods** when object contracts need defaults,
-   inheritance, or behavior.
-8. Read **Constraints in Practice** before turning validation into reusable
-   rules.
-9. Read **Evaluation and Output** to understand `parse`, `check`, `eval`, PCF,
-   and current renderer gaps.
-10. Read **Debugging and Diagnostics** when a module parses but does not check,
-    evaluate, or render as expected.
-11. Use **Language Spec** and **Implementation Status** when a construct
-    behaves differently from Apple Pkl.
+6. Read **Types and Constraints** before relying on class contracts, callable signatures, nullable values, unions, or numeric predicates.
+7. Read **Classes and Methods** when object contracts need defaults, inheritance, or behavior.
+8. Read **Constraints in Practice** before turning validation into reusable rules.
+9. Read **Evaluation and Output** to understand `parse`, `check`, `eval`, PCF, and current renderer gaps.
+10. Read **Debugging and Diagnostics** when a module parses but does not check, evaluate, or render as expected.
+11. Use **Language Spec** and **Implementation Status** when a construct behaves differently from Apple Pkl.
 
 ## Run the Local CLI
 

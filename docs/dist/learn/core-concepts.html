@@ -29,30 +29,27 @@
 <p>A module is the top-level unit. Top-level properties evaluate to an object
 value; in this MoonBit implementation, import clauses are resolved through
 <code>AnalysisSession</code>.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">module</span> demo</span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">module</span> demo</span>
 <span class="line"></span>
 <span class="line"><span class="tok-property">name</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;hawk&quot;</span></span>
-<span class="line"><span class="tok-property">age</span> <span class="tok-operator">=</span> <span class="tok-number">2</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-property">age</span> <span class="tok-operator">=</span> <span class="tok-number">2</span></span></code></pre></div>
 <h2>Objects</h2>
 <p>Objects are named member collections. Member lookup works for both explicit
 object literals and module results.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">bird</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-punctuation">{</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">bird</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">name</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;hawk&quot;</span></span>
 <span class="line"><span class="tok-punctuation">}</span></span>
 <span class="line"></span>
-<span class="line">bird<span class="tok-punctuation">.</span>name</span>
-<span class="line"></span></code></pre>
+<span class="line">bird<span class="tok-punctuation">.</span>name</span></code></pre></div>
 <h2>Constraints</h2>
 <p>The current implementation supports a focused numeric constraint slice,
 including <code>isBetween</code>, <code>isPositive</code>, <code>isGreaterThan</code>, <code>isLessThan</code>, negation, and
 plain-function predicate factories.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">const</span> <span class="tok-keyword">function</span> <span class="tok-call">above</span><span class="tok-punctuation">(</span>n<span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-punctuation">(</span>x<span class="tok-punctuation">)</span> <span class="tok-operator">-</span><span class="tok-operator">&gt;</span> x <span class="tok-operator">&gt;</span> n</span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">const</span> <span class="tok-keyword">function</span> <span class="tok-call">above</span><span class="tok-punctuation">(</span>n<span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-punctuation">(</span>x<span class="tok-punctuation">)</span> <span class="tok-operator">-</span><span class="tok-operator">&gt;</span> x <span class="tok-operator">&gt;</span> n</span>
 <span class="line"></span>
 <span class="line"><span class="tok-keyword">class</span> Service <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">replicas</span><span class="tok-operator">:</span> <span class="tok-type">Int</span><span class="tok-punctuation">(</span><span class="tok-call">above</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span></span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <h2>Imports</h2>
 <p>Source-backed imports are cached through <code>AnalysisSession</code>, which is where
 incremental analysis and future typecheck cache behavior belong.</p>

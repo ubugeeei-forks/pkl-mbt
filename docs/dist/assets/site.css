@@ -488,7 +488,7 @@ body.home-page {
   overflow: auto;
   border-radius: 6px;
   background: var(--code);
-  padding: 18px;
+  padding: 14px 16px 15px;
   color: var(--code-text);
 }
 
@@ -496,6 +496,66 @@ body.home-page {
   background: transparent;
   padding: 0;
   color: inherit;
+}
+
+.markdown-body .code-block {
+  overflow: hidden;
+  border: 1px solid rgba(237, 242, 223, 0.12);
+  border-radius: 6px;
+  margin: 20px 0;
+  background: var(--code);
+}
+
+.markdown-body .code-block-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  border-bottom: 1px solid rgba(237, 242, 223, 0.1);
+  padding: 4px 8px 4px 12px;
+  color: var(--code-comment);
+  font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.markdown-body .code-language {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+.copy-code-button {
+  flex: 0 0 auto;
+  border: 1px solid rgba(237, 242, 223, 0.18);
+  border-radius: 4px;
+  background: rgba(237, 242, 223, 0.04);
+  padding: 4px 8px;
+  color: var(--code-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.copy-code-button:hover,
+.copy-code-button:focus-visible {
+  border-color: rgba(237, 242, 223, 0.34);
+  background: rgba(237, 242, 223, 0.08);
+}
+
+.copy-code-button[data-state="copied"] {
+  border-color: rgba(200, 217, 135, 0.42);
+  color: var(--accent);
+}
+
+.copy-code-button[data-state="selected"] {
+  border-color: rgba(208, 179, 106, 0.42);
+  color: var(--accent-warm);
+}
+
+.markdown-body .code-block pre {
+  margin: 0;
+  border-radius: 0;
+  border: 0;
 }
 
 .markdown-body .highlight {

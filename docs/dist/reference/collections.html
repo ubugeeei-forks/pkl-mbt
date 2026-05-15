@@ -29,11 +29,10 @@
 collections. This page focuses on the collection values currently documented by
 the port.</p>
 <h2>Listing</h2>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">ports</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">Listing</span> <span class="tok-punctuation">{</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">ports</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">Listing</span> <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-number">8080</span></span>
 <span class="line">  <span class="tok-number">9090</span></span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <p>Implemented behavior:</p>
 <ul>
 <li>
@@ -66,11 +65,10 @@ the port.</p>
 </li>
 </ul>
 <h2>Mapping</h2>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">labels</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">Mapping</span> <span class="tok-punctuation">{</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">labels</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">Mapping</span> <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-punctuation">[</span><span class="tok-string">&quot;api&quot;</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;public&quot;</span></span>
 <span class="line">  <span class="tok-punctuation">[</span><span class="tok-string">&quot;admin&quot;</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;private&quot;</span></span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <p>Implemented behavior:</p>
 <ul>
 <li>
@@ -104,10 +102,9 @@ the port.</p>
 </ul>
 <h2>Object Members vs Collection Elements</h2>
 <p>Objects have named members:</p>
-<pre class="highlight pkl-highlight"><code><span class="line">server <span class="tok-punctuation">{</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line">server <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">host</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;localhost&quot;</span></span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <p>Listings have ordered elements, and mappings have keyed entries. Keeping these
 separate makes renderer behavior easier to reason about.</p>
 <h2>Rendering Shape</h2>

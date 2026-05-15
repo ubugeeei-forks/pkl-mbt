@@ -27,37 +27,34 @@
         <div class="markdown-body"><h1>Objects and Collections</h1>
 <p>Pkl is easiest to read as structured data plus rules for deriving that data.
 Objects are the center of that model.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">service</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-punctuation">{</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">service</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">name</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;api&quot;</span></span>
 <span class="line">  <span class="tok-property">port</span> <span class="tok-operator">=</span> <span class="tok-number">8080</span></span>
 <span class="line"><span class="tok-punctuation">}</span></span>
 <span class="line"></span>
-<span class="line"><span class="tok-property">label</span> <span class="tok-operator">=</span> service<span class="tok-punctuation">.</span>name</span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-property">label</span> <span class="tok-operator">=</span> service<span class="tok-punctuation">.</span>name</span></code></pre></div>
 <h2>Object Members</h2>
 <p>Object members are named values. A module's top-level properties form the module
 object, and nested <code>new { ... }</code> expressions form object values inside that
 module.</p>
-<pre class="highlight pkl-highlight"><code><span class="line">server <span class="tok-punctuation">{</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line">server <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">host</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;localhost&quot;</span></span>
 <span class="line">  <span class="tok-property">port</span> <span class="tok-operator">=</span> <span class="tok-number">8080</span></span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <p>The object-body shorthand above is equivalent to assigning an object value to
 <code>server</code>. It is the idiomatic shape for configuration trees.</p>
 <h2>Member Lookup</h2>
 <p>Member lookup uses dot access:</p>
-<pre class="highlight pkl-highlight"><code><span class="line">server <span class="tok-punctuation">{</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line">server <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">host</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;localhost&quot;</span></span>
 <span class="line"><span class="tok-punctuation">}</span></span>
 <span class="line"></span>
-<span class="line"><span class="tok-property">hostname</span> <span class="tok-operator">=</span> server<span class="tok-punctuation">.</span>host</span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-property">hostname</span> <span class="tok-operator">=</span> server<span class="tok-punctuation">.</span>host</span></code></pre></div>
 <p>The MoonBit typechecker tracks object members enough to reject missing fields in
 the implemented subset.</p>
 <h2>Object Amendments</h2>
 <p>An amendment starts with a base object and overrides or adds members.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">base</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-punctuation">{</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">base</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">name</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;api&quot;</span></span>
 <span class="line">  <span class="tok-property">port</span> <span class="tok-operator">=</span> <span class="tok-number">8080</span></span>
 <span class="line"><span class="tok-punctuation">}</span></span>
@@ -65,42 +62,38 @@ the implemented subset.</p>
 <span class="line"><span class="tok-property">dev</span> <span class="tok-operator">=</span> <span class="tok-punctuation">(</span>base<span class="tok-punctuation">)</span> <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">port</span> <span class="tok-operator">=</span> <span class="tok-number">9000</span></span>
 <span class="line">  <span class="tok-property">debug</span> <span class="tok-operator">=</span> <span class="tok-literal">true</span></span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <p>Use amendments when a configuration has a known base shape but needs a small
 environment-specific delta.</p>
 <h2>Listings</h2>
 <p>Listings are ordered collections.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">tags</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">Listing</span> <span class="tok-punctuation">{</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">tags</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">Listing</span> <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-string">&quot;moonbit&quot;</span></span>
 <span class="line">  <span class="tok-string">&quot;pkl&quot;</span></span>
 <span class="line"><span class="tok-punctuation">}</span></span>
 <span class="line"></span>
-<span class="line"><span class="tok-property">first</span> <span class="tok-operator">=</span> tags<span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-property">first</span> <span class="tok-operator">=</span> tags<span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span></span></code></pre></div>
 <p>Current implementation status: explicit <code>new Listing { ... }</code> values and
 subscript access are supported. Broad <code>pkl:base</code> collection methods such as
 <code>map</code>, <code>filter</code>, <code>fold</code>, and <code>join</code> are roadmap work.</p>
 <h2>Mappings</h2>
 <p>Mappings are key/value collections.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">ports</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">Mapping</span> <span class="tok-punctuation">{</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">ports</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">Mapping</span> <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-punctuation">[</span><span class="tok-string">&quot;api&quot;</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">8080</span></span>
 <span class="line">  <span class="tok-punctuation">[</span><span class="tok-string">&quot;admin&quot;</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">9000</span></span>
 <span class="line"><span class="tok-punctuation">}</span></span>
 <span class="line"></span>
-<span class="line"><span class="tok-property">apiPort</span> <span class="tok-operator">=</span> ports<span class="tok-punctuation">[</span><span class="tok-string">&quot;api&quot;</span><span class="tok-punctuation">]</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-property">apiPort</span> <span class="tok-operator">=</span> ports<span class="tok-punctuation">[</span><span class="tok-string">&quot;api&quot;</span><span class="tok-punctuation">]</span></span></code></pre></div>
 <p>Current implementation status: explicit <code>new Mapping { [key] = value }</code> values
 and subscript access are supported. Mapping methods such as <code>keys</code>, <code>values</code>,
 <code>containsKey</code>, and <code>getOrNull</code> are not complete yet.</p>
 <h2>Rendering Shape</h2>
 <p>The current renderer emits PCF-style output. Module objects render without an
 outer <code>new { ... }</code> wrapper; nested objects render as blocks.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">name</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;api&quot;</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">name</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;api&quot;</span></span>
 <span class="line">server <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">port</span> <span class="tok-operator">=</span> <span class="tok-number">8080</span></span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <p>JSON, YAML, plist, and Java properties output are tracked as renderer roadmap
 items.</p>
 </div>

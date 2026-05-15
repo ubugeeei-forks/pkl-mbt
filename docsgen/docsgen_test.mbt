@@ -56,6 +56,17 @@ test "code blocks are statically syntax highlighted" {
     page.html.contains("<pre class=\"highlight pkl-highlight\""),
     content="true",
   )
+  inspect(page.html.contains("class=\"code-block\""), content="true")
+  inspect(page.html.contains("class=\"copy-code-button\""), content="true")
+  inspect(page.html.contains("aria-label=\"Copy code\""), content="true")
+  inspect(
+    page.html.contains("<span class=\"code-language\">pkl</span>"),
+    content="true",
+  )
+  inspect(
+    page.html.contains("<span class=\"line\"></span></code></pre>"),
+    content="false",
+  )
   inspect(page.html.contains("tok-keyword\">module</span>"), content="true")
   inspect(page.html.contains("tok-type\">Int</span>"), content="true")
   inspect(
@@ -164,6 +175,7 @@ test "rendered site shell exposes learning api and spec routes" {
 ///|
 test "site theme stays neutral and markdown first" {
   let css = site_assets()[0].content
+  let js = site_assets()[1].content
   inspect(css.contains("color-scheme: dark"), content="true")
   inspect(css.contains("color-scheme: light"), content="false")
   inspect(css.contains("--ink"), content="true")
@@ -182,6 +194,11 @@ test "site theme stays neutral and markdown first" {
   inspect(css.contains(".topbar {\n  position: sticky;"), content="true")
   inspect(css.contains(".home-index {\n  position: sticky;"), content="true")
   inspect(css.contains("backdrop-filter: blur(18px);"), content="true")
+  inspect(css.contains(".copy-code-button"), content="true")
+  inspect(js.contains("navigator.clipboard.writeText"), content="true")
+  inspect(js.contains("document.execCommand(\"copy\")"), content="true")
+  inspect(js.contains("Copied"), content="true")
+  inspect(js.contains("Selected"), content="true")
 }
 
 ///|
@@ -231,6 +248,9 @@ test "getting started begins with installation" {
     source.contains("moon run docsserve/main --target native -- docs/dist 4173"),
     content="true",
   )
+  let page = page_from_markdown("docs/content/learn/index.md", source)
+  inspect(page.html.contains("<pre><code>"), content="false")
+  inspect(page.html.contains("<ol start="), content="false")
   let installation_first = match source.find("## Installation") {
     Some(installation) =>
       match source.find("## First Module") {

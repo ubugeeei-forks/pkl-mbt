@@ -41,7 +41,7 @@ that declares the shape and defaults, then use smaller modules to amend it.</p>
 <p>which members are intended extension points</p>
 </li>
 </ul>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-comment">// service.pkl</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-comment">// service.pkl</span></span>
 <span class="line"><span class="tok-keyword">class</span> Service <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">name</span><span class="tok-operator">:</span> <span class="tok-type">String</span></span>
 <span class="line">  <span class="tok-property">port</span><span class="tok-operator">:</span> <span class="tok-type">Int</span><span class="tok-punctuation">(</span><span class="tok-call">isBetween</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">65535</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-number">8080</span></span>
@@ -50,49 +50,44 @@ that declares the shape and defaults, then use smaller modules to amend it.</p>
 <span class="line"></span>
 <span class="line"><span class="tok-property">service</span><span class="tok-operator">:</span> <span class="tok-property">Service</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> Service <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">name</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;api&quot;</span></span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <p>The class is the contract. The <code>service</code> value is the default instance. A
 specialized module can amend the value without restating the whole object.</p>
 <h2>Environment Overlays</h2>
 <p>Use <code>amends</code> when the child module is still the same configuration with a
 smaller set of differences.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-comment">// prod.pkl</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-comment">// prod.pkl</span></span>
 <span class="line"><span class="tok-keyword">amends</span> <span class="tok-string">&quot;service.pkl&quot;</span></span>
 <span class="line"></span>
 <span class="line">service <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">replicas</span> <span class="tok-operator">=</span> <span class="tok-number">4</span></span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <p>The implementation merges module members from the parent, then applies the
 child's overrides. This is the same mental model as object amendment, lifted to
 the module boundary.</p>
 <h2>Library Modules</h2>
 <p>Use imports when a module is a library rather than a parent template.</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-comment">// ports.pkl</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-comment">// ports.pkl</span></span>
 <span class="line"><span class="tok-property">api</span> <span class="tok-operator">=</span> <span class="tok-number">8080</span></span>
-<span class="line"><span class="tok-property">admin</span> <span class="tok-operator">=</span> <span class="tok-number">9090</span></span>
-<span class="line"></span></code></pre>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">import</span> <span class="tok-string">&quot;ports.pkl&quot;</span> <span class="tok-keyword">as</span> ports</span>
+<span class="line"><span class="tok-property">admin</span> <span class="tok-operator">=</span> <span class="tok-number">9090</span></span></code></pre></div>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">import</span> <span class="tok-string">&quot;ports.pkl&quot;</span> <span class="tok-keyword">as</span> ports</span>
 <span class="line"></span>
 <span class="line">service <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">port</span> <span class="tok-operator">=</span> ports<span class="tok-punctuation">.</span>api</span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <p>This keeps reusable constants or class declarations separate from the module
 that owns the rendered output.</p>
 <h2>Extension Points</h2>
 <p>Prefer explicit nested objects for areas users are expected to change.</p>
-<pre class="highlight pkl-highlight"><code><span class="line">service <span class="tok-punctuation">{</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line">service <span class="tok-punctuation">{</span></span>
 <span class="line">  <span class="tok-property">name</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;api&quot;</span></span>
 <span class="line">  runtime <span class="tok-punctuation">{</span></span>
 <span class="line">    <span class="tok-property">image</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;example/api&quot;</span></span>
 <span class="line">    <span class="tok-property">args</span> <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">Listing</span> <span class="tok-punctuation">{</span><span class="tok-punctuation">}</span></span>
 <span class="line">  <span class="tok-punctuation">}</span></span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <p>Then the child module has a stable target:</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">amends</span> <span class="tok-string">&quot;service.pkl&quot;</span></span>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-keyword">amends</span> <span class="tok-string">&quot;service.pkl&quot;</span></span>
 <span class="line"></span>
 <span class="line">service <span class="tok-punctuation">{</span></span>
 <span class="line">  runtime <span class="tok-punctuation">{</span></span>
@@ -100,8 +95,7 @@ that owns the rendered output.</p>
 <span class="line">      <span class="tok-string">&quot;--log-level=debug&quot;</span></span>
 <span class="line">    <span class="tok-punctuation">}</span></span>
 <span class="line">  <span class="tok-punctuation">}</span></span>
-<span class="line"><span class="tok-punctuation">}</span></span>
-<span class="line"></span></code></pre>
+<span class="line"><span class="tok-punctuation">}</span></span></code></pre></div>
 <h2>Avoid Template Drift</h2>
 <p>Avoid copying the entire base module into every environment. Once values are
 copied, the base template stops being useful and readers must diff files by

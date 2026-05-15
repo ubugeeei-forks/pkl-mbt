@@ -57,9 +57,8 @@ same thing as language support.</p>
 <p>Typecheck diagnostics mean the source is syntactically valid but violates a
 contract.</p>
 <p>Examples:</p>
-<pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">name</span><span class="tok-operator">:</span> <span class="tok-type">String</span> <span class="tok-operator">=</span> <span class="tok-number">1</span></span>
-<span class="line"><span class="tok-property">port</span><span class="tok-operator">:</span> <span class="tok-type">Int</span><span class="tok-punctuation">(</span><span class="tok-call">isBetween</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">65535</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-number">70000</span></span>
-<span class="line"></span></code></pre>
+<div class="code-block" data-language="pkl"><div class="code-block-toolbar"><span class="code-language">pkl</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight pkl-highlight"><code><span class="line"><span class="tok-property">name</span><span class="tok-operator">:</span> <span class="tok-type">String</span> <span class="tok-operator">=</span> <span class="tok-number">1</span></span>
+<span class="line"><span class="tok-property">port</span><span class="tok-operator">:</span> <span class="tok-type">Int</span><span class="tok-punctuation">(</span><span class="tok-call">isBetween</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">65535</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-number">70000</span></span></code></pre></div>
 <p>Current diagnostics cover primitive mismatches, missing members, invalid calls,
 class contract failures, union narrowing failures, and selected constrained
 annotation failures.</p>
