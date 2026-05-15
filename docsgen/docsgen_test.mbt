@@ -53,5 +53,19 @@ test "rendered site shell exposes learning api and spec routes" {
   inspect(home.html.contains("assets/pkl-icon.svg"), content="true")
   inspect(home.html.contains("A calm, modern"), content="false")
   inspect(home.html.contains("hero-card"), content="false")
-  inspect(home.html.contains("route-list"), content="true")
+  inspect(home.html.contains("class=\"hero\""), content="false")
+  inspect(home.html.contains("hero-lede"), content="false")
+  inspect(home.html.contains("Documentation for the MoonBit implementation"), content="false")
+  inspect(home.html.contains("pkl-mbt documentation"), content="true")
+  inspect(home.html.contains("home-overview"), content="true")
+  inspect(home.html.contains("doc-map"), content="true")
+  inspect(home.html.contains("status-rail"), content="true")
+}
+
+///|
+test "site theme uses editorial light surface instead of generic dark shell" {
+  let css = site_assets()[0].content
+  inspect(css.contains("color-scheme: light"), content="true")
+  inspect(css.contains("color-scheme: dark"), content="false")
+  inspect(css.contains("--paper"), content="true")
 }
