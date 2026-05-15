@@ -1,29 +1,45 @@
 ---
 title: Tooling
 section: Ecosystem
-description: Build, test, and documentation commands for contributors.
+description: Official Pkl tools and the local static-site build workflow.
 order: 200
 ---
 
 # Tooling
 
-This page is repository maintenance material. The Learn path uses the official
-`pkl` CLI; `pkf` and `moon` are implementation tools for this MoonBit port, not
-Pkl installation requirements.
+This page separates Pkl tools from this site's authoring tools. Readers only
+need the official `pkl` CLI and editor support. Contributors to this site also
+need the static-site build commands.
 
-This repository keeps task orchestration in `Taskfile.pkl`.
+## Pkl Tools
+
+| Tool | Use |
+| --- | --- |
+| `pkl` CLI | evaluate, test, package, inspect, and run server mode |
+| Pkldoc | generate package documentation from public contracts |
+| VS Code extension | editor support for Visual Studio Code |
+| IntelliJ plugin | editor support for IntelliJ Platform IDEs |
+| Language Server | protocol layer for other editors |
+
+Use **CLI Reference**, **Editor Support**, and **Documentation Tools** for the
+reader-facing workflows.
+
+## Site Source
+
+The documentation source lives in Markdown under `docs/content`. The site is
+pre-rendered into static HTML under `docs/dist`.
 
 ```bash
-pkf run ci
-pkf run release-check
-pkf run docs
-pkf run docs-serve
+moon run docsgen/main --target js -- docs/content docs/dist
+moon run docsserve/main --target native -- docs/dist 4173
 ```
 
-## MoonBit
+The local server is only for previewing generated HTML. It is not a Pkl
+installation path.
 
-Use raw `moon` commands when working on the implementation itself or when the
-task runner is unavailable.
+## Contributor Checks
+
+Run the generator tests before changing site structure or Markdown components.
 
 ```bash
 moon fmt
@@ -32,42 +48,24 @@ moon test --target js
 moon info
 ```
 
-## pkspec
+In the standalone documentation repository, the package scripts wrap the same
+steps:
 
 ```bash
-pkspec exec -f specs/Test.pkl
-pkspec spec --check specs/Spec.pkl specs/Test.pkl
-```
-
-## Documentation
-
-The docs source lives in Markdown under `docs/content`. The static site is
-pre-rendered into `docs/dist` by `docsgen`, which uses `mizchi/markdown` for the
-Markdown-to-HTML step.
-
-```bash
-pkf run docs
-pkf run docs-check
-pkf run docs-serve
-```
-
-`docs-serve` is a native MoonBit file server built on `moonbitlang/async`.
-Use the raw command when pkfire is unavailable, or change the last argument when
-port `4173` is already in use:
-
-```bash
-moon run docsserve/main --target native -- docs/dist 4173
+pnpm check
+pnpm build
 ```
 
 ## Coverage Discipline
 
-When a pkspec slice changes user-facing behavior, update the docs in the same
-branch:
+When a page changes user-facing behavior, update the affected area:
 
 - Learn pages for workflow-level behavior
-- Reference pages for syntax, semantics, API, and stdlib shape
-- Implementation Status for compatibility boundaries
-- Compatibility for upstream fixture and roadmap changes
+- Reference pages for CLI, integration, syntax, object model, semantics, API,
+  and stdlib shape
+- Ecosystem pages for editor support, Pkldoc, package documentation, and source
+  alignment
+- Coverage Status for known documentation gaps
 
-This keeps documentation tied to executable contracts instead of drifting into a
-parallel narrative.
+This keeps documentation tied to actual reader jobs instead of growing into a
+flat pile of notes.

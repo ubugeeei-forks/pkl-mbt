@@ -1,49 +1,46 @@
 ---
 title: Contributor Workflow
 section: Ecosystem
-description: How to update parser, evaluator, typechecker, docs, specs, and generated output together.
+description: How to update Markdown, generated HTML, source links, and coverage notes together.
 order: 220
 ---
 
 # Contributor Workflow
 
-This project is easiest to keep correct when each change updates its contract,
-implementation, and documentation together.
+This site is easiest to keep good when each change updates prose, source links,
+generated HTML, and coverage notes together.
 
 ## Change Shape
 
-For a language feature, update in this order:
+For a documentation change, update in this order:
 
-1. Add or update a pkspec scenario.
-2. Add parser/evaluator/typechecker tests.
-3. Implement the smallest supported slice.
-4. Update docs for the Pkl model and current boundary.
-5. Regenerate generated outputs.
+1. Decide the reader job: learn, reference, language rule, or ecosystem surface.
+2. Check the official source when behavior or tool details can change.
+3. Add or update the Markdown page.
+4. Update Coverage Status if the change closes or reveals a gap.
+5. Regenerate `docs/dist`.
+6. Verify the local site in a browser.
 
-This keeps docs from becoming a wishlist detached from executable behavior.
+This keeps docs from becoming a wishlist detached from actual reader needs.
 
 ## Commands
 
-These commands are for contributors to this MoonBit implementation. They are not
-the Pkl language installation path.
+The static site generator is written in MoonBit. These commands are for site
+contributors, not for installing or using Pkl.
 
 ```bash
 moon fmt
 moon check --deny-warn --target js
 moon test --target js
-moon check --deny-warn --target native
-moon test --target native
 moon info
+moon run docsgen/main --target js -- docs/content docs/dist
 ```
 
-`pkf` wraps the repository task graph from `Taskfile.pkl`. It is convenient for
-this project, but it is not an official Pkl tool:
+In the standalone repository, use the wrapped commands:
 
 ```bash
-pkf run ci
-pkf run release-check
-pkf run docs
-pkf run docs-check
+pnpm check
+pnpm build
 ```
 
 ## Documentation Updates
@@ -51,9 +48,9 @@ pkf run docs-check
 When behavior changes, update at least one page in each affected area:
 
 - Learn page for the reader workflow
-- Reference page for exact syntax or semantics
-- Implementation Status for compatibility boundaries
-- Compatibility or Upstream Fixtures when the change is fixture-driven
+- Reference page for exact syntax, CLI usage, API surface, or semantics
+- Ecosystem page for editor support, Pkldoc, package docs, or source alignment
+- Coverage Status for known gaps and follow-up work
 
 ## Generated Docs
 
@@ -75,5 +72,5 @@ Keep commits reviewable:
 - no unrelated formatting churn
 - generated files committed with the source change that produced them
 
-The branch should tell a reviewer which contract changed and how the docs follow
-that change.
+The branch should tell a reviewer which reader job changed and how the generated
+site follows that change.

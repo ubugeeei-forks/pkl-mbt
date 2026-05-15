@@ -1,99 +1,112 @@
 ---
-title: API Reference
+title: Integration API
 section: Reference
-description: MoonBit entry points for working with Pkl source.
-order: 100
+description: Choose between the CLI, server mode, language bindings, code generation, and resource readers.
+order: 101
 ---
 
-# API Reference
+# Integration API
 
-The MoonBit package surface is intentionally small. It exists to parse,
-evaluate, typecheck, and render Pkl source for tests, CLI use, and future editor
-integrations.
+Pkl usually enters a system through one of five surfaces: the CLI, `pkl server`,
+host-language bindings, generated types, or external resource readers. This
+page is a routing guide for choosing the surface before reading the exhaustive
+official package or binding documentation.
 
-## Public Flow
+## Surface Matrix
 
-```text
-source -> parse_source -> typecheck_source -> eval_source -> render_value
-                      \-> AnalysisSession for source graphs and caching
+| Surface | Best For | Avoid When |
+| --- | --- | --- |
+| CLI | build scripts, CI checks, one-shot rendering, package publishing | the host process needs many repeated evaluations |
+| `pkl server` | editors, long-running tools, repeated evals with lower startup overhead | a shell command is simpler and startup cost is irrelevant |
+| Java / Kotlin | JVM services, Gradle builds, typed configuration loading | the runtime cannot carry a JVM dependency |
+| Swift | Apple-platform apps, Swift Package Manager projects | the configuration is only used at build time |
+| Go | services and command-line tools that want native Go values | dynamic output is enough and codegen adds maintenance cost |
+| Codegen | stable host-language contracts from Pkl classes | schemas are still changing every commit |
+| External readers | custom URI schemes, secrets, service discovery, generated data | ordinary file, env, or property reads are enough |
+
+## CLI as the Boundary
+
+Use the CLI when a process can treat Pkl as an external compiler for
+configuration.
+
+```bash
+pkl eval --format json --output-path build/service.json config.pkl
+pkl test tests/*.pkl
+pkl project package
 ```
 
-## Parsing
+The CLI boundary is easy to cache, easy to run in CI, and easy to debug because
+it uses the same commands a reader can reproduce locally.
 
-```moonbit
-let parsed = @pkl.parse_source("1 + 2")
-```
+## Server Mode
 
-`parse_source` returns diagnostics, a CST-backed root node, and a reduced
-semantic program model.
+`pkl server` keeps an evaluator process available for client tooling. It is the
+right abstraction when a program needs repeated evaluations, dependency graph
+reuse, or editor-style responsiveness.
 
-Important fields:
+Good candidates:
 
-| Field | Meaning |
+- editor integrations that evaluate snippets or resolve imports repeatedly
+- build tools that evaluate many related modules
+- language services that need diagnostics without starting a new process each
+  time
+
+## Language Bindings
+
+Use a binding when the host program owns evaluation and wants Pkl values inside
+the process.
+
+| Binding | Typical Shape |
 | --- | --- |
-| `root` | CST root from `mizchi/cst` |
-| `program` | reduced semantic model used by later phases |
-| `diagnostics` | parse diagnostics |
-| `unsupported_syntax` | accepted-but-not-semantic source spans |
+| Java | evaluator manager, module sources, generated or dynamic values |
+| Kotlin | Kotlin-friendly APIs over the JVM evaluator |
+| Swift | Swift Package Manager integration and generated Swift models |
+| Go | generated Go types and runtime evaluation helpers |
 
-## Evaluation
+Bindings should still preserve the same discipline as CLI usage: keep module
+paths explicit, decide resource access up front, and treat evaluation failures
+as configuration errors rather than ordinary missing defaults.
 
-```moonbit
-let value = @pkl.eval_source("name = \"hawk\"")
+## Codegen
+
+Codegen turns Pkl classes into host-language types. Prefer it when:
+
+- the Pkl module is a stable contract consumed by application code
+- refactors should fail at compile time in the host language
+- generated documentation and host types need to stay aligned
+
+Avoid codegen while the shape is exploratory. In that phase, render JSON or YAML
+from the CLI and stabilize the Pkl classes first.
+
+## External Resource Readers
+
+External readers let tools provide custom resource schemes to `read`, `read?`,
+and `read*`.
+
+```pkl
+secrets = read("vault:/services/api")
 ```
 
-`eval_source` evaluates the implemented subset and returns either `EvalOk` or
-`EvalError`.
+Use them for organization-specific sources such as secret stores, inventory
+systems, or generated catalogs. Keep the URI scheme narrow and document the
+allowlist required to use it.
 
-Use `AnalysisSession::eval_path` instead when imports matter.
+## Choosing a Surface
 
-## Typechecking
-
-```moonbit
-let result = @pkl.typecheck_source("name: String = \"hawk\"")
-```
-
-`typecheck_source` validates primitive annotations, selected constrained
-annotations, object members, calls, classes, and imports for the current slice.
-
-`render_type` is used by the CLI to print a successful typecheck result.
-
-## Analysis Session
-
-```moonbit
-let session = @pkl.AnalysisSession::new()
-session.set_source("main.pkl", "import \"base.pkl\" as base\nbase.name")
-```
-
-`AnalysisSession` is the boundary for source graphs, import resolution, cached
-typechecking, and cached evaluation.
-
-Key methods:
-
-| Method | Use |
+| Need | Start With |
 | --- | --- |
-| `set_source(path, source)` | provide or replace a source file |
-| `typecheck_path(path)` | typecheck a file with its source graph |
-| `eval_path(path)` | evaluate a file with its source graph |
-| `reset_stats()` | reset cache counters |
-| `stats()` | inspect parse/typecheck/eval counts |
+| "Render config during a deploy" | CLI |
+| "Validate package tests in CI" | CLI |
+| "Evaluate many modules from one tool" | `pkl server` |
+| "Load config inside a JVM service" | Java or Kotlin binding |
+| "Use typed config in an iOS app" | Swift binding |
+| "Use typed config in a Go service" | Go binding and Codegen |
+| "Read from a custom source" | External resource reader |
 
-## Renderers
+## Related Pages
 
-`render_value` currently emits PCF-style output for primitives, nested objects,
-listings, and mappings. JSON, YAML, plist, and properties renderers are tracked
-as future compatibility work.
-
-## CLI Surface
-
-The native command currently exposes:
-
-| Command | Use |
-| --- | --- |
-| `parse` | parse a single file |
-| `parse-many` | parse many files for compatibility suites |
-| `check` | typecheck a file and imports |
-| `eval` | evaluate a file and print PCF |
-
-The CLI delegates imports to `AnalysisSession`; it is not a separate semantic
-implementation.
+- **CLI Reference** covers concrete commands and options.
+- **Projects Reference** covers packages, dependencies, and publishing shape.
+- **Resources Reference** covers `read`, `read?`, `read*`, URI schemes, and
+  allowlists.
+- **Documentation Tools** covers Pkldoc and package documentation.

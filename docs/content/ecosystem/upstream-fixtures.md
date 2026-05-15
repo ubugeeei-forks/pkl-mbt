@@ -1,67 +1,57 @@
 ---
-title: Upstream Fixtures
+title: Source Alignment
 section: Ecosystem
-description: How Apple Pkl fixtures are used, what parse-only means, and how gold output should guide compatibility.
+description: How this site uses official docs, examples, package docs, release notes, and fixtures.
 order: 205
 ---
 
-# Upstream Fixtures
+# Source Alignment
 
-The repository vendors Apple Pkl as a submodule and uses selected fixture slices
-to keep compatibility honest.
+This site should be opinionated about structure while staying humble about
+truth. Apple Pkl, the official CLI, official package docs, and release notes are
+the upstream sources. This site reorganizes and explains them.
 
-## Fixture Roots
+## Source Types
 
-| Path | Meaning |
+| Source | Use |
 | --- | --- |
-| `third_party/apple-pkl/docs` | Upstream documentation and examples |
-| `third_party/apple-pkl/stdlib` | Upstream standard library modules |
-| `third_party/apple-pkl/pkl-core/src/test/files/LanguageSnippetTests/input` | source snippets |
-| `third_party/apple-pkl/pkl-core/src/test/files/LanguageSnippetTests/output` | expected output and errors |
+| Official language reference | exact language behavior and terminology |
+| Official CLI docs | command names, flags, output behavior, and install paths |
+| Official tools docs | editor, Language Server, Pkldoc, and build integrations |
+| Package docs | exhaustive signatures for stdlib and bindings |
+| Release notes | behavior changes across versions |
+| Examples and fixtures | runnable confirmation that prose matches behavior |
 
-## Parse Suite
+## How to Write From Sources
 
-```bash
-./scripts/upstream-parse-suite.sh
-```
-
-The parse suite answers one question: can the parser accept this source and
-preserve enough structure to move on?
-
-It does not claim that the evaluator, typechecker, stdlib, or renderer supports
-the fixture.
-
-## Smoke Suite
-
-```bash
-./scripts/upstream-smoke.sh
-```
-
-Smoke fixtures are stronger. They exercise selected upstream examples through
-the native CLI and compare expected behavior for implemented slices.
-
-## Gold Output
-
-Gold files under upstream `output` are useful for renderer work. PCF output in
-this port should match Apple Pkl byte-for-byte for fixtures that are declared
-compatible.
-
-When a gold diff appears, classify it:
-
-- evaluator produced the wrong value
-- renderer formatted the right value incorrectly
-- stdlib behavior is missing
-- fixture uses an unsupported language feature
-
-## Writing Docs from Fixtures
-
-Do not copy upstream documentation structure. Use fixtures to decide what must
-be explained, then write the local docs around this site's reader jobs:
+Do not copy upstream page structure. Use sources to decide what must be true,
+then write around this site's reader jobs:
 
 - Learn: how to use the feature
-- Reference: exact syntax or semantic rule
-- Status: whether the port supports it
-- Compatibility: how it maps to Apple Pkl
+- Reference: exact syntax, command, or semantic rule
+- Ecosystem: how the feature fits tooling, docs, editors, or integrations
+- Coverage Status: what this site still has not explained well
 
-This keeps the site from inheriting the upstream information architecture while
-still respecting upstream behavior.
+## Examples and Fixtures
+
+Examples should either run with the current CLI or clearly say that they are
+conceptual. Prefer short examples that isolate one idea.
+
+```bash
+pkl eval config.pkl
+pkl test tests/*.pkl
+```
+
+When behavior is subtle, keep a fixture or test near the docs source so future
+edits do not silently change the lesson.
+
+## Linking Policy
+
+Link to official sources when:
+
+- command flags or installation details can change
+- package signatures are exhaustive
+- language behavior depends on a precise version
+- an editor or binding has its own release cadence
+
+Keep the local prose focused on orientation, tradeoffs, and learning order.

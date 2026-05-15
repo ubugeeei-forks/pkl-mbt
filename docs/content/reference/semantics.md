@@ -7,8 +7,9 @@ order: 115
 
 # Semantics Reference
 
-This page describes how the current MoonBit implementation interprets Pkl source.
-It is written as a contract map, not as a tutorial.
+This page describes the evaluation and checking model readers need when Pkl
+modules become reusable contracts. It is written as a contract map, not as a
+tutorial.
 
 ## Module Evaluation
 
@@ -16,38 +17,33 @@ A module evaluates to an object value made from exported top-level properties.
 Module-level `local` bindings participate in expressions but do not render as
 members.
 
-Forward references between module properties are supported for the implemented
-subset.
+Forward references between module properties are resolved through member lookup
+rather than by file order alone.
 
 ## Imports
 
-Import declarations and `import("...")` expressions resolve through the
-`AnalysisSession` source graph. Relative paths are resolved from the importing
-path; `pkl:` URIs are handled by the built-in resolver.
+Import declarations and `import("...")` expressions resolve through the source
+graph. Relative paths are resolved from the importing path; `pkl:` URIs refer to
+standard modules.
 
 Cycles and missing sources produce diagnostics instead of silently falling back.
 
 ## Objects
 
-Object values store named members. Member lookup works for module objects,
-explicit object literals, typed objects, and object amendments in the supported
-slice.
+Object values store properties, elements, and entries. Member lookup works for
+module objects, explicit object literals, typed objects, and object amendments.
 
 Amendments start from a base object and merge override members.
 
 ## Classes
 
-Class declarations create object contracts. The implementation supports:
+Class declarations create object contracts. Important semantic pieces are:
 
-- class properties
-- property defaults
+- class properties and defaults
 - typed object expressions
-- inheritance for the implemented subset
+- inheritance and extension points
 - method declarations and calls
 - method parameter and return annotations
-
-Generic classes, deeper external class behavior, and broader standard-library
-type integration are still roadmap items.
 
 ## Callables
 
@@ -55,12 +51,12 @@ Function declarations and lambda expressions evaluate with argument bindings.
 Callable values preserve lexical captures for scalar, object, and callable
 bindings.
 
-Parameter annotations and return annotations are checked at call boundaries for
-the implemented primitive, union, alias, and numeric constraint subset.
+Parameter annotations and return annotations are checked at call boundaries.
 
 ## Typechecking
 
-The typechecker covers:
+Typechecking connects annotations to values. The most common reader-facing
+checks are:
 
 - primitive annotations
 - nullable annotations
@@ -71,24 +67,16 @@ The typechecker covers:
 - class property contracts
 - callable parameter and return contracts
 - imported class metadata
-- selected constrained annotations
-
-The parser can accept syntax that the typechecker reduces or rejects later.
+- constrained annotations
 
 ## Constraints
 
-Numeric constrained annotations are enforced during typechecking and evaluation
-for supported value, object member, class property, callable parameter, and
-callable return paths.
-
-String, Float, Regex, and collection-element constraint propagation are planned
-but not complete.
+Constrained annotations should be treated as part of the public contract. Use
+them where a bad value should fail before generated output reaches another
+system.
 
 ## Rendering
 
-`render_value` emits PCF for the current runtime value graph. It treats a
-top-level object as a module and renders nested objects as Pkl blocks.
-
-Output formats other than PCF should not be documented as available until their
-roadmap slices land.
-
+Rendering turns the evaluated module value into an output format. Use
+**Output Formats** for PCF, JSON, YAML, plist, properties, and multiple-file
+output behavior.

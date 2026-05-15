@@ -1,62 +1,55 @@
 ---
 title: Compatibility
 section: Ecosystem
-description: How this documentation relates to Apple Pkl, upstream fixtures, pkspec, and roadmap slices.
+description: How this unofficial documentation relates to Apple Pkl, official tools, package docs, and release changes.
 order: 210
 ---
 
 # Compatibility
 
-This site is an unofficial Pkl language reference for the MoonBit port. It
-should be honest about the compatibility boundary: Pkl is the subject, but this
-repository is not a drop-in Apple Pkl replacement yet.
+This site is an unofficial Pkl language reference. It should be useful because
+it reorganizes the learning path, not because it pretends to replace Apple's
+official documentation or implementation.
 
 ## Sources of Truth
 
 | Source | Role |
 | --- | --- |
-| `specs/Spec.pkl` | Approved executable scenarios |
-| `specs/Test.pkl` | Commands that verify approved scenarios |
-| `specs/Roadmap.pkl` | Draft compatibility slices |
-| `SPEC.md` | Rendered pkspec summary |
-| `third_party/apple-pkl` | Upstream docs, stdlib, parser fixtures, and smoke fixtures |
+| Official Pkl docs | language behavior, CLI behavior, package docs, and tool manuals |
+| Pkl CLI | executable behavior for evaluation, tests, packages, resources, and output |
+| Official tools | editor support, language server behavior, Pkldoc, and build integrations |
+| Release notes | version changes and migration details |
+| Package documentation | exhaustive signatures for public modules and bindings |
 
-## Compatibility Checks
+## Site Role
 
-The repository uses selected Apple Pkl fixtures in two ways:
+This site should do four things well:
 
-- smoke evaluation for implemented fixtures
-- parse-only coverage across the upstream parser snippet corpus
+- give readers a linear learning path
+- provide compact reference pages that are easier to scan than upstream pages
+- keep CLI, API, language, editor, and documentation surfaces close together
+- point back to official sources when exact behavior or version details matter
 
-```bash
-./scripts/upstream-smoke.sh
-./scripts/upstream-parse-suite.sh
-```
+## Compatibility Labels
 
-The parser is intentionally ahead of evaluator and typechecker support, so a
-fixture parsing successfully does not imply it evaluates successfully.
+Pages should make the boundary clear:
 
-## Implementation Estimates
+- **Pkl model**: the language behavior readers should learn.
+- **Official source**: where the behavior is specified, documented, or executed.
+- **Editorial note**: why this site groups or explains the material differently.
 
-Use the estimates in the README as directional guidance, not as formal coverage
-numbers:
+Avoid presenting commentary as specification. If a page compresses behavior,
+include a link to the relevant official source.
 
-| Area | Current Direction |
-| --- | --- |
-| Parser | broad parse-only compatibility with tolerant placeholders |
-| Interpreter | useful language core, incomplete stdlib/generator/output coverage |
-| Typechecker | strong primitive/class/callable/constraint slice, incomplete generics and non-numeric constraints |
-| Stdlib & rendering | largest gap after PCF |
+## Version Discipline
 
-## Documentation Rule
+When Pkl releases change CLI flags, package behavior, stdlib members, or tool
+support, this site should update the affected page and note the version when the
+difference matters.
 
-Each page should distinguish:
+## What Not to Do
 
-- **Pkl model**: what the language concept means
-- **Current support**: what this MoonBit implementation can parse, check, eval,
-  or render today
-- **Roadmap**: what is tracked but not yet usable
-
-That split is the main reason this site should be easier to navigate than the
-official docs for readers working inside this fork.
-
+- Do not mirror the official information architecture.
+- Do not send beginners away for basic setup that belongs in Getting Started.
+- Do not turn implementation notes into the main language narrative.
+- Do not copy generated package documentation when a focused link is clearer.

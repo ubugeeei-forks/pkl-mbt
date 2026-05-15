@@ -3,105 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Upstream Fixtures - Pkl</title>
-  <meta name="description" content="How Apple Pkl fixtures are used, what parse-only means, and how gold output should guide compatibility.">
+  <title>Source Alignment - Pkl</title>
+  <meta name="description" content="How this site uses official docs, examples, package docs, release notes, and fixtures.">
   <link rel="icon" type="image/svg+xml" href="../assets/pkl-icon.svg">
   <link rel="stylesheet" href="../assets/site-20260515.css">
 </head>
 <body data-section="Ecosystem">
   <header class="topbar">
     <a class="brand" href="../index.html" aria-label="Pkl home"><img class="brand-logo" src="../assets/pkl-icon.svg" alt=""><span>Pkl</span><strong>Unofficial</strong></a>
-    <nav class="topnav" aria-label="Primary"><a href="../learn/">Getting Started</a><a href="../reference/api.html">API Reference</a><a href="../reference/language.html">Language Spec</a></nav>
+    <nav class="topnav" aria-label="Primary"><a href="../learn/">Getting Started</a><a href="../reference/api.html">Integration API</a><a href="../reference/language.html">Language Spec</a></nav>
     <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
     <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
   </header>
   <div id="site-shell" class="site-shell">
-    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span></a><a class="nav-link" href="../learn/values-and-literals.html"><span>Values and Literals</span></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span></a><a class="nav-link" href="../learn/authoring-templates.html"><span>Authoring Templates</span></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span></a><a class="nav-link" href="../learn/functions-and-control-flow.html"><span>Functions and Control Flow</span></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span></a><a class="nav-link" href="../learn/classes-and-methods.html"><span>Classes and Methods</span></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span></a><a class="nav-link" href="../learn/constraints-in-practice.html"><span>Constraints in Practice</span></a><a class="nav-link" href="../learn/resources-and-readers.html"><span>Resources and Readers</span></a><a class="nav-link" href="../learn/projects-and-packages.html"><span>Projects and Packages</span></a><a class="nav-link" href="../learn/advanced-language-features.html"><span>Advanced Language Features</span></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span></a><a class="nav-link" href="../learn/debugging-diagnostics.html"><span>Debugging and Diagnostics</span></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/api.html"><span>API Reference</span></a><a class="nav-link" href="../reference/values.html"><span>Values Reference</span></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span></a><a class="nav-link" href="../reference/operators.html"><span>Operators Reference</span></a><a class="nav-link" href="../reference/collections.html"><span>Collections Reference</span></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span></a><a class="nav-link" href="../reference/module-system.html"><span>Module System Reference</span></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span></a><a class="nav-link" href="../reference/resources.html"><span>Resources Reference</span></a><a class="nav-link" href="../reference/projects.html"><span>Projects Reference</span></a><a class="nav-link" href="../reference/diagnostics.html"><span>Diagnostics Reference</span></a><a class="nav-link" href="../reference/advanced.html"><span>Advanced Reference</span></a><a class="nav-link" href="../reference/status.html"><span>Coverage Status</span></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span></a><a class="nav-link" href="../reference/output-formats.html"><span>Output Formats</span></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span></a><a class="nav-link is-active" href="../ecosystem/upstream-fixtures.html"><span>Upstream Fixtures</span></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span></a><a class="nav-link" href="../ecosystem/contributor-workflow.html"><span>Contributor Workflow</span></a></div></aside>
+    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link" href="../index.html"><span>Pkl</span></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="../learn/"><span>Getting Started</span></a><a class="nav-link" href="../learn/core-concepts.html"><span>Core Concepts</span></a><a class="nav-link" href="../learn/values-and-literals.html"><span>Values and Literals</span></a><a class="nav-link" href="../learn/modules.html"><span>Modules and Imports</span></a><a class="nav-link" href="../learn/authoring-templates.html"><span>Authoring Templates</span></a><a class="nav-link" href="../learn/objects-and-collections.html"><span>Objects and Collections</span></a><a class="nav-link" href="../learn/functions-and-control-flow.html"><span>Functions and Control Flow</span></a><a class="nav-link" href="../learn/types-and-constraints.html"><span>Types and Constraints</span></a><a class="nav-link" href="../learn/classes-and-methods.html"><span>Classes and Methods</span></a><a class="nav-link" href="../learn/imports-and-modules.html"><span>Import Patterns</span></a><a class="nav-link" href="../learn/constraints-in-practice.html"><span>Constraints in Practice</span></a><a class="nav-link" href="../learn/resources-and-readers.html"><span>Resources and Readers</span></a><a class="nav-link" href="../learn/projects-and-packages.html"><span>Projects and Packages</span></a><a class="nav-link" href="../learn/advanced-language-features.html"><span>Advanced Language Features</span></a><a class="nav-link" href="../learn/evaluation-and-output.html"><span>Evaluation and Output</span></a><a class="nav-link" href="../learn/debugging-diagnostics.html"><span>Debugging and Diagnostics</span></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="../reference/cli.html"><span>CLI Reference</span></a><a class="nav-link" href="../reference/api.html"><span>Integration API</span></a><a class="nav-link" href="../reference/integration.html"><span>Integration Patterns</span></a><a class="nav-link" href="../reference/object-model.html"><span>Object Model</span></a><a class="nav-link" href="../reference/values.html"><span>Values Reference</span></a><a class="nav-link" href="../reference/syntax.html"><span>Syntax Reference</span></a><a class="nav-link" href="../reference/operators.html"><span>Operators Reference</span></a><a class="nav-link" href="../reference/collections.html"><span>Collections Reference</span></a><a class="nav-link" href="../reference/annotations-and-modifiers.html"><span>Annotations and Modifiers</span></a><a class="nav-link" href="../reference/language.html"><span>Language Spec</span></a><a class="nav-link" href="../reference/module-system.html"><span>Module System Reference</span></a><a class="nav-link" href="../reference/semantics.html"><span>Semantics Reference</span></a><a class="nav-link" href="../reference/resources.html"><span>Resources Reference</span></a><a class="nav-link" href="../reference/projects.html"><span>Projects Reference</span></a><a class="nav-link" href="../reference/diagnostics.html"><span>Diagnostics Reference</span></a><a class="nav-link" href="../reference/advanced.html"><span>Advanced Reference</span></a><a class="nav-link" href="../reference/status.html"><span>Coverage Status</span></a><a class="nav-link" href="../reference/stdlib.html"><span>Standard Library</span></a><a class="nav-link" href="../reference/output-formats.html"><span>Output Formats</span></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="../ecosystem/tooling.html"><span>Tooling</span></a><a class="nav-link is-active" href="../ecosystem/upstream-fixtures.html"><span>Source Alignment</span></a><a class="nav-link" href="../ecosystem/compatibility.html"><span>Compatibility</span></a><a class="nav-link" href="../ecosystem/editor-support.html"><span>Editor Support</span></a><a class="nav-link" href="../ecosystem/documentation-tools.html"><span>Documentation Tools</span></a><a class="nav-link" href="../ecosystem/contributor-workflow.html"><span>Contributor Workflow</span></a></div></aside>
     <main class="content">
       <article class="doc">
         <header class="doc-header">
           <p class="section-label">Ecosystem</p>
-          <h1>Upstream Fixtures</h1>
-          <p>How Apple Pkl fixtures are used, what parse-only means, and how gold output should guide compatibility.</p>
+          <h1>Source Alignment</h1>
+          <p>How this site uses official docs, examples, package docs, release notes, and fixtures.</p>
         </header>
-        <div class="markdown-body"><h1>Upstream Fixtures</h1>
-<p>The repository vendors Apple Pkl as a submodule and uses selected fixture slices
-to keep compatibility honest.</p>
-<h2>Fixture Roots</h2>
+        <div class="markdown-body"><h1>Source Alignment</h1>
+<p>This site should be opinionated about structure while staying humble about
+truth. Apple Pkl, the official CLI, official package docs, and release notes are
+the upstream sources. This site reorganizes and explains them.</p>
+<h2>Source Types</h2>
 <table>
 <thead>
 <tr>
-<th>Path</th>
-<th>Meaning</th>
+<th>Source</th>
+<th>Use</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>third_party/apple-pkl/docs</code></td>
-<td>Upstream documentation and examples</td>
+<td>Official language reference</td>
+<td>exact language behavior and terminology</td>
 </tr>
 <tr>
-<td><code>third_party/apple-pkl/stdlib</code></td>
-<td>Upstream standard library modules</td>
+<td>Official CLI docs</td>
+<td>command names, flags, output behavior, and install paths</td>
 </tr>
 <tr>
-<td><code>third_party/apple-pkl/pkl-core/src/test/files/LanguageSnippetTests/input</code></td>
-<td>source snippets</td>
+<td>Official tools docs</td>
+<td>editor, Language Server, Pkldoc, and build integrations</td>
 </tr>
 <tr>
-<td><code>third_party/apple-pkl/pkl-core/src/test/files/LanguageSnippetTests/output</code></td>
-<td>expected output and errors</td>
+<td>Package docs</td>
+<td>exhaustive signatures for stdlib and bindings</td>
+</tr>
+<tr>
+<td>Release notes</td>
+<td>behavior changes across versions</td>
+</tr>
+<tr>
+<td>Examples and fixtures</td>
+<td>runnable confirmation that prose matches behavior</td>
 </tr>
 </tbody>
 </table>
-<h2>Parse Suite</h2>
-<div class="code-block" data-language="bash"><div class="code-block-toolbar"><span class="code-language">bash</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">./scripts/upstream-parse-suite.sh</span></span></code></pre></div>
-<p>The parse suite answers one question: can the parser accept this source and
-preserve enough structure to move on?</p>
-<p>It does not claim that the evaluator, typechecker, stdlib, or renderer supports
-the fixture.</p>
-<h2>Smoke Suite</h2>
-<div class="code-block" data-language="bash"><div class="code-block-toolbar"><span class="code-language">bash</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">./scripts/upstream-smoke.sh</span></span></code></pre></div>
-<p>Smoke fixtures are stronger. They exercise selected upstream examples through
-the native CLI and compare expected behavior for implemented slices.</p>
-<h2>Gold Output</h2>
-<p>Gold files under upstream <code>output</code> are useful for renderer work. PCF output in
-this port should match Apple Pkl byte-for-byte for fixtures that are declared
-compatible.</p>
-<p>When a gold diff appears, classify it:</p>
-<ul>
-<li>
-<p>evaluator produced the wrong value</p>
-</li>
-<li>
-<p>renderer formatted the right value incorrectly</p>
-</li>
-<li>
-<p>stdlib behavior is missing</p>
-</li>
-<li>
-<p>fixture uses an unsupported language feature</p>
-</li>
-</ul>
-<h2>Writing Docs from Fixtures</h2>
-<p>Do not copy upstream documentation structure. Use fixtures to decide what must
-be explained, then write the local docs around this site's reader jobs:</p>
+<h2>How to Write From Sources</h2>
+<p>Do not copy upstream page structure. Use sources to decide what must be true,
+then write around this site's reader jobs:</p>
 <ul>
 <li>
 <p>Learn: how to use the feature</p>
 </li>
 <li>
-<p>Reference: exact syntax or semantic rule</p>
+<p>Reference: exact syntax, command, or semantic rule</p>
 </li>
 <li>
-<p>Status: whether the port supports it</p>
+<p>Ecosystem: how the feature fits tooling, docs, editors, or integrations</p>
 </li>
 <li>
-<p>Compatibility: how it maps to Apple Pkl</p>
+<p>Coverage Status: what this site still has not explained well</p>
 </li>
 </ul>
-<p>This keeps the site from inheriting the upstream information architecture while
-still respecting upstream behavior.</p>
+<h2>Examples and Fixtures</h2>
+<p>Examples should either run with the current CLI or clearly say that they are
+conceptual. Prefer short examples that isolate one idea.</p>
+<div class="code-block" data-language="bash"><div class="code-block-toolbar"><span class="code-language">bash</span><button class="copy-code-button" type="button" aria-label="Copy code">Copy</button></div><pre class="highlight github-dark" style="background-color: #0d1117; color: #c9d1d9"><code><span class="line"><span style="color: #d2a8ff">pkl</span><span style="color: #c9d1d9"> </span><span style="color: #ff7b72">eval</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">config.pkl</span></span><span class="line"><span style="color: #d2a8ff">pkl</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">test</span><span style="color: #c9d1d9"> </span><span style="color: #c9d1d9">tests/</span><span style="color: #ff7b72">*</span><span style="color: #c9d1d9">.pkl</span></span></code></pre></div>
+<p>When behavior is subtle, keep a fixture or test near the docs source so future
+edits do not silently change the lesson.</p>
+<h2>Linking Policy</h2>
+<p>Link to official sources when:</p>
+<ul>
+<li>
+<p>command flags or installation details can change</p>
+</li>
+<li>
+<p>package signatures are exhaustive</p>
+</li>
+<li>
+<p>language behavior depends on a precise version</p>
+</li>
+<li>
+<p>an editor or binding has its own release cadence</p>
+</li>
+</ul>
+<p>Keep the local prose focused on orientation, tradeoffs, and learning order.</p>
 </div>
         <nav class="page-nav" aria-label="Page navigation"><a class="page-nav-link is-prev" rel="prev" href="../ecosystem/tooling.html"><span>Previous</span><strong>Tooling</strong></a><a class="page-nav-link is-next" rel="next" href="../ecosystem/compatibility.html"><span>Next</span><strong>Compatibility</strong></a></nav>
       </article>
