@@ -8,40 +8,46 @@
   <link rel="icon" type="image/svg+xml" href="assets/pkl-icon.svg">
   <link rel="stylesheet" href="assets/site.css">
 </head>
-<body data-section="Overview">
-  <header class="topbar">
-    <a class="brand" href="index.html" aria-label="pkl-mbt home"><img class="brand-logo" src="assets/pkl-icon.svg" alt=""><span>pkl-mbt</span><strong>Unofficial</strong></a>
-    <nav class="topnav" aria-label="Primary"><a href="learn/">Getting Started</a><a href="reference/api.html">API Reference</a><a href="reference/language.html">Language Spec</a></nav>
-    <label class="search-box"><span>Search docs</span><input type="search" placeholder="Search docs" aria-label="Search docs"></label>
-    <button class="menu-button" type="button" aria-controls="site-shell" aria-expanded="false"><span></span><span></span></button>
-  </header>
-  <div id="site-shell" class="site-shell">
-    <aside class="sidebar" aria-label="Documentation navigation"><div class="nav-section"><p class="nav-section-title">Overview</p><a class="nav-link is-active" href="index.html"><span>pkl-mbt</span><small>Unofficial documentation for the MoonBit port of Pkl.</small></a></div><div class="nav-section"><p class="nav-section-title">Learn</p><a class="nav-link" href="learn/"><span>Getting Started</span><small>A guided route from first module to confident edits.</small></a><a class="nav-link" href="learn/core-concepts.html"><span>Core Concepts</span><small>The smallest useful model of Pkl in this port.</small></a></div><div class="nav-section"><p class="nav-section-title">Reference</p><a class="nav-link" href="reference/api.html"><span>API Reference</span><small>The public MoonBit entry points exposed by pkl-mbt.</small></a><a class="nav-link" href="reference/language.html"><span>Language Spec</span><small>Syntax and semantic rules separated from implementation notes.</small></a><a class="nav-link" href="reference/status.html"><span>Implementation Status</span><small>What works today and where compatibility is still thin.</small></a></div><div class="nav-section"><p class="nav-section-title">Ecosystem</p><a class="nav-link" href="ecosystem/tooling.html"><span>Tooling</span><small>Build, test, and documentation commands for contributors.</small></a></div></aside>
-    <main class="content">
-<section class="cover-sheet" aria-labelledby="cover-title">
-  <div class="cover-copy">
-    <p class="eyebrow">Unofficial MoonBit port</p>
-    <h1 id="cover-title">pkl-mbt</h1>
-    <p>A documentation sourcebook for the MoonBit implementation of Pkl. Learn the working subset, read the package API, and keep compatibility notes separate from Apple's official docs.</p>
-  </div>
-  <div class="cover-mark" aria-hidden="true">
-    <img src="assets/pkl-icon.svg" alt="">
-    <span>MoonBit port</span>
-  </div>
+<body class="home-page" data-section="Overview">
+  <main class="home-stage">
+    <section class="brand-system" aria-labelledby="home-title">
+      <div class="brand-copy">
+        <a class="home-brand" href="index.html" aria-label="pkl-mbt home"><img src="assets/pkl-icon.svg" alt=""><span>pkl-mbt</span><strong>Unofficial</strong></a>
+        <p class="home-kicker">MoonBit port / documentation sourcebook</p>
+        <h1 id="home-title">pkl-mbt</h1>
+        <p class="home-lede">Learn the implemented Pkl subset, read the MoonBit package API, and track compatibility without blending this fork into Apple's official docs.</p>
+      </div>
+      <svg class="brand-sigil" viewBox="0 0 420 420" role="img" aria-label="pkl-mbt parser analysis renderer brand mark">
+  <g class="sigil-orbit" transform-origin="210 210">
+    <circle cx="210" cy="210" r="142"></circle>
+    <path d="M210 68v-42M210 394v-42M68 210H26M394 210h-42"></path>
+    <animateTransform attributeName="transform" type="rotate" from="0 210 210" to="360 210 210" dur="28s" repeatCount="indefinite"></animateTransform>
+  </g>
+  <g class="sigil-flow">
+    <path d="M105 210h72"></path>
+    <path d="M243 210h72"></path>
+    <path d="M210 105v72"></path>
+    <path d="M210 243v72"></path>
+  </g>
+  <image href="assets/pkl-icon.svg" x="164" y="164" width="92" height="92"></image>
+  <text x="210" y="48" text-anchor="middle">parser</text>
+  <text x="210" y="382" text-anchor="middle">renderer</text>
+  <text x="54" y="216" text-anchor="middle">cst</text>
+  <text x="366" y="216" text-anchor="middle">api</text>
+</svg>
+    </section>
+    <nav class="home-index" aria-label="Primary"><a href="learn/">Getting Started</a><a href="reference/api.html">API Reference</a><a href="reference/language.html">Language Spec</a></nav>
+    <section class="track-grid" aria-label="Documentation paths">
+  <a class="track" href="learn/index.html"><span>Learn</span><strong>Build the first mental model.</strong><small>Values, objects, modules, imports, constraints, and rendering.</small></a>
+  <a class="track" href="reference/api.html"><span>API</span><strong>Find the MoonBit entry points.</strong><small>Parser, evaluator, typechecker, analysis session, and renderer surface.</small></a>
+  <a class="track" href="reference/language.html"><span>Spec</span><strong>Separate language rules from roadmap status.</strong><small>Syntax, semantics, compatibility notes, and pkspec contract sources.</small></a>
 </section>
-<nav class="path-index" aria-label="Documentation paths">
-  <a href="learn/index.html"><span>Learn</span><strong>Start from the implemented language slice.</strong><small>Values, objects, modules, imports, constraints, and rendering.</small></a>
-  <a href="reference/api.html"><span>API</span><strong>Find the public MoonBit entry points.</strong><small>Parser, evaluator, typechecker, analysis session, and renderer surface.</small></a>
-  <a href="reference/language.html"><span>Spec</span><strong>Read language rules apart from roadmap status.</strong><small>Syntax, semantics, compatibility notes, and pkspec contract sources.</small></a>
-</nav>
-<div class="spec-line" aria-label="Implementation stack">
-  <span>Parser: mizchi/cst</span>
-  <span>Analysis cache: mizchi/ripple</span>
-  <span>Docs: Markdown</span>
-</div>
-      <article class="doc home-doc">
-
-        <div class="markdown-body"><h1>pkl-mbt</h1>
+    <div class="home-meta" aria-label="Implementation stack">
+      <span>parser: mizchi/cst</span>
+      <span>analysis cache: mizchi/ripple</span>
+      <span>source: Markdown</span>
+    </div>
+    <article class="home-notes markdown-body"><h1>pkl-mbt</h1>
 <blockquote>
 <p>This is an unofficial documentation site for the MoonBit port. It is not the
 official Apple Pkl documentation.</p>
@@ -68,10 +74,8 @@ contract that can be checked against implementation slices.</p>
 typechecker for Apple's Pkl language. The documentation mirrors that reality:
 it teaches the working subset first and marks compatibility gaps instead of
 pretending the implementation is already complete.</p>
-</div>
-      </article>
-    </main>
-  </div>
+</article>
+  </main>
   <script src="assets/site.js"></script>
 </body>
 </html>

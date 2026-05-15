@@ -249,32 +249,81 @@ fn top_links(current : DocPage, pages : Array[DocPage]) -> String {
 }
 
 ///|
-fn home_cover_html(current : DocPage) -> String {
-  if current.slug != "index" {
-    return ""
-  }
+fn home_tracks_html() -> String {
   (
-    #|<section class="cover-sheet" aria-labelledby="cover-title">
-    #|  <div class="cover-copy">
-    #|    <p class="eyebrow">Unofficial MoonBit port</p>
-    #|    <h1 id="cover-title">pkl-mbt</h1>
-    #|    <p>A documentation sourcebook for the MoonBit implementation of Pkl. Learn the working subset, read the package API, and keep compatibility notes separate from Apple's official docs.</p>
-    #|  </div>
-    #|  <div class="cover-mark" aria-hidden="true">
-    #|    <img src="assets/pkl-icon.svg" alt="">
-    #|    <span>MoonBit port</span>
-    #|  </div>
+    #|<section class="track-grid" aria-label="Documentation paths">
+    #|  <a class="track" href="learn/index.html"><span>Learn</span><strong>Build the first mental model.</strong><small>Values, objects, modules, imports, constraints, and rendering.</small></a>
+    #|  <a class="track" href="reference/api.html"><span>API</span><strong>Find the MoonBit entry points.</strong><small>Parser, evaluator, typechecker, analysis session, and renderer surface.</small></a>
+    #|  <a class="track" href="reference/language.html"><span>Spec</span><strong>Separate language rules from roadmap status.</strong><small>Syntax, semantics, compatibility notes, and pkspec contract sources.</small></a>
     #|</section>
-    #|<nav class="path-index" aria-label="Documentation paths">
-    #|  <a href="learn/index.html"><span>Learn</span><strong>Start from the implemented language slice.</strong><small>Values, objects, modules, imports, constraints, and rendering.</small></a>
-    #|  <a href="reference/api.html"><span>API</span><strong>Find the public MoonBit entry points.</strong><small>Parser, evaluator, typechecker, analysis session, and renderer surface.</small></a>
-    #|  <a href="reference/language.html"><span>Spec</span><strong>Read language rules apart from roadmap status.</strong><small>Syntax, semantics, compatibility notes, and pkspec contract sources.</small></a>
-    #|</nav>
-    #|<div class="spec-line" aria-label="Implementation stack">
-    #|  <span>Parser: mizchi/cst</span>
-    #|  <span>Analysis cache: mizchi/ripple</span>
-    #|  <span>Docs: Markdown</span>
-    #|</div>
+  )
+}
+
+///|
+fn brand_sigil_html() -> String {
+  (
+    #|<svg class="brand-sigil" viewBox="0 0 420 420" role="img" aria-label="pkl-mbt parser analysis renderer brand mark">
+    #|  <g class="sigil-orbit" transform-origin="210 210">
+    #|    <circle cx="210" cy="210" r="142"></circle>
+    #|    <path d="M210 68v-42M210 394v-42M68 210H26M394 210h-42"></path>
+    #|    <animateTransform attributeName="transform" type="rotate" from="0 210 210" to="360 210 210" dur="28s" repeatCount="indefinite"></animateTransform>
+    #|  </g>
+    #|  <g class="sigil-flow">
+    #|    <path d="M105 210h72"></path>
+    #|    <path d="M243 210h72"></path>
+    #|    <path d="M210 105v72"></path>
+    #|    <path d="M210 243v72"></path>
+    #|  </g>
+    #|  <image href="assets/pkl-icon.svg" x="164" y="164" width="92" height="92"></image>
+    #|  <text x="210" y="48" text-anchor="middle">parser</text>
+    #|  <text x="210" y="382" text-anchor="middle">renderer</text>
+    #|  <text x="54" y="216" text-anchor="middle">cst</text>
+    #|  <text x="366" y="216" text-anchor="middle">api</text>
+    #|</svg>
+  )
+}
+
+///|
+fn render_home_page(current : DocPage, pages : Array[DocPage]) -> String {
+  let escaped_title = html_escape(page_title(current))
+  let escaped_description = html_escape(current.description)
+  let top = top_links(current, pages)
+  let tracks = home_tracks_html()
+  let sigil = brand_sigil_html()
+  (
+    $|<!doctype html>
+    $|<html lang="en">
+    $|<head>
+    $|  <meta charset="utf-8">
+    $|  <meta name="viewport" content="width=device-width, initial-scale=1">
+    $|  <title>\{escaped_title}</title>
+    $|  <meta name="description" content="\{escaped_description}">
+    $|  <link rel="icon" type="image/svg+xml" href="assets/pkl-icon.svg">
+    $|  <link rel="stylesheet" href="assets/site.css">
+    $|</head>
+    $|<body class="home-page" data-section="\{html_escape(current.section)}">
+    $|  <main class="home-stage">
+    $|    <section class="brand-system" aria-labelledby="home-title">
+    $|      <div class="brand-copy">
+    $|        <a class="home-brand" href="index.html" aria-label="pkl-mbt home"><img src="assets/pkl-icon.svg" alt=""><span>pkl-mbt</span><strong>Unofficial</strong></a>
+    $|        <p class="home-kicker">MoonBit port / documentation sourcebook</p>
+    $|        <h1 id="home-title">pkl-mbt</h1>
+    $|        <p class="home-lede">Learn the implemented Pkl subset, read the MoonBit package API, and track compatibility without blending this fork into Apple's official docs.</p>
+    $|      </div>
+    $|      \{sigil}
+    $|    </section>
+    $|    <nav class="home-index" aria-label="Primary">\{top}</nav>
+    $|    \{tracks}
+    $|    <div class="home-meta" aria-label="Implementation stack">
+    $|      <span>parser: mizchi/cst</span>
+    $|      <span>analysis cache: mizchi/ripple</span>
+    $|      <span>source: Markdown</span>
+    $|    </div>
+    $|    <article class="home-notes markdown-body">\{current.html}</article>
+    $|  </main>
+    $|  <script src="assets/site.js"></script>
+    $|</body>
+    $|</html>
   )
 }
 
@@ -289,27 +338,13 @@ fn page_title(current : DocPage) -> String {
 
 ///|
 fn render_page(current : DocPage, pages : Array[DocPage]) -> String {
+  if current.slug == "index" {
+    return render_home_page(current, pages)
+  }
   let escaped_title = html_escape(page_title(current))
   let escaped_description = html_escape(current.description)
   let nav = nav_html(current, pages)
   let top = top_links(current, pages)
-  let home_cover = home_cover_html(current)
-  let article_class = if current.slug == "index" {
-    "doc home-doc"
-  } else {
-    "doc"
-  }
-  let doc_header = if current.slug == "index" {
-    ""
-  } else {
-    (
-      $|<header class="doc-header">
-      $|  <p class="section-label">\{html_escape(current.section)}</p>
-      $|  <h1>\{html_escape(current.title)}</h1>
-      $|  <p>\{escaped_description}</p>
-      $|</header>
-    )
-  }
   (
     $|<!doctype html>
     $|<html lang="en">
@@ -331,9 +366,12 @@ fn render_page(current : DocPage, pages : Array[DocPage]) -> String {
     $|  <div id="site-shell" class="site-shell">
     $|    <aside class="sidebar" aria-label="Documentation navigation">\{nav}</aside>
     $|    <main class="content">
-    $|\{home_cover}
-    $|      <article class="\{article_class}">
-    $|\{doc_header}
+    $|      <article class="doc">
+    $|        <header class="doc-header">
+    $|          <p class="section-label">\{html_escape(current.section)}</p>
+    $|          <h1>\{html_escape(current.title)}</h1>
+    $|          <p>\{escaped_description}</p>
+    $|        </header>
     $|        <div class="markdown-body">\{current.html}</div>
     $|      </article>
     $|    </main>
@@ -395,17 +433,17 @@ fn site_js() -> String {
 fn site_css() -> String {
   (
     #|:root {
-    #|  color-scheme: light;
-    #|  --paper: #fbfaf6;
+    #|  color-scheme: dark;
+    #|  --paper: #0d0d0b;
     #|  --bg: var(--paper);
-    #|  --surface: #f2eee6;
-    #|  --ink: #171615;
-    #|  --muted: #6d675d;
-    #|  --line: #ded8cc;
-    #|  --line-strong: #c8bfae;
-    #|  --accent: #842634;
-    #|  --code: #171615;
-    #|  --code-text: #f8f3ea;
+    #|  --surface: #171714;
+    #|  --ink: #f3efe6;
+    #|  --muted: #969188;
+    #|  --line: rgba(243, 239, 230, 0.16);
+    #|  --line-strong: rgba(243, 239, 230, 0.34);
+    #|  --accent: #df8b96;
+    #|  --code: #050505;
+    #|  --code-text: #f3efe6;
     #|}
     #|
     #|* {
@@ -429,18 +467,198 @@ fn site_css() -> String {
     #|  text-decoration: none;
     #|}
     #|
+    #|body.home-page {
+    #|  background: var(--paper);
+    #|}
+    #|
+    #|.home-stage {
+    #|  position: relative;
+    #|  width: min(1240px, 100%);
+    #|  min-height: 100vh;
+    #|  margin: 0 auto;
+    #|  padding: clamp(34px, 6vw, 76px) clamp(20px, 4vw, 42px) 90px;
+    #|}
+    #|
+    #|.brand-system {
+    #|  display: grid;
+    #|  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+    #|  gap: clamp(36px, 7vw, 96px);
+    #|  align-items: center;
+    #|}
+    #|
+    #|.home-brand {
+    #|  display: inline-flex;
+    #|  align-items: center;
+    #|  gap: 10px;
+    #|  margin-bottom: clamp(42px, 8vh, 74px);
+    #|  font-size: 15px;
+    #|  font-weight: 720;
+    #|}
+    #|
+    #|.home-brand img {
+    #|  width: 28px;
+    #|  height: 28px;
+    #|}
+    #|
+    #|.home-brand strong {
+    #|  border: 1px solid rgba(223, 139, 150, 0.35);
+    #|  border-radius: 999px;
+    #|  color: var(--accent);
+    #|  padding: 3px 8px;
+    #|  font-size: 11px;
+    #|  line-height: 1;
+    #|}
+    #|
+    #|.home-index {
+    #|  display: flex;
+    #|  flex-wrap: wrap;
+    #|  gap: 18px;
+    #|  justify-content: center;
+    #|  border-top: 1px solid var(--line);
+    #|  border-bottom: 1px solid var(--line);
+    #|  margin-top: clamp(42px, 7vh, 70px);
+    #|  padding: 13px 0;
+    #|  color: var(--muted);
+    #|  font-size: 12px;
+    #|  font-weight: 650;
+    #|}
+    #|
+    #|.home-index a:hover {
+    #|  color: var(--ink);
+    #|  text-decoration: underline;
+    #|  text-underline-offset: 4px;
+    #|}
+    #|
+    #|.home-kicker {
+    #|  margin: 0 0 18px;
+    #|  color: var(--muted);
+    #|  font-size: 12px;
+    #|  font-weight: 780;
+    #|  text-transform: uppercase;
+    #|}
+    #|
+    #|.brand-copy h1 {
+    #|  margin: 0;
+    #|  font-size: clamp(52px, 8vw, 90px);
+    #|  line-height: 0.96;
+    #|  letter-spacing: 0;
+    #|}
+    #|
+    #|.home-lede {
+    #|  width: min(720px, 100%);
+    #|  margin: 26px 0 0;
+    #|  color: #d5d0c6;
+    #|  font-size: clamp(17px, 1.8vw, 21px);
+    #|  line-height: 1.48;
+    #|}
+    #|
+    #|.brand-sigil {
+    #|  width: min(420px, 100%);
+    #|  justify-self: center;
+    #|  overflow: hidden;
+    #|}
+    #|
+    #|.brand-sigil circle,
+    #|.brand-sigil path {
+    #|  fill: none;
+    #|  stroke: var(--line-strong);
+    #|  stroke-width: 1.5;
+    #|  vector-effect: non-scaling-stroke;
+    #|}
+    #|
+    #|.brand-sigil .sigil-flow path {
+    #|  stroke: rgba(243, 239, 230, 0.28);
+    #|  stroke-dasharray: 6 10;
+    #|  animation: brand-dash 7s linear infinite;
+    #|}
+    #|
+    #|.brand-sigil text {
+    #|  fill: var(--muted);
+    #|  font: 700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    #|  text-transform: uppercase;
+    #|}
+    #|
+    #|@keyframes brand-dash {
+    #|  to {
+    #|    stroke-dashoffset: -96;
+    #|  }
+    #|}
+    #|
+    #|.track-grid {
+    #|  display: grid;
+    #|  grid-template-columns: repeat(3, minmax(0, 1fr));
+    #|  gap: 1px;
+    #|  margin-top: clamp(38px, 6vh, 62px);
+    #|  background: var(--line);
+    #|}
+    #|
+    #|.track {
+    #|  display: grid;
+    #|  align-content: start;
+    #|  gap: 10px;
+    #|  min-height: 190px;
+    #|  background: var(--paper);
+    #|  padding: 20px 20px 22px 0;
+    #|}
+    #|
+    #|.track + .track {
+    #|  padding-left: 20px;
+    #|}
+    #|
+    #|.track span {
+    #|  color: var(--muted);
+    #|  font-size: 12px;
+    #|  font-weight: 780;
+    #|  text-transform: uppercase;
+    #|}
+    #|
+    #|.track strong {
+    #|  max-width: 330px;
+    #|  font-size: clamp(20px, 2.4vw, 30px);
+    #|  line-height: 1.08;
+    #|}
+    #|
+    #|.track small {
+    #|  max-width: 330px;
+    #|  color: var(--muted);
+    #|  font-size: 14px;
+    #|  line-height: 1.48;
+    #|}
+    #|
+    #|.track:hover strong {
+    #|  text-decoration: underline;
+    #|  text-underline-offset: 4px;
+    #|}
+    #|
+    #|.home-meta {
+    #|  display: flex;
+    #|  flex-wrap: wrap;
+    #|  gap: 10px 24px;
+    #|  border-top: 1px solid var(--line);
+    #|  border-bottom: 1px solid var(--line);
+    #|  margin-top: 46px;
+    #|  padding: 13px 0;
+    #|  color: var(--muted);
+    #|  font-size: 12px;
+    #|  font-weight: 680;
+    #|}
+    #|
+    #|.home-notes {
+    #|  width: min(760px, 100%);
+    #|  margin-top: 44px;
+    #|  padding-bottom: 0;
+    #|}
+    #|
     #|.topbar {
-    #|  position: sticky;
-    #|  top: 0;
+    #|  position: static;
     #|  z-index: 20;
     #|  display: flex;
     #|  align-items: center;
     #|  justify-content: space-between;
+    #|  width: min(1280px, 100%);
     #|  min-height: 58px;
-    #|  padding: 0 clamp(18px, 4vw, 34px);
-    #|  border-bottom: 1px solid var(--line);
-    #|  background: rgba(251, 250, 246, 0.9);
-    #|  backdrop-filter: blur(10px);
+    #|  margin: 0 auto;
+    #|  padding: 24px clamp(20px, 4vw, 42px) 0;
     #|}
     #|
     #|.brand,
@@ -461,9 +679,8 @@ fn site_css() -> String {
     #|}
     #|
     #|.brand strong {
-    #|  border: 1px solid rgba(132, 38, 52, 0.32);
+    #|  border: 1px solid rgba(223, 139, 150, 0.34);
     #|  border-radius: 999px;
-    #|  background: rgba(132, 38, 52, 0.06);
     #|  color: var(--accent);
     #|  padding: 3px 8px;
     #|  font-size: 11px;
@@ -516,7 +733,7 @@ fn site_css() -> String {
     #|
     #|.search-box input:focus {
     #|  border-color: var(--line-strong);
-    #|  outline: 2px solid rgba(23, 22, 21, 0.1);
+    #|  outline: 2px solid rgba(243, 239, 230, 0.1);
     #|}
     #|
     #|.menu-button {
@@ -593,104 +810,6 @@ fn site_css() -> String {
     #|  min-width: 0;
     #|}
     #|
-    #|.cover-sheet {
-    #|  display: grid;
-    #|  grid-template-columns: minmax(0, 1fr) 220px;
-    #|  gap: clamp(28px, 4vw, 54px);
-    #|  align-items: end;
-    #|  width: min(920px, 100%);
-    #|  min-height: 320px;
-    #|  border-bottom: 1px solid var(--line);
-    #|  padding: 34px 0 30px;
-    #|}
-    #|
-    #|.cover-copy h1 {
-    #|  margin: 0;
-    #|  font-size: clamp(48px, 7vw, 76px);
-    #|  line-height: 0.96;
-    #|  letter-spacing: 0;
-    #|}
-    #|
-    #|.cover-copy p:last-child {
-    #|  width: min(640px, 100%);
-    #|  margin: 22px 0 0;
-    #|  color: #302e2a;
-    #|  font-size: clamp(17px, 1.8vw, 22px);
-    #|  line-height: 1.5;
-    #|}
-    #|
-    #|.cover-mark {
-    #|  display: grid;
-    #|  gap: 18px;
-    #|  align-self: stretch;
-    #|  place-items: center;
-    #|  border-left: 1px solid var(--line);
-    #|  color: var(--muted);
-    #|  font-size: 12px;
-    #|  font-weight: 760;
-    #|  text-transform: uppercase;
-    #|}
-    #|
-    #|.cover-mark img {
-    #|  width: 126px;
-    #|  height: 126px;
-    #|}
-    #|
-    #|.path-index {
-    #|  display: grid;
-    #|  grid-template-columns: repeat(3, minmax(0, 1fr));
-    #|  width: min(920px, 100%);
-    #|  border-bottom: 1px solid var(--line);
-    #|}
-    #|
-    #|.path-index a {
-    #|  display: grid;
-    #|  align-content: start;
-    #|  gap: 8px;
-    #|  min-height: 170px;
-    #|  padding: 22px 22px 24px 0;
-    #|}
-    #|
-    #|.path-index a + a {
-    #|  border-left: 1px solid var(--line);
-    #|  padding-left: 22px;
-    #|}
-    #|
-    #|.path-index span {
-    #|  color: var(--muted);
-    #|  font-size: 12px;
-    #|  font-weight: 780;
-    #|  text-transform: uppercase;
-    #|}
-    #|
-    #|.path-index strong {
-    #|  font-size: 18px;
-    #|  line-height: 1.25;
-    #|}
-    #|
-    #|.path-index small {
-    #|  color: var(--muted);
-    #|  font-size: 14px;
-    #|  line-height: 1.48;
-    #|}
-    #|
-    #|.path-index a:hover strong {
-    #|  text-decoration: underline;
-    #|  text-underline-offset: 4px;
-    #|}
-    #|
-    #|.spec-line {
-    #|  display: flex;
-    #|  flex-wrap: wrap;
-    #|  gap: 10px 22px;
-    #|  width: min(920px, 100%);
-    #|  border-bottom: 1px solid var(--line);
-    #|  padding: 13px 0;
-    #|  color: var(--muted);
-    #|  font-size: 12px;
-    #|  font-weight: 680;
-    #|}
-    #|
     #|.eyebrow,
     #|.section-label {
     #|  margin: 0 0 12px;
@@ -752,7 +871,7 @@ fn site_css() -> String {
     #|.markdown-body p,
     #|.markdown-body ul,
     #|.markdown-body ol {
-    #|  color: #302e2a;
+    #|  color: #d5d0c6;
     #|}
     #|
     #|.markdown-body a {
@@ -836,37 +955,32 @@ fn site_css() -> String {
     #|    display: block;
     #|  }
     #|
-    #|  .cover-sheet {
-    #|    grid-template-columns: 1fr;
-    #|    min-height: 0;
-    #|    padding-top: 28px;
-    #|  }
-    #|
-    #|  .cover-mark {
-    #|    display: none;
-    #|  }
-    #|
-    #|  .path-index {
+    #|  .brand-system {
     #|    grid-template-columns: 1fr;
     #|  }
     #|
-    #|  .path-index a {
+    #|  .brand-sigil {
+    #|    width: min(300px, 100%);
+    #|  }
+    #|
+    #|  .home-index {
+    #|    justify-content: flex-start;
+    #|  }
+    #|
+    #|  .track-grid {
+    #|    grid-template-columns: 1fr;
+    #|  }
+    #|
+    #|  .track,
+    #|  .track + .track {
     #|    min-height: 0;
-    #|    border-left: 0;
     #|    padding: 18px 0;
     #|  }
-    #|
-    #|  .path-index a + a {
-    #|    border-left: 0;
-    #|    border-top: 1px solid var(--line);
-    #|    padding-left: 0;
-    #|  }
-    #|
     #|}
     #|
     #|@media (max-width: 560px) {
     #|  .topbar {
-    #|    padding: 0 16px;
+    #|    padding: 18px 16px 0;
     #|  }
     #|
     #|  .brand strong,
@@ -874,7 +988,7 @@ fn site_css() -> String {
     #|    display: none;
     #|  }
     #|
-    #|  .cover-copy h1 {
+    #|  .brand-copy h1 {
     #|    font-size: 50px;
     #|  }
     #|
