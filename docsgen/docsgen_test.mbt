@@ -202,6 +202,18 @@ test "site theme stays neutral and markdown first" {
 }
 
 ///|
+test "documentation layout uses a wider desktop canvas" {
+  let css = site_assets()[0].content
+  inspect(css.contains("width: min(1480px, 100%);"), content="true")
+  inspect(
+    css.contains("grid-template-columns: minmax(270px, 310px) minmax(0, 1fr);"),
+    content="true",
+  )
+  inspect(css.contains("gap: clamp(44px, 5vw, 96px);"), content="true")
+  inspect(css.contains(".doc {\n  width: min(1000px, 100%);"), content="true")
+}
+
+///|
 test "documentation covers learning api language and ecosystem paths" {
   let expected = [
     "docs/content/learn/authoring-templates.md", "docs/content/learn/classes-and-methods.md",

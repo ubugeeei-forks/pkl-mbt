@@ -247,10 +247,10 @@ body.home-page {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(1280px, 100%);
+  width: min(1480px, 100%);
   min-height: 58px;
   margin: 0 auto;
-  padding: 14px clamp(20px, 4vw, 42px) 12px;
+  padding: 14px clamp(24px, 4vw, 52px) 12px;
   background: rgba(9, 11, 7, 0.92);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(18px);
@@ -350,11 +350,11 @@ body.home-page {
 
 .site-shell {
   display: grid;
-  grid-template-columns: 250px minmax(0, 920px);
-  gap: clamp(36px, 6vw, 76px);
-  width: min(1280px, 100%);
+  grid-template-columns: minmax(270px, 310px) minmax(0, 1fr);
+  gap: clamp(44px, 5vw, 96px);
+  width: min(1480px, 100%);
   margin: 0 auto;
-  padding: 34px clamp(20px, 4vw, 42px) 80px;
+  padding: 34px clamp(24px, 4vw, 52px) 80px;
 }
 
 .sidebar {
@@ -415,7 +415,7 @@ body.home-page {
 }
 
 .doc {
-  width: min(760px, 100%);
+  width: min(1000px, 100%);
   padding-bottom: 80px;
 }
 
