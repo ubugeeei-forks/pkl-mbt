@@ -38,7 +38,8 @@ matters.
 
 ## Map
 
-- **Getting Started**: the shortest route from a first module to local CLI use.
+- **Getting Started**: installation, docs serving, first module, and local CLI
+  use.
 - **Authoring Templates**: how to shape reusable base modules and environment
   overlays.
 - **Functions and Control Flow**: conditionals, operators, declarations,

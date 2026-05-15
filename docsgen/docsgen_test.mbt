@@ -219,3 +219,25 @@ test "documentation covers learning api language and ecosystem paths" {
   }
   inspect(templates.contains("Template Contract"), content="true")
 }
+
+///|
+test "getting started begins with installation" {
+  let source = @fs.read_file_to_string("docs/content/learn/index.md") catch {
+    _ => ""
+  }
+  inspect(source.contains("## Installation"), content="true")
+  inspect(source.contains("## First Module"), content="true")
+  inspect(
+    source.contains("moon run docsserve/main --target native -- docs/dist 4173"),
+    content="true",
+  )
+  let installation_first = match source.find("## Installation") {
+    Some(installation) =>
+      match source.find("## First Module") {
+        Some(first_module) => installation < first_module
+        None => false
+      }
+    None => false
+  }
+  inspect(installation_first, content="true")
+}

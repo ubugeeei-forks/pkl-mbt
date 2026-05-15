@@ -1,11 +1,71 @@
 ---
 title: Getting Started
 section: Learn
-description: A guided route from first module to confident edits.
+description: Install the local toolchain, run a module, then choose a learning path.
 order: 10
 ---
 
 # Getting Started
+
+Install the MoonBit implementation first. This site is an unofficial Pkl
+language guide, so the first practical step is getting the local port and docs
+running before studying syntax in isolation.
+
+## Installation
+
+### 1. Install MoonBit
+
+Use the MoonBit toolchain expected by this repository. The automated setup uses
+the official Unix installer:
+
+```bash
+curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+```
+
+Open a fresh shell and confirm the compiler is available:
+
+```bash
+moon version
+```
+
+### 2. Clone the Repository
+
+```bash
+git clone git@github.com:ubugeeei-forks/pkl-mbt.git
+cd pkl-mbt
+moon update
+```
+
+### 3. Check the Implementation
+
+Run the core MoonBit checks before trusting examples or generated docs:
+
+```bash
+moon fmt
+moon check --deny-warn --target js
+moon test --target js
+```
+
+### 4. Build and Serve the Docs
+
+Generate the static site from Markdown, then serve the pre-rendered output:
+
+```bash
+moon run docsgen/main --target js -- docs/content docs/dist
+moon run docsserve/main --target native -- docs/dist 4173
+```
+
+If you have `pkf`, the same flow is available through the project taskfile:
+
+```bash
+pkf run docs
+pkf run docs-serve
+```
+
+Open `http://127.0.0.1:4173/learn/index.html` for this page, or
+`http://127.0.0.1:4173/index.html` for the full documentation map.
+
+## First Module
 
 Start with a tiny module and keep one mental model in view: Pkl evaluates a
 module into structured data, while types and constraints make that data safer to
