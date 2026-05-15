@@ -179,6 +179,9 @@ test "site theme stays neutral and markdown first" {
   inspect(css.contains("--amber"), content="false")
   inspect(css.contains("--rose"), content="false")
   inspect(css.contains("repeating-linear-gradient"), content="false")
+  inspect(css.contains(".topbar {\n  position: sticky;"), content="true")
+  inspect(css.contains(".home-index {\n  position: sticky;"), content="true")
+  inspect(css.contains("backdrop-filter: blur(18px);"), content="true")
 }
 
 ///|

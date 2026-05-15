@@ -871,6 +871,9 @@ fn site_css() -> String {
     #|}
     #|
     #|.home-index {
+    #|  position: sticky;
+    #|  top: 0;
+    #|  z-index: 15;
     #|  display: flex;
     #|  flex-wrap: wrap;
     #|  gap: 18px;
@@ -879,6 +882,8 @@ fn site_css() -> String {
     #|  border-bottom: 1px solid var(--line);
     #|  margin-top: clamp(42px, 7vh, 70px);
     #|  padding: 13px 0;
+    #|  background: rgba(9, 11, 7, 0.92);
+    #|  backdrop-filter: blur(18px);
     #|  color: var(--muted);
     #|  font-size: 12px;
     #|  font-weight: 650;
@@ -1019,7 +1024,8 @@ fn site_css() -> String {
     #|}
     #|
     #|.topbar {
-    #|  position: static;
+    #|  position: sticky;
+    #|  top: 0;
     #|  z-index: 20;
     #|  display: flex;
     #|  align-items: center;
@@ -1027,7 +1033,10 @@ fn site_css() -> String {
     #|  width: min(1280px, 100%);
     #|  min-height: 58px;
     #|  margin: 0 auto;
-    #|  padding: 24px clamp(20px, 4vw, 42px) 0;
+    #|  padding: 14px clamp(20px, 4vw, 42px) 12px;
+    #|  background: rgba(9, 11, 7, 0.92);
+    #|  border-bottom: 1px solid var(--line);
+    #|  backdrop-filter: blur(18px);
     #|}
     #|
     #|.brand,
@@ -1395,7 +1404,7 @@ fn site_css() -> String {
     #|
     #|@media (max-width: 560px) {
     #|  .topbar {
-    #|    padding: 18px 16px 0;
+    #|    padding: 12px 16px;
     #|  }
     #|
     #|  .brand strong,
