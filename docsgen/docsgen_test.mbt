@@ -56,16 +56,22 @@ test "rendered site shell exposes learning api and spec routes" {
   inspect(home.html.contains("class=\"hero\""), content="false")
   inspect(home.html.contains("hero-lede"), content="false")
   inspect(home.html.contains("Documentation for the MoonBit implementation"), content="false")
-  inspect(home.html.contains("pkl-mbt documentation"), content="true")
-  inspect(home.html.contains("home-overview"), content="true")
-  inspect(home.html.contains("doc-map"), content="true")
-  inspect(home.html.contains("status-rail"), content="true")
+  inspect(home.html.contains("home-overview"), content="false")
+  inspect(home.html.contains("doc-map"), content="false")
+  inspect(home.html.contains("status-rail"), content="false")
+  inspect(home.html.contains("<article class=\"doc\">"), content="true")
+  inspect(home.html.contains("markdown-body"), content="true")
 }
 
 ///|
-test "site theme uses editorial light surface instead of generic dark shell" {
+test "site theme stays neutral and markdown first" {
   let css = site_assets()[0].content
   inspect(css.contains("color-scheme: light"), content="true")
   inspect(css.contains("color-scheme: dark"), content="false")
   inspect(css.contains("--paper"), content="true")
+  inspect(css.contains("--jade"), content="false")
+  inspect(css.contains("--moss"), content="false")
+  inspect(css.contains("--amber"), content="false")
+  inspect(css.contains("--rose"), content="false")
+  inspect(css.contains("repeating-linear-gradient"), content="false")
 }
