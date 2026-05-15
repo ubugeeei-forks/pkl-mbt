@@ -256,11 +256,12 @@ test "getting started begins with installation" {
   }
   inspect(source.contains("## Installation"), content="true")
   inspect(source.contains("## First Module"), content="true")
-  inspect(source.contains("brew install pkl"), content="true")
   inspect(
     source.contains("https://pkl-lang.org/main/current/pkl-cli/index.html"),
     content="true",
   )
+  inspect(source.contains("brew install pkl"), content="false")
+  inspect(source.contains("winget install Apple.Pkl"), content="false")
   inspect(source.contains("pkl --version"), content="true")
   inspect(source.contains("pkl eval config.pkl"), content="true")
   inspect(source.contains("moon run"), content="false")

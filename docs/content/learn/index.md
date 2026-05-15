@@ -15,22 +15,12 @@ repository's implementation tools.
 
 ### 1. Install Pkl
 
-The official Pkl CLI documentation lists native executables and package-manager
-paths for macOS, Linux, and Windows. On macOS or Linux with Homebrew:
-
-```bash
-brew install pkl
-```
-
-On Windows with WinGet:
-
-```bash
-winget install Apple.Pkl
-```
-
 Use the [official Pkl CLI documentation](https://pkl-lang.org/main/current/pkl-cli/index.html)
-for direct binary downloads, Mise setup, Java executable setup, and
-platform-specific update commands.
+to choose the install path for your OS and environment. The official page covers
+native downloads, package-managed installs, Mise setup, Windows setup, and the
+Java executable.
+
+This guide does not assume a particular platform or install manager.
 
 ### 2. Confirm the CLI
 
